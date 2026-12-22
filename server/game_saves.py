@@ -136,8 +136,11 @@ def alive():
     """Tells systemd that all is well; without it for a few minutes, systemd starts the service again."""
     a = os.environ.get('NOTIFY_SOCKET')
     if a:
-        with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as s:
-            s.sendto(b'READY=1\nWATCHDOG=1', '\0' + a[1:] if a[0] == '@' else a)
+        try:
+            with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as s:
+                s.sendto(b'READY=1\nWATCHDOG=1', '\0' + a[1:] if a[0] == '@' else a)
+        except OSError:
+            pass
 
 
 def run(store):

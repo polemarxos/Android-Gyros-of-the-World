@@ -17,7 +17,7 @@ if [ -d /var/lib/gyros-cloud ]; then
   systemctl disable --now gyros-cloud >/dev/null 2>&1 || true
   for k in acct save; do
     mkdir -p "/var/lib/game-saves/now/bg/gyros/v1/$k"
-    for f in /var/lib/gyros-cloud/$k/*; do case "$f" in *.*|*\*) ;; *) cp -n "$f" "/var/lib/game-saves/now/bg/gyros/v1/$k/" || true;; esac; done
+    for f in /var/lib/gyros-cloud/$k/*; do case "$f" in *.*|*\*) ;; *) [ -e "/var/lib/game-saves/now/bg/gyros/v1/$k/${f##*/}" ] || cp "$f" "/var/lib/game-saves/now/bg/gyros/v1/$k/";; esac; done
   done
   rm -f /etc/systemd/system/gyros-cloud.service
 fi
@@ -43,7 +43,8 @@ ReadWritePaths=/var/lib/game-saves
 [Install]
 WantedBy=multi-user.target
 U
-systemctl daemon-reload; systemctl enable game-saves >/dev/null 2>&1; systemctl restart game-saves || true; sleep 3
-if systemctl is-active --quiet game-saves && journalctl -u game-saves -n 5 --no-pager | grep -q connected; then
+systemctl daemon-reload; systemctl enable game-saves >/dev/null 2>&1; SINCE=$(date '+%F %T'); systemctl restart game-saves || true
+OK=; for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do sleep 2; if systemctl is-active --quiet game-saves && journalctl -u game-saves --since "$SINCE" --no-pager | grep -q connected; then OK=1; break; fi; done
+if [ -n "$OK" ]; then
   echo "OK: τα cloud saves γράφονται πια στον δίσκο του server"; echo; game-saves
 else echo "ΠΡΟΒΛΗΜΑ: στείλε μου ό,τι γράφει εδώ κάτω"; journalctl -u game-saves -n 15 --no-pager; exit 1; fi
