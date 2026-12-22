@@ -26,17 +26,17 @@ const raw=k=>crypto.subtle.importKey('raw',k,'AES-GCM',false,['encrypt','decrypt
 const seal=async(k,d)=>{const iv=rnd(12);return b64(iv)+'.'+b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,d))},open=async(k,s)=>{const[a,b]=s.split('.');return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(a)},k,un(b)))};
 const newR=()=>Array.from(rnd(16),x=>AZ[x%32]).join('').replace(/(.{4})(?=.)/g,'$1-');
 const err=k=>Error(k);
-async function create(user,pw){const id=await hash('gyros-user:'+user),key=rnd(32),R=newR(),salt=rnd(16),rsalt=rnd(16),wrapP=await seal(await derive(pw,salt,ITER),key),wrapR=await seal(await derive(cleanR(R),rsalt,ITER),key);
- await net(async n=>{if(await n.get('acct/'+id))throw err('taken');await n.put('acct/'+id,{v:1,iter:ITER,salt:b64(salt),wrapP,rsalt:b64(rsalt),wrapR,t:Date.now()})});C={dev:C.dev,user,id,key:b64(key)};keep();await up();return R}
+async function create(user,pw){const id=await hash('gyros-user:'+user),key=rnd(32),R=newR(),salt=rnd(16),rsalt=rnd(16),wrapP=await seal(await derive(pw,salt,ITER),key),wrapR=await seal(await derive(cleanR(R),rsalt,ITER),key),A={v:1,iter:ITER,salt:b64(salt),wrapP,rsalt:b64(rsalt),wrapR,t:Date.now()};
+ await net(async n=>{if(await n.get('acct/'+id))throw err('taken');await n.put('acct/'+id,A)});C={dev:C.dev,user,id,key:b64(key),acct:A};keep();await up();return R}
 async function enter(user,secret,rec,npw){const id=await hash('gyros-user:'+user),a=await net(n=>n.get('acct/'+id));if(!a)throw err('nouser');let key;
  if(!(a.iter>=1e4&&a.iter<=2e6))throw err('net');
  try{key=await open(await derive(rec?cleanR(secret):secret,un(rec?a.rsalt:a.salt),a.iter),rec?a.wrapR:a.wrapP)}catch(e){throw err(rec?'badr':'badp')}
  if(rec){const salt=rnd(16);a.salt=b64(salt);a.iter==ITER||(a.iter=a.iter);a.wrapP=await seal(await derive(npw,salt,a.iter),key);a.t=Date.now();await net(n=>n.put('acct/'+id,a))}
- C={dev:C.dev,user,id,key:b64(key)};keep();return down()}
+ C={dev:C.dev,user,id,key:b64(key),acct:a};keep();return down()}
 /* ---- the save itself ---- */
 let lastTxt='',busy=0;
 const core=s=>s.replace(/"at":\d+/,'');
-async function up(){if(!C.key||busy)return;busy=1;try{const s=GAME.pack(),t=Date.now(),d=await seal(await raw(un(C.key)),te.encode(s));await net(n=>n.put('save/'+C.id,{v:1,t,dev:C.dev,d}));lastTxt=core(s);C.t=t;keep()}finally{busy=0}}
+async function up(){if(!C.key||busy)return;busy=1;try{const s=GAME.pack(),t=Date.now(),d=await seal(await raw(un(C.key)),te.encode(s));await net(async n=>{const a=await n.get('acct/'+C.id);if(a)C.acct=a;else if(C.acct)await n.put('acct/'+C.id,C.acct);await n.put('save/'+C.id,{v:1,t,dev:C.dev,d})});lastTxt=core(s);C.t=t;keep()}finally{busy=0}}
 async function down(){const r=await net(n=>n.get('save/'+C.id));if(!r)return null;try{return{t:r.t,dev:r.dev,s:td.decode(await open(await raw(un(C.key)),r.d))}}catch(e){throw err('broken')}}
 const info=s=>{try{const o=JSON.parse(s);return`${o.area+1}. ${U.pn(o.area)} · ${U.eur(o.cash)}`}catch(e){return'?'}},when=t=>new Date(t).toLocaleString(TL('el-GR','en-GB'),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 let asking=0;

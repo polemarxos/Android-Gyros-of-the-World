@@ -1,7 +1,7 @@
 Voices: elevenlabs.io
 
-**Ελληνικά:** Η πρώτη έκδοση για Android. 24 μέρη της Ελλάδας, 8 συγγενείς, φωνές και ήχοι δρόμου, cloud save με όνομα και κωδικό, ειδοποιήσεις στο κινητό.
+**Ελληνικά:** Το εικονίδιο είναι πια διάφανο στην αρχική οθόνη, χωρίς φόντο από πίσω. Πιο ανθεκτικό cloud save.
 
-**English:** The first Android version. 24 places in Greece, 8 relatives, voices and street sounds, cloud save with a name and password, phone notifications.
+**English:** The icon is now see-through on the home screen, with no plate behind it. Sturdier cloud save.
 
 Android 8 or newer. The voices are for non-commercial use only.

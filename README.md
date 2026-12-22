@@ -14,6 +14,7 @@ Get `GyrosOfTheWorld.apk` from [Releases](../../releases/latest) (Android 8 or n
 - `web/` is the whole game: plain HTML, CSS and JavaScript, no build step
 - `app/` is a small Android app in Java that shows it, with phone notifications
 - `web/cloud.js` is the cloud save: the progress is locked on the phone with the player's password before it is sent
+- `server/` keeps the cloud saves on the server's disk (a small service, `sudo bash server/install.sh`)
 - `version.txt` holds the version name and code. A push to `main` builds a signed APK, and a new version gets a release
 
 Repository secrets: `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASS` (key alias `gyros`).
