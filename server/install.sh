@@ -1,35 +1,49 @@
 #!/bin/bash
-# Cloud saves of Gyros of the World: one small service of its own (gyros-cloud). Safe to run again: it updates itself, the saves stay.
-# It changes nothing of the other games: only /opt/gyros-cloud, /var/lib/gyros-cloud and its own service file.
+# Cloud saves of the games: one small service of its own (game-saves) that keeps them on the disk.
+# Safe to run again: it updates itself and the saves stay. It changes nothing of the games, of Agora or of Warhammer Survivors:
+# only /opt/game-saves, /var/lib/game-saves, the command game-saves and its own service file.
 set -eu
 [ "$(id -u)" = 0 ] || { echo "Βάλε sudo μπροστά: sudo bash install.sh"; exit 1; }
-SRC=https://raw.githubusercontent.com/polemarxos/Android-Gyros-of-the-World/main/server/gyros_cloud.py
+SRC=https://raw.githubusercontent.com/polemarxos/Android-Gyros-of-the-World/main/server/game_saves.py
 if ! (exec 3<>/dev/tcp/127.0.0.1/1884) 2>/dev/null; then echo "ΠΡΟΒΛΗΜΑ: ο server των επιτραπέζιων (mosquitto-bg) δεν τρέχει σε αυτό το μηχάνημα"; exit 1; fi
-id gyroscloud >/dev/null 2>&1 || useradd -r -s /usr/sbin/nologin -d /var/lib/gyros-cloud gyroscloud
-mkdir -p /opt/gyros-cloud /var/lib/gyros-cloud
-curl -fsSL "$SRC" -o /opt/gyros-cloud/gyros_cloud.py.new
-python3 -m py_compile /opt/gyros-cloud/gyros_cloud.py.new
-mv /opt/gyros-cloud/gyros_cloud.py.new /opt/gyros-cloud/gyros_cloud.py
-rm -rf /opt/gyros-cloud/__pycache__
-chown -R gyroscloud:gyroscloud /var/lib/gyros-cloud; chmod 700 /var/lib/gyros-cloud
-cat > /etc/systemd/system/gyros-cloud.service <<'U'
+id gamesaves >/dev/null 2>&1 || useradd -r -s /usr/sbin/nologin -d /var/lib/game-saves gamesaves
+mkdir -p /opt/game-saves /var/lib/game-saves/now
+curl -fsSL "$SRC" -o /opt/game-saves/new.py
+python3 -c "import ast;ast.parse(open('/opt/game-saves/new.py').read())"
+mv /opt/game-saves/new.py /opt/game-saves/game_saves.py
+printf '#!/bin/sh\nexec /usr/bin/python3 /opt/game-saves/game_saves.py --status\n' > /usr/local/bin/game-saves; chmod 755 /usr/local/bin/game-saves
+# the first version kept only Gyros: take its saves along
+if [ -d /var/lib/gyros-cloud ]; then
+  systemctl disable --now gyros-cloud >/dev/null 2>&1 || true
+  for k in acct save; do
+    mkdir -p "/var/lib/game-saves/now/bg/gyros/v1/$k"
+    for f in /var/lib/gyros-cloud/$k/*; do case "$f" in *.*|*\*) ;; *) cp -n "$f" "/var/lib/game-saves/now/bg/gyros/v1/$k/" || true;; esac; done
+  done
+  rm -f /etc/systemd/system/gyros-cloud.service
+fi
+chown -R gamesaves:gamesaves /var/lib/game-saves; chmod 700 /var/lib/game-saves
+cat > /etc/systemd/system/game-saves.service <<'U'
 [Unit]
-Description=Gyros of the World cloud saves (keeps them on the disk)
+Description=Cloud saves of the games (keeps them on the disk)
 After=network.target mosquitto-bg.service
+StartLimitIntervalSec=0
 [Service]
-User=gyroscloud
-ExecStart=/usr/bin/python3 /opt/gyros-cloud/gyros_cloud.py
+Type=notify
+User=gamesaves
+ExecStart=/usr/bin/python3 /opt/game-saves/game_saves.py
 Restart=always
 RestartSec=5
+TimeoutStartSec=180
+WatchdogSec=300
 NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=true
 PrivateTmp=true
-ReadWritePaths=/var/lib/gyros-cloud
-MemoryMax=512M
+ReadWritePaths=/var/lib/game-saves
 [Install]
 WantedBy=multi-user.target
 U
-systemctl daemon-reload; systemctl enable gyros-cloud >/dev/null 2>&1; systemctl restart gyros-cloud; sleep 3
-if systemctl is-active --quiet gyros-cloud && journalctl -u gyros-cloud -n 5 --no-pager | grep -q connected; then echo "OK: τα cloud saves του Γύρου γράφονται πια στον δίσκο του server"
-else echo "ΠΡΟΒΛΗΜΑ: στείλε μου ό,τι γράφει εδώ κάτω"; journalctl -u gyros-cloud -n 15 --no-pager; exit 1; fi
+systemctl daemon-reload; systemctl enable game-saves >/dev/null 2>&1; systemctl restart game-saves || true; sleep 3
+if systemctl is-active --quiet game-saves && journalctl -u game-saves -n 5 --no-pager | grep -q connected; then
+  echo "OK: τα cloud saves γράφονται πια στον δίσκο του server"; echo; game-saves
+else echo "ΠΡΟΒΛΗΜΑ: στείλε μου ό,τι γράφει εδώ κάτω"; journalctl -u game-saves -n 15 --no-pager; exit 1; fi
