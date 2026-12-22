@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.9.5",
+    "date": "2026-12-23",
+    "changes": [
+      "The button that deleted all progress is gone from the settings."
+    ],
+    "changes_el": [
+      "Το κουμπί που έσβηνε όλη την πρόοδο βγήκε από τις Ρυθμίσεις."
+    ]
+  },
+  {
     "version": "0.9.4",
     "date": "2026-12-23",
     "changes": [

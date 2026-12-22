@@ -96,13 +96,16 @@ window.GAMENOTES=()=>{if(N!='1'||GAME.st().made<1)return[];const now=today().get
  for(let i=1,was=cur;i<=60;i++){const t=noon(now+i*864e5),x=on(t);if(x&&x!=was){l.push([t,x[TL('el','en')],TL('Ο δρόμος στολίστηκε και σε περιμένει ένα δώρο κάθε μέρα.','The street is decorated and a present is waiting for you every day.'),0]);break}was=x}
  const ok=[];for(const x of l.sort((a,b)=>a[3]-b[3]||a[0]-b[0]))if(!ok.some(y=>Math.abs(y[0]-x[0])<=6*36e5))ok.push(x);       // holidays first; never two within six hours
  return ok.sort((a,b)=>a[0]-b[0]).map(x=>[x[0],x[1],x[2]])};
-const plan=()=>{if(D&&D.plan)try{D.plan(JSON.stringify(GAMENOTES()))}catch(e){}};
+/* The owner's test build (its version name ends in "test"): a button that sends one notification a minute after the game closes, and the one that deletes the progress. */
+let tryN=0;                                                  // 1 = wanted, then the time it is due
+if(D&&D.version&&/test/.test(D.version()))window.TESTAPP={row:()=>mbtn('nt',TL('Δοκιμή ειδοποίησης','Test notification'),'w'),go(){tryN=1;D.askNotify&&D.askNotify();modal(`<h2>${TL('Δοκιμή ειδοποίησης','Test notification')}</h2><p>${TL('Κλείσε τώρα το παιχνίδι. Σε ένα με δύο λεπτά θα έρθει μία ειδοποίηση.','Close the game now. A notification comes in one or two minutes.')}</p>${mbtn('x','OK')}`,b=>on(b,{x:shut}))}};
+const plan=()=>{if(D&&D.plan)try{const l=GAMENOTES(),t=Date.now()+6e4;if(tryN)tryN=t;D.plan(JSON.stringify(tryN?[[t,...saysN('till',t)],...l]:l))}catch(e){}};
 const askN=()=>modal(`<h2>${TL('Να σε φωνάζουμε;','Shall we call you?')}</h2><p>${TL('Όταν γεμίζει το ταμείο, οι συγγενείς σού στέλνουν μια ειδοποίηση. Ποτέ τη νύχτα.','When the till is full, the family sends you a notification. Never at night.')}</p>${mbtn('y',TL('Ναι, φωνάξτε με','Yes, call me'))}${mbtn('n',TL('Όχι','No'),'w')}`,b=>on(b,{y:()=>{setN('1');shut();D&&D.askNotify&&D.askNotify()},n:()=>{setN('0');shut()}}));
 setInterval(()=>{if(N==null&&D&&GAME.st().auto&&GAME.st().made>2e4&&document.querySelector('#modal').hidden)askN()},45000);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){plan();auto()}else{D&&D.plan&&D.plan('[]');if(C.key&&ready){ready=0;first()}}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){plan();auto()}else{if(tryN>1&&Date.now()>tryN)tryN=0;D&&D.plan&&D.plan('[]');if(C.key&&ready){ready=0;first()}}});
 /* ---- rows in the settings ---- */
 window.CLOUDROW=()=>`<div class="row two"><b>${TL('Ειδοποιήσεις','Notifications')}</b><div class="seg">${[['1',TL('Ναι','On')],['0',TL('Όχι','Off')]].map(([v,s])=>`<button data-n="${v}" class="${(N||'0')==v?'on':''}" aria-pressed="${(N||'0')==v}">${s}</button>`).join('')}</div></div>${mbtn('cl','Cloud save'+(C.key?': '+C.user:''),'w')}`;
-window.CLOUDBIND=b=>{on(b,{cl:panel});b.querySelectorAll('[data-n]').forEach(e=>e.onclick=()=>{setN(e.dataset.n);if(N=='1'&&D&&D.askNotify)D.askNotify();U.settings()})};
+window.CLOUDBIND=b=>{on(b,{cl:panel,...(window.TESTAPP?{nt:TESTAPP.go}:{})});b.querySelectorAll('[data-n]').forEach(e=>e.onclick=()=>{setN(e.dataset.n);if(N=='1'&&D&&D.askNotify)D.askNotify();U.settings()})};
 /* the back button of the phone: closes a window, then goes to the shops, then leaves */
 window.BACKKEY=()=>{const m=document.querySelector('#modal');if(!m.hidden){const b=m.querySelector('[data-b=x],[data-b=no],[data-b=n]');b&&b.click();return true}if(GAME.st().tab!='hill'){GAME.go('hill');return true}return false};
 window.CLOUDTEST={create,enter,up,down,get C(){return C},hm};
