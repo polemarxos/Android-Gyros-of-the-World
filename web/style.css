@@ -117,3 +117,4 @@ input,textarea{width:100%;border:2.2px solid var(--ink);border-radius:10px;backg
 
 .cred{max-height:46vh;overflow-y:auto;text-align:left;font-size:13px;line-height:1.35}.cred h3{font-size:14px;margin:10px 0 2px}.cred ul{margin:4px 0;padding-left:16px}.cred li{margin:3px 0;overflow-wrap:anywhere}
 .cerr{color:#b3261e;font-weight:700;min-height:1.3em;margin:4px 0}.rkey{font:700 21px/1.4 monospace;background:#fff;border:2.2px solid var(--ink);border-radius:10px;padding:12px 6px;margin:8px 0;user-select:text;-webkit-user-select:text}
+.news{text-align:left;margin:6px 0 10px;padding-left:20px;line-height:1.35}.news li{margin:5px 0}.ver{text-align:center;opacity:.7;margin:2px 0 10px}

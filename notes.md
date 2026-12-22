@@ -1,7 +1,7 @@
 Voices: elevenlabs.io
 
-**Ελληνικά:** Το εικονίδιο είναι πια διάφανο στην αρχική οθόνη, χωρίς φόντο από πίσω. Πιο ανθεκτικό cloud save.
+**Ελληνικά:** Αυτόματη ενημέρωση, και κουμπί ελέγχου στις Ρυθμίσεις. Ο ήχος ξεκινά μόλις ανοίγει το παιχνίδι. Διορθώσεις.
 
-**English:** The icon is now see-through on the home screen, with no plate behind it. Sturdier cloud save.
+**English:** Self update, and a check button in the settings. Sound starts as soon as the game opens. Fixes.
 
-Android 8 or newer. The voices are for non-commercial use only.
+From 0.9.1 you install this one by hand (or from Agora) once; after that the game updates itself. Android 8 or newer. The voices are for non-commercial use only.

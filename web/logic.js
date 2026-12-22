@@ -52,7 +52,7 @@ const rate=off=>G.s.reduce((a,s,i)=>a+(s.n&&(s.m||(!off&&s.on))?pay(i,off)*avg(i
 const cost=(i,k)=>cheap(i)*SHOPS[i].c0*SHOPS[i].g**G.s[i].n*(SHOPS[i].g**k-1)/(SHOPS[i].g-1);
 const maxBuy=i=>Math.max(0,Math.floor(Math.log(G.cash/cheap(i)*(SHOPS[i].g-1)/(SHOPS[i].c0*SHOPS[i].g**G.s[i].n)+1)/Math.log(SHOPS[i].g)+1e-9));
 const amount=i=>{const n=G.s[i].n;if(G.buy=='max')return Math.max(1,maxBuy(i));if(G.buy=='next')return (mileList().find(m=>m>n)||n+1)-n;return n?G.buy:1};
-const earn=x=>{G.cash+=x;G.run+=x;G.life+=x;G.alife+=x};
+const BIG=1e250,earn=x=>{if(!(x>0))return;for(const k of['cash','run','life','alife'])G[k]=Math.min(BIG,G[k]+x)};
 function buy(i){const k=amount(i),c=cost(i,k);if(G.cash<c)return 0;const a=miles(G.s[i].n);G.cash-=c;G.s[i].n+=k;return {k,mile:miles(G.s[i].n)>a}}
 function hire(i){if(!G.s[i].n||G.s[i].m||G.cash<mgOf(i))return 0;G.cash-=mgOf(i);G.s[i].m=1;return 1}
 const nextRec=()=>LIFE0*((G.arec+1)/100)**(1/REXP)-G.alife;   // still to earn for the next recipe

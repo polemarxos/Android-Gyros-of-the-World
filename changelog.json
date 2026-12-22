@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.9.2",
+    "date": "2026-12-23",
+    "changes": [
+      "Self update: the game finds new versions by itself and installs them. You can also check in the settings.",
+      "Sound starts as soon as the game opens.",
+      "Checked for errors with thousands of random moves; damaged saves can't stop the game."
+    ],
+    "changes_el": [
+      "Αυτόματη ενημέρωση: το παιχνίδι βρίσκει μόνο του τις νέες εκδόσεις. Υπάρχει και κουμπί ελέγχου στις Ρυθμίσεις.",
+      "Ο ήχος ξεκινά μόλις ανοίγει το παιχνίδι.",
+      "Έλεγχος για σφάλματα με χιλιάδες τυχαίες κινήσεις. Ένα χαλασμένο save δεν σταματά πια το παιχνίδι."
+    ]
+  },
+  {
     "version": "0.9.1",
     "date": "2026-12-22",
     "changes": [

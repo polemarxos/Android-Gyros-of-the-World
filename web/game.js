@@ -13,9 +13,9 @@ const STEP=188,TOP=392,ROAD=276;let awNew=0,tab='hill',isN=null,els=[],last=perf
 const pack=()=>{G.at=Date.now();return JSON.stringify(G)};
 let wiped=0;const save=()=>{if(!wiped)try{localStorage.setItem(KEY,pack())}catch(e){}};
 function read(txt){const o=JSON.parse(txt),f=fresh();if(!o||o.v!==1||!Array.isArray(o.s)||o.s.length!=SHOPS.length)throw 0;
- const nn=(x,d)=>typeof x=='number'&&isFinite(x)&&x>=0?x:d;
+ const nn=(x,d)=>typeof x=='number'&&isFinite(x)&&x>=0?Math.min(x,BIG):d;
  for(const k of['cash','run','life','rec','sold','all','tod','at','play','ev','tut','taps','alife','arec'])f[k]=nn(o[k],f[k]);
- f.all=Math.min(f.all,ALLUP.length);f.s=o.s.map(s=>({n:Math.floor(nn(s.n,0)),p:Math.min(nn(s.p,0),1),on:s.on?1:0,m:s.m?1:0,u:Math.min(nn(s.u,0),TIERS.length)}));
+ f.all=Math.min(f.all,ALLUP.length);f.s=o.s.map(s=>({n:Math.min(5e3,Math.floor(nn(s.n,0))),p:Math.min(nn(s.p,0),1),on:s.on?1:0,m:s.m?1:0,u:Math.min(nn(s.u,0),TIERS.length)}));
  f.boost=(Array.isArray(o.boost)?o.boost:[]).filter(b=>nn(b.m,0)&&nn(b.left,0)).map(b=>({m:b.m,left:Math.min(b.left,300),...(b.r?{r:1}:{})}));
  f.lv=SHOPS.map((_,i)=>Math.min(LVMAX,Math.floor(nn((o.lv||[])[i],0))));f.ach=(Array.isArray(o.ach)?o.ach:[]).filter((a,i,l)=>AWARDS.some(x=>x.id===a)&&l.indexOf(a)==i);
  f.seen=(Array.isArray(o.seen)?o.seen:[]).filter((a,i,l)=>EVENTS.some(x=>x.id===a)&&l.indexOf(a)==i);f.nx=(Array.isArray(o.nx)?o.nx:[]).filter(x=>x&&EVENTS.some(e=>e.id===x.id)).map(x=>({id:x.id,at:nn(x.at,0)}));f.rc=(Array.isArray(o.rc)?o.rc:[]).filter(x=>typeof x=='string').slice(-6);
@@ -26,7 +26,9 @@ function read(txt){const o=JSON.parse(txt),f=fresh();if(!o||o.v!==1||!Array.isAr
 /* ---- sound ---- */
 let ac;const tone=(f,d=.09,ty='triangle',v=.09,at=0)=>{if(!G.snd||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+at;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)};
 const SND={tap:()=>tone(240+Math.random()*50,.06),buy:()=>{tone(520,.08);tone(780,.12,'triangle',.09,.06)},hire:()=>[392,494,587,784].forEach((f,i)=>tone(f,.16,'triangle',.1,i*.08)),mile:()=>[587,740,880].forEach((f,i)=>tone(f,.14,'square',.035,i*.07)),bell:()=>{tone(880,.3,'sine',.12);tone(1174,.4,'sine',.1,.16)},no:()=>tone(150,.1,'sawtooth',.04)};
-addEventListener('pointerdown',()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume()}catch(e){}});
+/* sound starts with the game where the phone allows it (the Android app does); a browser waits for the first touch */
+const wake=()=>{try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();ac.onstatechange=()=>{try{ambTick()}catch(e){}}}if(ac.state!='running'&&!document.hidden)ac.resume().catch(()=>{})}catch(e){}};
+addEventListener('pointerdown',wake);
 
 /* ---- small helpers ---- */
 const zoom=()=>{const w=Math.min(innerWidth,480,innerHeight*.66),z=Math.max(.7,w/412);app.style.zoom=z;app.style.height=innerHeight/z+'px';app.dataset.z=z;if(w<innerWidth-1){app.style.left='50%'}};
@@ -112,10 +114,10 @@ function boxDay(d){if(G.gift==d)return modal(`<h2>${t('xT')}</h2><p>${t('xN')}</
 function credits(){const li=n=>SNDCRED.filter(c=>c[3]==n).map(c=>`<li><b>${esc(c[2])}</b> ${esc(c[1])} <small>#${c[0]}</small></li>`).join('');
  modal(`<h2>${TL('Οι ήχοι των τόπων','The sounds of the places')}</h2><p>${TL('Αληθινές ηχογραφήσεις από το freesound.org. Τις κόψαμε, τις καθαρίσαμε και τις ανακατέψαμε.','Real recordings from freesound.org. We cut, cleaned and mixed them.')}</p><div class="cred"><h3>${TL('Οι φωνές και ο δρόμος στο Πάπιγκο','The voices and the street of Papingo')}</h3>${TL('Φτιάχτηκαν με το','Made with')} <b>elevenlabs.io</b><h3>${TL('Με άδεια Creative Commons Attribution 3.0','Under Creative Commons Attribution 3.0')}</h3><small>creativecommons.org/licenses/by/3.0</small><ul>${li(1)}</ul><h3>${TL('Χαρισμένες σε όλους (CC0). Ευχαριστούμε!','Given to everyone (CC0). Thank you!')}</h3><ul>${li(0)}</ul></div>${mbtn('x','OK')}`,b=>on(b,{x:settings}))}
 function settings(){const seg=(id,opts,cur)=>`<div class="seg">${opts.map(([v,s])=>`<button data-s="${id}" data-v="${v}" class="${v==cur?'on':''}" aria-pressed="${v==cur}">${s}</button>`).join('')}</div>`;
- modal(`<h2>${t('set')}</h2><div class="row"><b>${t('lang')}</b>${seg('lang',[['el','Ελληνικά'],['en','English']],G.lang)}</div>${[['amb',TL('Ήχοι του τόπου','Sounds of the place')],['vo',TL('Φωνές','Voices')],['snd',TL('Ήχοι κουμπιών','Button sounds')]].map(([k,n])=>`<div class="row two"><b>${n}</b>${seg(k,[[1,t('on')],[0,t('off')]],G[k])}</div>`).join('')}<div class="row"><b>${t('clock')}</b>${seg('clock',Object.entries(t('ck')),G.clock)}</div><div class="row"><div class="stat"><span>${t('total')}</span><span>${eur(G.life)}</span></div><div class="stat"><span>${t('sales')}</span><span>${G.sold}</span></div></div><div class="row"><b>${t('bk')}</b>${t('bkB')}<textarea id="code" spellcheck="false" aria-label="${t('bk')}"></textarea><div class="seg" style="margin-top:6px"><button data-b="cp">${t('copy')}</button><button data-b="ld">${t('load')}</button></div></div>${window.CLOUDROW?CLOUDROW():''}${mbtn('cr',TL('Ποιοι ηχογράφησαν τους ήχους','Who recorded the sounds'),'w')}${mbtn('x',t('close'))}${mbtn('rs',t('reset'),'w')}`,b=>{
+ modal(`<h2>${t('set')}</h2><div class="row"><b>${t('lang')}</b>${seg('lang',[['el','Ελληνικά'],['en','English']],G.lang)}</div>${[['amb',TL('Ήχοι του τόπου','Sounds of the place')],['vo',TL('Φωνές','Voices')],['snd',TL('Ήχοι κουμπιών','Button sounds')]].map(([k,n])=>`<div class="row two"><b>${n}</b>${seg(k,[[1,t('on')],[0,t('off')]],G[k])}</div>`).join('')}<div class="row"><b>${t('clock')}</b>${seg('clock',Object.entries(t('ck')),G.clock)}</div><div class="row"><div class="stat"><span>${t('total')}</span><span>${eur(G.life)}</span></div><div class="stat"><span>${t('sales')}</span><span>${G.sold}</span></div></div><div class="row"><b>${t('bk')}</b>${t('bkB')}<textarea id="code" spellcheck="false" aria-label="${t('bk')}"></textarea><div class="seg" style="margin-top:6px"><button data-b="cp">${t('copy')}</button><button data-b="ld">${t('load')}</button></div></div>${window.CLOUDROW?CLOUDROW():''}${window.UPDROW?UPDROW():''}${mbtn('cr',TL('Ποιοι ηχογράφησαν τους ήχους','Who recorded the sounds'),'w')}${mbtn('x',t('close'))}${mbtn('rs',t('reset'),'w')}`,b=>{
   const a=b.querySelector('#code');a.value=btoa(unescape(encodeURIComponent(pack())));
   b.querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>{G[e.dataset.s]=['snd','amb','vo'].includes(e.dataset.s)?+e.dataset.v:e.dataset.v;if(!G.vo)hush();ambTick();save();const y=wrap.scrollTop;build();wrap.scrollTop=y;settings()});
-  window.CLOUDBIND&&CLOUDBIND(b);on(b,{x:shut,cr:credits,cp:()=>{a.select();const ok=()=>toast(t('copied'));navigator.clipboard?navigator.clipboard.writeText(a.value).then(ok,()=>document.execCommand('copy')&&ok()):document.execCommand('copy')&&ok()},
+  window.CLOUDBIND&&CLOUDBIND(b);window.UPDBIND&&UPDBIND(b);on(b,{x:shut,cr:credits,cp:()=>{a.select();const ok=()=>toast(t('copied'));navigator.clipboard?navigator.clipboard.writeText(a.value).then(ok,()=>document.execCommand('copy')&&ok()):document.execCommand('copy')&&ok()},
    ld:()=>{try{G=read(decodeURIComponent(escape(atob(a.value.trim()))));isN=null;G.at=Date.now();save();shut();tab='hill';build()}catch(e){SND.no();toast(t('bad'))}},
    rs:()=>modal(`<h2>${t('reset')}</h2><p>${t('resetB')}</p>${mbtn('y',t('resetY'),'red')}${mbtn('n',t('cancel'),'w')}`,b=>on(b,{n:shut,y:()=>{const l=G.lang;G=fresh();G.lang=l;save();shut();tab='hill';build();wrap.scrollTop=1e6}}))})})}
 
@@ -226,7 +228,7 @@ function talkTick(dt){if(talking||!free())return;if(queue.length){const id=queue
   if(l.length){const i=pick(l);oldS.push(i);if(oldS.length>Math.max(2,l.length-2))oldS.shift();sceneT=150+Math.random()*120;talkT=22+Math.random()*16;return void hold(()=>scene(SCENES[i]))}sceneT=60}
  const kin=Math.random()<.28,cs=Object.keys(SOLO).filter(c=>(WHO[c].kin!=null)==kin&&here(c)&&SOLO[c].some(okLine));if(!cs.length){talkT=kin?.5:12;return}
  const c=pick(cs),id=pick(SOLO[c].filter(okLine));mark(id);talkT=20+Math.random()*18;hold(()=>passer(c,id))}
-document.addEventListener('visibilitychange',()=>{if(!ac)return;try{document.hidden?ac.suspend():ac.resume()}catch(e){}});
+document.addEventListener('visibilitychange',()=>{if(!ac)return;try{(document.hidden?ac.suspend():ac.resume()).catch(()=>{})}catch(e){}});
 
 /* ---- start ---- */
 $('#gear').onclick=settings;$('#recbtn').onclick=recInfo;$('#event').onclick=openEv;
@@ -239,7 +241,7 @@ addEventListener('resize',zoom);addEventListener('pagehide',save);document.addEv
 let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
 try{G=raw?read(raw):fresh()}catch(e){G=fresh()}
 if(!raw&&!/^el/i.test(navigator.language||'el'))G.lang='en';
-zoom();build();wrap.scrollTop=1e6;back((Date.now()-G.at)/1000);requestAnimationFrame(x=>{last=x;frame(x)});
+zoom();build();wrap.scrollTop=1e6;back((Date.now()-G.at)/1000);requestAnimationFrame(x=>{last=x;frame(x)});wake();ambTick();
 const loadSave=x=>{const g=read(x),at=+JSON.parse(x).at||Date.now();G=g;isN=null;ev=null;$('#event').hidden=true;G.at=Date.now();save();shut();tab='hill';build();wrap.scrollTop=1e6;back((Date.now()-at)/1000)};
-window.GAME={ui:{modal,shut,mbtn,on,toast,TL,esc,eur,pn,settings},pack,load:loadSave,st:()=>({tab,area:G.area,made:G.life,auto:G.s.some(x=>x.m),cap:offCap()}),passer,scene,hold,say,talk:f=>f({get ac(){return ac},get amb(){return amb},get bub(){return bub},get srcs(){return srcs},get talking(){return talking},set talkT(v){talkT=v},get talkT(){return talkT},set sceneT(v){sceneT=v},old,BUF}),story,present,recInfo,souCard,travel,placeCard,offer,openEv,go,build,save,paint,drawTer};
+window.GAME={ui:{modal,shut,mbtn,on,toast,TL,esc,eur,pn,settings},pack,load:loadSave,lang:()=>G.lang,st:()=>({tab,area:G.area,made:G.life,auto:G.s.some(x=>x.m),cap:offCap()}),passer,scene,hold,say,talk:f=>f({get ac(){return ac},get amb(){return amb},get bub(){return bub},get srcs(){return srcs},get talking(){return talking},set talkT(v){talkT=v},get talkT(){return talkT},set sceneT(v){sceneT=v},old,BUF}),story,present,recInfo,souCard,travel,placeCard,offer,openEv,go,build,save,paint,drawTer};
 }
