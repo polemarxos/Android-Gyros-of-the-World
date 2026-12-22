@@ -1,0 +1,77 @@
+/* Cloud save and phone notifications. Both work only inside the Android app (or a local test), so the page shows nothing about them elsewhere.
+   Server: the broker on the user's own Oracle machine. Account: a random data key, sealed once with the password and once with the recovery key.
+   The save is sealed with the data key on the phone; the server only ever sees sealed text. */
+(()=>{
+const D=window.Droid,ON=!!D||/[?&]cloud\b/.test(location.search);window.CLOUDROW=()=>'';window.CLOUDBIND=()=>{};if(!ON)return;
+const U=GAME.ui,{modal,shut,mbtn,on,toast,TL,esc}=U,URLB='wss://boardgamesagk.duckdns.org/mqtt',ROOT='bg/gyros/v1/',ITER=210000,AZ='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const te=new TextEncoder,td=new TextDecoder,b64=a=>{let s='';for(const x of new Uint8Array(a))s+=String.fromCharCode(x);return btoa(s)},un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+let C={};try{C=JSON.parse(localStorage.gyros_cloud||'{}')||{}}catch(e){}if(!C.dev)C.dev=b64(rnd(6));
+const keep=()=>{try{localStorage.gyros_cloud=JSON.stringify(C)}catch(e){}};keep();
+/* ---- a very small MQTT client: open, do the work, close ---- */
+const str=s=>{const b=te.encode(s);return[b.length>>8,b.length&255,...b]};
+const pkt=(h,b)=>{const o=[h];let l=b.length;do{const d=l%128;l=l>>7;o.push(d|(l?128:0))}while(l);return new Uint8Array([...o,...b])};
+function net(work){return new Promise((ok,no)=>{let ws,buf=[],msgs={},wait=[],id=1,done=0;const end=(f,v)=>{if(done)return;done=1;clearTimeout(T);try{ws.send(new Uint8Array([0xe0,0]));ws.close()}catch(e){}f(v)},T=setTimeout(()=>end(no,Error('net')),15000);
+ const need=k=>new Promise(r=>wait.push([k,r])),hit=k=>{const i=wait.findIndex(w=>w[0]==k);if(i>=0)wait.splice(i,1)[0][1]()};
+ try{ws=new WebSocket(URLB,'mqtt')}catch(e){return end(no,Error('net'))}ws.binaryType='arraybuffer';ws.onerror=ws.onclose=()=>end(no,Error('net'));
+ ws.onopen=()=>ws.send(pkt(0x10,[...str('MQTT'),4,2,0,60,...str('gy'+Array.from(rnd(8),x=>x.toString(16).padStart(2,'0')).join(''))]));
+ ws.onmessage=e=>{buf.push(...new Uint8Array(e.data));for(;;){let l=0,m=1,i=1;for(;;){if(i>=buf.length)return;const d=buf[i++];l+=(d&127)*m;m*=128;if(d<128)break}if(buf.length<i+l)return;const h=buf[0],b=buf.slice(i,i+l);buf=buf.slice(i+l);
+  if(h==0x20){if(b[1])return end(no,Error('net'));api().then(v=>end(ok,v),x=>end(no,x))}else if(h>>4==3){const n=b[0]*256+b[1];msgs[td.decode(new Uint8Array(b.slice(2,2+n)))]=td.decode(new Uint8Array(b.slice(2+n)))}else if(h==0xd0)hit('pong');else if(h==0x40)hit('ack'+(b[0]*256+b[1]))}};
+ const api=()=>work({get:async t=>{const n=id++;ws.send(pkt(0x82,[n>>8,n&255,...str(ROOT+t),0]));ws.send(new Uint8Array([0xc0,0]));await need('pong');const m=msgs[ROOT+t];return m?JSON.parse(m):null},
+  put:async(t,o)=>{const n=id++;ws.send(pkt(0x33,[...str(ROOT+t),n>>8,n&255,...te.encode(JSON.stringify(o))]));await need('ack'+n)}})})}
+/* ---- keys ---- */
+const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode(s))).slice(0,12),x=>x.toString(16).padStart(2,'0')).join('');
+const clean=s=>(s||'').trim().toLowerCase().replace(/[^a-z0-9_]/g,''),cleanR=s=>(s||'').toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g,'');
+const derive=async(p,salt,iter)=>crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},await crypto.subtle.importKey('raw',te.encode(p),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+const raw=k=>crypto.subtle.importKey('raw',k,'AES-GCM',false,['encrypt','decrypt']);
+const seal=async(k,d)=>{const iv=rnd(12);return b64(iv)+'.'+b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,d))},open=async(k,s)=>{const[a,b]=s.split('.');return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(a)},k,un(b)))};
+const newR=()=>Array.from(rnd(16),x=>AZ[x%32]).join('').replace(/(.{4})(?=.)/g,'$1-');
+const err=k=>Error(k);
+async function create(user,pw){const id=await hash('gyros-user:'+user),key=rnd(32),R=newR(),salt=rnd(16),rsalt=rnd(16),wrapP=await seal(await derive(pw,salt,ITER),key),wrapR=await seal(await derive(cleanR(R),rsalt,ITER),key);
+ await net(async n=>{if(await n.get('acct/'+id))throw err('taken');await n.put('acct/'+id,{v:1,iter:ITER,salt:b64(salt),wrapP,rsalt:b64(rsalt),wrapR,t:Date.now()})});C={dev:C.dev,user,id,key:b64(key)};keep();await up();return R}
+async function enter(user,secret,rec,npw){const id=await hash('gyros-user:'+user),a=await net(n=>n.get('acct/'+id));if(!a)throw err('nouser');let key;
+ if(!(a.iter>=1e4&&a.iter<=2e6))throw err('net');
+ try{key=await open(await derive(rec?cleanR(secret):secret,un(rec?a.rsalt:a.salt),a.iter),rec?a.wrapR:a.wrapP)}catch(e){throw err(rec?'badr':'badp')}
+ if(rec){const salt=rnd(16);a.salt=b64(salt);a.iter==ITER||(a.iter=a.iter);a.wrapP=await seal(await derive(npw,salt,a.iter),key);a.t=Date.now();await net(n=>n.put('acct/'+id,a))}
+ C={dev:C.dev,user,id,key:b64(key)};keep();return down()}
+/* ---- the save itself ---- */
+let lastTxt='',busy=0;
+const core=s=>s.replace(/"at":\d+/,'');
+async function up(){if(!C.key||busy)return;busy=1;try{const s=GAME.pack(),t=Date.now(),d=await seal(await raw(un(C.key)),te.encode(s));await net(n=>n.put('save/'+C.id,{v:1,t,dev:C.dev,d}));lastTxt=core(s);C.t=t;keep()}finally{busy=0}}
+async function down(){const r=await net(n=>n.get('save/'+C.id));if(!r)return null;try{return{t:r.t,dev:r.dev,s:td.decode(await open(await raw(un(C.key)),r.d))}}catch(e){throw err('broken')}}
+const info=s=>{try{const o=JSON.parse(s);return`${o.area+1}. ${U.pn(o.area)} · ${U.eur(o.cash)}`}catch(e){return'?'}},when=t=>new Date(t).toLocaleString(TL('el-GR','en-GB'),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+let asking=0;
+function choose(r,after){asking=1;modal(`<h2>${TL('Ποια πρόοδο κρατάμε;','Which progress do we keep?')}</h2><p>${TL('Στο cloud υπάρχει άλλη από αυτή του κινητού.','The cloud has a different one from this phone.')}</p><div class="row"><b>${TL('Στο cloud','In the cloud')}</b>${esc(info(r.s))}<br><small>${when(r.t)}</small></div><div class="row"><b>${TL('Σε αυτό το κινητό','On this phone')}</b>${esc(info(GAME.pack()))}</div>${mbtn('c',TL('Κράτα του cloud','Keep the cloud’s'))}${mbtn('p',TL('Κράτα του κινητού','Keep the phone’s'),'w')}`,b=>on(b,{
+ c:()=>{asking=0;shut();try{GAME.load(r.s);C.t=r.t;keep();lastTxt=core(r.s)}catch(e){toast(MSG.broken())}after&&after()},p:()=>{asking=0;shut();up().then(()=>toast(TL('Αποθηκεύτηκε στο cloud','Saved to the cloud')),fail);after&&after()}}))}
+const MSG={net:()=>TL('Δεν βρίσκω τον server. Έλεγξε το ίντερνετ.','Can’t reach the server. Check your internet.'),taken:()=>TL('Το όνομα υπάρχει ήδη. Διάλεξε άλλο.','That name is taken. Pick another.'),nouser:()=>TL('Δεν υπάρχει τέτοιο όνομα.','There is no such name.'),badp:()=>TL('Λάθος κωδικός.','Wrong password.'),badr:()=>TL('Λάθος κλειδί ανάκτησης.','Wrong recovery key.'),broken:()=>TL('Η αποθήκευση στο cloud δεν διαβάζεται. Η πρόοδος στο κινητό είναι εντάξει.','The cloud save can’t be read. Your phone’s progress is fine.'),
+ u:()=>TL('Το όνομα θέλει 3 ως 16 λατινικά γράμματα ή αριθμούς.','The name needs 3 to 16 letters or digits.'),p:()=>TL('Ο κωδικός θέλει τουλάχιστον 8 χαρακτήρες.','The password needs at least 8 characters.'),same:()=>TL('Οι δύο κωδικοί δεν είναι ίδιοι.','The two passwords are not the same.')};
+const say=e=>(MSG[e.message]||MSG.net)(),fail=e=>toast(say(e));
+const fld=(id,l,ty='text',ac='off')=>`<label class="row"><b>${l}</b><input id="${id}" type="${ty}" autocomplete="${ac}" autocapitalize="none" spellcheck="false" maxlength="64"></label>`;
+function form(k){const rec=k=='rec',neu=k=='new';modal(`<h2>${neu?TL('Νέος λογαριασμός','New account'):rec?TL('Νέος κωδικός','New password'):TL('Σύνδεση','Sign in')}</h2>${fld('cu',TL('Όνομα χρήστη','User name'),'text','username')}${rec?fld('cr',TL('Κλειδί ανάκτησης','Recovery key')):''}${fld('cp',rec?TL('Ο νέος κωδικός','The new password'):TL('Κωδικός','Password'),'password',neu||rec?'new-password':'current-password')}${neu||rec?fld('c2',TL('Ξανά ο κωδικός','The password again'),'password','new-password'):''}<p class="cerr" role="alert"></p>${mbtn('go',neu?TL('Δημιουργία','Create'):rec?TL('Αλλαγή κωδικού','Change password'):TL('Σύνδεση','Sign in'))}${k=='in'?mbtn('f',TL('Ξέχασα τον κωδικό','I forgot my password'),'w'):''}${mbtn('x',TL('Πίσω','Back'),'w')}`,b=>{const v=i=>(b.querySelector('#'+i)||{value:''}).value,E=b.querySelector('.cerr'),go=b.querySelector('[data-b=go]');
+ on(b,{x:panel,f:()=>form('rec'),go:async()=>{const u=v('cu').trim().toLowerCase(),p=v('cp');if(u!=clean(u)||u.length<3||u.length>16)return E.textContent=MSG.u();if((neu||rec)&&p.length<8)return E.textContent=MSG.p();if((neu||rec)&&p!=v('c2'))return E.textContent=MSG.same();
+  go.disabled=true;E.textContent=TL('Ένα λεπτάκι…','One moment…');try{if(neu){const R=await create(u,p);key(R)}else{const r=await enter(u,rec?v('cr'):p,rec,p);if(!r){await up();panel()}else if(core(r.s)==core(GAME.pack()))panel();else choose(r)}}catch(e){if(b.isConnected){go.disabled=false;E.textContent=say(e)}else fail(e)}}})})}
+function key(R){modal(`<h2>${TL('Κλειδί ανάκτησης','Recovery key')}</h2><p>${TL('Γράψ’ το κάπου. Αν ξεχάσεις τον κωδικό, μόνο με αυτό παίρνεις πίσω την πρόοδό σου. Δεν θα το ξαναδείς.','Write it down. If you forget your password, only this brings your progress back. You won’t see it again.')}</p><div class="rkey">${R}</div>${mbtn('c',TL('Αντιγραφή','Copy'),'w')}${mbtn('ok',TL('Το έγραψα','I wrote it down'))}`,b=>on(b,{c:()=>navigator.clipboard&&navigator.clipboard.writeText(R).then(()=>toast(TL('Αντιγράφηκε','Copied')),()=>{}),ok:panel}))}
+function panel(){if(!C.key)return modal(`<h2>Cloud save</h2><p>${TL('Κράτα την πρόοδό σου ασφαλή και συνέχισε σε άλλο κινητό. Κλειδώνεται με τον κωδικό σου πριν φύγει από το κινητό.','Keep your progress safe and go on with another phone. It is locked with your password before it leaves the phone.')}</p>${mbtn('n',TL('Νέος λογαριασμός','New account'))}${mbtn('i',TL('Έχω λογαριασμό','I have an account'),'w')}${mbtn('x',TL('Πίσω','Back'),'w')}`,b=>on(b,{n:()=>form('new'),i:()=>form('in'),x:U.settings}));
+ modal(`<h2>Cloud save</h2><p>${TL('Συνδεδεμένος ως','Signed in as')} <b>${esc(C.user)}</b></p><p>${C.t?TL('Τελευταία αποθήκευση: ','Last saved: ')+when(C.t):''}</p>${mbtn('s',TL('Αποθήκευση τώρα','Save now'))}${mbtn('d',TL('Πάρε την πρόοδο του cloud','Get the cloud’s progress'),'w')}${mbtn('o',TL('Αποσύνδεση','Sign out'),'w')}${mbtn('x',TL('Πίσω','Back'),'w')}`,b=>on(b,{s:()=>up().then(()=>{toast(TL('Αποθηκεύτηκε στο cloud','Saved to the cloud'));b.isConnected&&panel()},fail),d:()=>down().then(r=>r?choose(r):toast(TL('Δεν υπάρχει κάτι στο cloud ακόμα.','Nothing in the cloud yet.')),fail),o:()=>{C={dev:C.dev};keep();panel()},x:U.settings}))}
+/* saves by itself: every 2 minutes if something changed, and when the game goes to the back */
+let ready=0;const auto=()=>{if(ready&&C.key&&!asking&&core(GAME.pack())!=lastTxt)up().catch(()=>{})};setInterval(auto,120000);
+async function first(){if(!C.key){ready=1;return}try{const r=await down();if(r&&r.dev!=C.dev&&r.t>(C.t||0)){const ask=()=>{if(document.querySelector('#modal').hidden)choose(r,()=>ready=1);else setTimeout(ask,1500)};return ask()}ready=1}catch(e){if(e.message=='net')setTimeout(first,60000);else ready=1}}
+setTimeout(first,1500);
+/* ---- notifications of the phone ---- */
+let N;try{N=localStorage.gyros_note}catch(e){}
+const setN=v=>{N=v;try{localStorage.gyros_note=v}catch(e){}};
+const hm=t=>{const d=new Date(t),h=d.getHours();if(h>=22||h<10){if(h>=22)d.setDate(d.getDate()+1);d.setHours(10,15,0,0)}return d.getTime()};
+window.GAMENOTES=()=>{if(N!='1'||GAME.st().made<1)return[];const now=Date.now(),s=GAME.st(),l=[],T=TL('Ο Γύρος του Κόσμου','Gyros of the World');
+ if(s.auto)l.push([now+s.cap*1e3,T,TL(`Το ταμείο στο μέρος «${U.pn(s.area)}» γέμισε. Έλα να το αδειάσεις!`,`The till in ${U.pn(s.area)} is full. Come and empty it!`)]);
+ l.push([now+30*36e5,TL('Γιαγιά Τασούλα','Grandma Tasoula'),TL('Έφαγες; Τα μαγαζιά σε ρωτάνε.','Have you eaten? The shops are asking for you.')]);l.push([now+78*36e5,TL('Πεθερά Ευτέρπη','Mother-in-law Efterpi'),TL('Τρεις μέρες άφαντος. Εγώ δεν λέω τίποτα.','Three days without a sign. I’m not saying anything.')]);
+ let p=0;return l.map(([a,t,x])=>[hm(a),t,x]).sort((a,b)=>a[0]-b[0]).filter(x=>{const k=x[0]-p>6*36e5;if(k)p=x[0];return k})};
+const plan=()=>{if(D&&D.plan)try{D.plan(JSON.stringify(GAMENOTES()))}catch(e){}};
+const askN=()=>modal(`<h2>${TL('Να σε φωνάζουμε;','Shall we call you?')}</h2><p>${TL('Όταν γεμίζει το ταμείο, οι συγγενείς σού στέλνουν μια ειδοποίηση. Ποτέ τη νύχτα.','When the till is full, the family sends you a notification. Never at night.')}</p>${mbtn('y',TL('Ναι, φωνάξτε με','Yes, call me'))}${mbtn('n',TL('Όχι','No'),'w')}`,b=>on(b,{y:()=>{setN('1');shut();D&&D.askNotify&&D.askNotify()},n:()=>{setN('0');shut()}}));
+setInterval(()=>{if(N==null&&D&&GAME.st().auto&&GAME.st().made>2e4&&document.querySelector('#modal').hidden)askN()},45000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){plan();auto()}else{D&&D.plan&&D.plan('[]');if(C.key&&ready){ready=0;first()}}});
+/* ---- rows in the settings ---- */
+window.CLOUDROW=()=>`<div class="row two"><b>${TL('Ειδοποιήσεις','Notifications')}</b><div class="seg">${[['1',TL('Ναι','On')],['0',TL('Όχι','Off')]].map(([v,s])=>`<button data-n="${v}" class="${(N||'0')==v?'on':''}" aria-pressed="${(N||'0')==v}">${s}</button>`).join('')}</div></div>${mbtn('cl','Cloud save'+(C.key?': '+C.user:''),'w')}`;
+window.CLOUDBIND=b=>{on(b,{cl:panel});b.querySelectorAll('[data-n]').forEach(e=>e.onclick=()=>{setN(e.dataset.n);if(N=='1'&&D&&D.askNotify)D.askNotify();U.settings()})};
+/* the back button of the phone: closes a window, then goes to the shops, then leaves */
+window.BACKKEY=()=>{const m=document.querySelector('#modal');if(!m.hidden){const b=m.querySelector('[data-b=x],[data-b=no],[data-b=n]');b&&b.click();return true}if(GAME.st().tab!='hill'){GAME.go('hill');return true}return false};
+window.CLOUDTEST={create,enter,up,down,get C(){return C},hm};
+})();

@@ -1,0 +1,3 @@
+<resources><style name="App" parent="android:Theme.Material.Light.NoActionBar">
+<item name="android:windowBackground">#e8443a</item><item name="android:statusBarColor">@android:color/transparent</item><item name="android:navigationBarColor">@android:color/transparent</item>
+<item name="android:windowLightNavigationBar" tools:targetApi="27" xmlns:tools="http://schemas.android.com/tools">true</item><item name="android:colorAccent">#e8443a</item></style></resources>

@@ -1,0 +1,245 @@
+/* Screens, taps, saving and the clock. Rules are in logic.js, words in text.js, pictures in art.js. */
+'use strict';
+{
+const $=q=>document.querySelector(q),KEY='gyros1',app=$('#app'),wrap=$('#hillwrap'),side=$('#hillside');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const LOOK=[{k:'cap',capc:'#e8443a',shirt:'#4fb865',bg:'#bfe3a8'},{k:'cap',shirt:'#e8443a',bg:'#9fd8d2'},{k:'yia',shirt:'#6a5a90',bg:'#f7a8b8'},{k:'bald',mou:1,hair:'#6b5560',shirt:'#7a8a55',bg:'#ffd34d'},{k:'bun',hair:'#8d8a96',shirt:'#3477c6',bg:'#ffc79a'},{k:'long',hair:'#e0b040',shirt:'#ff5fa2',bg:'#d3a6ee'},{hair:'#20151f',shirt:'#fff',bg:'#8fd0ea'},{k:'curl',hair:'#8a3a1c',shirt:'#e8443a',bg:'#ffe08a'}];
+const face=(o,bg,look)=>`<svg viewBox="0 0 82 92" aria-hidden="true"><rect width="82" height="92" fill="${bg}"/>${G2(41,118,man(0,0,{...o,acc:look||'',hat:o.nox?o.hat:SEA?SEA.hat:''}),1.95)}</svg>`;
+const sn=i=>G.area?AREAS[G.area].shops[i][G.lang]:t('shops')[i],pn=a=>AREAS[a][G.lang];
+const name=i=>t('names')[i];
+const STEP=188,TOP=392,ROAD=276;let awNew=0,tab='hill',isN=null,els=[],last=performance.now(),evAt=70,ev=null,evLeft=0,popAt=[],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---- saving ---- */
+const pack=()=>{G.at=Date.now();return JSON.stringify(G)};
+let wiped=0;const save=()=>{if(!wiped)try{localStorage.setItem(KEY,pack())}catch(e){}};
+function read(txt){const o=JSON.parse(txt),f=fresh();if(!o||o.v!==1||!Array.isArray(o.s)||o.s.length!=SHOPS.length)throw 0;
+ const nn=(x,d)=>typeof x=='number'&&isFinite(x)&&x>=0?x:d;
+ for(const k of['cash','run','life','rec','sold','all','tod','at','play','ev','tut','taps','alife','arec'])f[k]=nn(o[k],f[k]);
+ f.all=Math.min(f.all,ALLUP.length);f.s=o.s.map(s=>({n:Math.floor(nn(s.n,0)),p:Math.min(nn(s.p,0),1),on:s.on?1:0,m:s.m?1:0,u:Math.min(nn(s.u,0),TIERS.length)}));
+ f.boost=(Array.isArray(o.boost)?o.boost:[]).filter(b=>nn(b.m,0)&&nn(b.left,0)).map(b=>({m:b.m,left:Math.min(b.left,300),...(b.r?{r:1}:{})}));
+ f.lv=SHOPS.map((_,i)=>Math.min(LVMAX,Math.floor(nn((o.lv||[])[i],0))));f.ach=(Array.isArray(o.ach)?o.ach:[]).filter((a,i,l)=>AWARDS.some(x=>x.id===a)&&l.indexOf(a)==i);
+ f.seen=(Array.isArray(o.seen)?o.seen:[]).filter((a,i,l)=>EVENTS.some(x=>x.id===a)&&l.indexOf(a)==i);f.nx=(Array.isArray(o.nx)?o.nx:[]).filter(x=>x&&EVENTS.some(e=>e.id===x.id)).map(x=>({id:x.id,at:nn(x.at,0)}));f.rc=(Array.isArray(o.rc)?o.rc:[]).filter(x=>typeof x=='string').slice(-6);
+ for(const k of['up','party','cat','hide','bad','night','away','rec','gift',...SEASONS.map(s=>'g_'+s.id)])if(o.st&&nn(o.st[k],0))f.st[k]=o.st[k];if(!o.st)f.st.rec=f.rec;f.area=Math.min(AREAS_N-1,Math.floor(nn(o.area,0)));if(o.alife===undefined){f.alife=f.life;f.arec=f.st.rec||0}
+ if(o.rs&&typeof o.rs=='object')for(const k of['c','w','f','k','p','v'])if(nn(o.rs[k],0))f.rs[k]=o.rs[k];if(o.rs&&typeof o.rs.day=='string')f.rs.day=o.rs.day.slice(0,20);f.sto=Math.min(25,Math.floor(nn(o.sto,0)));for(const k of['day','sun','gift'])if(typeof o[k]=='string')f[k]=o[k].slice(0,20);
+ f.lang=o.lang=='en'?'en':'el';f.snd=o.snd?1:0;f.amb=o.amb===0?0:1;f.vo=o.vo===0?0:1;if(['fast','real','day','night'].includes(o.clock))f.clock=o.clock;if([1,10,100,'next','max'].includes(o.buy))f.buy=o.buy;return f}
+
+/* ---- sound ---- */
+let ac;const tone=(f,d=.09,ty='triangle',v=.09,at=0)=>{if(!G.snd||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+at;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)};
+const SND={tap:()=>tone(240+Math.random()*50,.06),buy:()=>{tone(520,.08);tone(780,.12,'triangle',.09,.06)},hire:()=>[392,494,587,784].forEach((f,i)=>tone(f,.16,'triangle',.1,i*.08)),mile:()=>[587,740,880].forEach((f,i)=>tone(f,.14,'square',.035,i*.07)),bell:()=>{tone(880,.3,'sine',.12);tone(1174,.4,'sine',.1,.16)},no:()=>tone(150,.1,'sawtooth',.04)};
+addEventListener('pointerdown',()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume()}catch(e){}});
+
+/* ---- small helpers ---- */
+const zoom=()=>{const w=Math.min(innerWidth,480,innerHeight*.66),z=Math.max(.7,w/412);app.style.zoom=z;app.style.height=innerHeight/z+'px';app.dataset.z=z;if(w<innerWidth-1){app.style.left='50%'}};
+let tt;const toast=s=>{$('#toast').innerHTML='<span></span>';$('#toast span').textContent=s;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',2600)};
+const pop=(i,txt,big)=>{if(tab!='hill'||!$('#modal').hidden)return;const y=side.offsetHeight-ROAD-STEP*(i+1)+56-wrap.scrollTop;if(y<96||y>wrap.clientHeight)return;const e=document.createElement('div');e.className='pop'+(big?' big':'');e.textContent=txt;e.style.left=(i%2?300:110)+(Math.random()*50-25)+'px';e.style.top=y+'px';$('#fx').append(e);setTimeout(()=>e.remove(),1100)};
+let focusBack;
+function modal(html,bind){const m=$('#modal');focusBack=focusBack||document.activeElement;m.innerHTML=`<div class="box" role="dialog" aria-modal="true" tabindex="-1">${html}</div>`;m.hidden=false;for(const h of m.querySelectorAll('h2'))for(let z=24;z>13&&h.scrollWidth>h.clientWidth;)h.style.fontSize=--z+'px';m.firstChild.focus();bind&&bind(m.firstChild)}
+const shut=()=>{$('#modal').hidden=true;$('#modal').innerHTML='';focusBack&&focusBack.isConnected&&focusBack.focus();focusBack=null};
+const mbtn=(id,s,c='')=>`<button class="btn c ${c}" data-b="${id}">${esc(s)}</button>`;
+const on=(box,o)=>{for(const k in o){const b=box.querySelector(`[data-b="${k}"]`);if(b)b.onclick=o[k]}};
+
+/* ---- the hill ---- */
+const thumb=i=>`<svg viewBox="0 -150 214 156" aria-hidden="true">${i<0?G2(107,-64,pita(),2.4):placeShop(G.area,i)}</svg>`;
+function drawTer(i){const d=SHOPS[i],s=G.s[i],e=els[i],left=i%2==0,own=s.n>0;e.own=own;
+ e.el.innerHTML=[0,1].map(n=>`<svg class="${n?'n':'d'}" viewBox="0 -144 412 190" aria-hidden="true">${terrace(i,left,own,n,AREAS[G.area].gr,()=>placeShop(G.area,i))}</svg>`).join('')
+  +(own?`<button class="hit" style="left:${left?4:194}px" aria-label="${esc(sn(i))}"></button>`:'')
+  +`<div class="board ${own?'':'lock'}" style="left:${left?234:28}px">${own?`<div class="h ${sn(i).length>13?'ll':sn(i).length>10?'l':''}"><span>${esc(sn(i))}</span><span class="q"></span></div><div class="bar"><i></i><b></b></div><div class="sub"></div>`:`<div>${esc(sn(i))}</div><div class="sub"></div>`}<button class="btn ${own?'':'c'}"><span class="k"></span><span class="c"></span></button></div>`;
+ for(const [k,q] of [['q','.q'],['bar','.bar'],['fill','.bar i'],['inc','.bar b'],['sub','.sub'],['btn','.btn'],['k','.k'],['c','.c']])e[k]=e.el.querySelector(q);
+ if(own){const h=e.el.querySelector('.hit');h.onpointerdown=()=>tapShop(i);h.onclick=x=>{if(x.detail===0)tapShop(i)}}
+ e.btn.onclick=()=>{const was=G.s[i].n,r=buy(i);if(!r)return SND.no();if(!was){drawTer(i);SND.hire();G.tut=Math.max(G.tut,0)}else if(r.mile){SND.mile();toast(sn(i)+': '+t('mile'))}else SND.buy();paint();save()}}
+function tapShop(i){const s=G.s[i];G.taps++;RULE.tap&&RULE.tap();SND.tap();if(!s.m){if(!s.on)s.on=1;else s.p=Math.min(1,s.p+.06*tapPow()/time(i))}else s.p+=Math.min(.25,time(i)*.05)*tapPow()/time(i);if(sv(15)&&G.taps%100==0){const x=rate()*60;earn(x);toast(SOUV[15][G.lang]+': +'+eur(x))}}
+function build(){document.documentElement.lang=G.lang;document.title=t('title');$('#defs').innerHTML=`<svg width="0" height="0">${DEFS}</svg>`;
+ setArea();RULE=RULES[G.area];SEA=seasonNow();app.dataset.fx='';const A=AREAS[G.area];$('#sky').style.background=A.sky[1];
+ [['.d',0],['.n',1]].forEach(([c,n])=>{const e=$('#sky '+c);e.style.background=n?`linear-gradient(${mix(A.sky[0],'#0d0f38',.84)},${mix(A.sky[1],'#3a2a68',.74)} 62%,${mix(A.gr,'#1f2464',.7)} 62.2%)`:`linear-gradient(${A.sky[0]},${A.sky[1]} 62%,${mix(A.gr,A.sky[1],.55)} 62.2%)`;e.innerHTML=`<img alt="" src="${landImg(G.area,n,0)}">`});
+ const H=TOP+SHOPS.length*STEP+ROAD;side.style.height=H+'px';side.innerHTML='';els=[];
+ const st=document.createElement('div');st.className='ter';st.style.cssText=`bottom:0;height:${ROAD}px`;st.innerHTML=[0,1].map(n=>`<svg class="${n?'n':'d'}" style="height:${ROAD}px" viewBox="0 0 412 ${ROAD}" aria-hidden="true">${street(n)}</svg>`).join('')+(SEA?`<button id="tree" aria-label="${esc(SEA[G.lang])}">${[0,1].map(n=>{N=n;const o=`<svg class="${n?'n':'d'}" viewBox="-46 -112 178 116" aria-hidden="true">${SEA.obj()+G_(92,0,SEA.side())}</svg>`;N=0;return o}).join('')}<b>!</b></button>`:'')+`<div id="goal" style="top:124px"></div>`;
+ for(let i=SHOPS.length-1;i>=0;i--){const el=document.createElement('div');el.className='ter';el.style.bottom=ROAD+i*STEP-2+'px';side.append(el);els[i]={el};drawTer(i)}side.append(st);
+ const tp=document.createElement('div');tp.className='vista';tp.innerHTML=[0,1].map(n=>`<img alt="" class="${n?'n':'d'}" src="${landImg(G.area,n)}">`).join('')+`<b>${G.area+1}. ${pn(G.area)}</b>`;side.append(tp);
+ const tx=document.createElement('div');tx.className='walk';tx.id='taxi';tx.style.top='101px';tx.style.transform='translateX(-90px)';tx.innerHTML=[0,1].map(n=>{N=n;const o=`<svg class="${n?'n':'d'}" viewBox="-26 -62 52 64">${taxi()}</svg>`;N=0;return o}).join('');st.append(tx);
+ if(SEA)$('#tree').onclick=present;
+ $('#gear').innerHTML=`<svg viewBox="-13 -13 26 26"><path d="${[...Array(32)].map((_,i)=>{const a=(i-.5)*Math.PI/16,r=i%4<2?12.5:9;return (i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1)}).join('')}z" fill="#8a7b88" stroke="#2b1a2e" stroke-width="2" stroke-linejoin="round"/><circle r="3.6" fill="#fff6e2" stroke="#2b1a2e" stroke-width="2"/></svg>`;$('#gear').setAttribute('aria-label',t('set'));
+ $('#recbtn').innerHTML=`<svg viewBox="-13 -13 26 26">${P('M-10 -11h17q4 0 4 4v18h-17q-4 0-4-4z','#8a4fb0',2)+L('M-5 -4h10M-5 1h10','#fff',2)}</svg><b></b>`;$('#recbtn').setAttribute('aria-label',t('recs'));
+ $('#nav').innerHTML=[['hill','hill'],['man','kin'],['up','ups'],['cup','aw'],['map','world']].map(([ic,k])=>`<button data-t="${k}"><svg viewBox="-16 -14 32 28" aria-hidden="true">${ic=='cup'?trophy:icons[ic]}</svg>${t(k)}<span class="dot" hidden>!</span></button>`).join('');
+ document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));isN=null;go(tab,1)}
+function go(k,keep){tab=k;if(k=='aw')awNew=0;document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.t==k);b.setAttribute('aria-current',b.dataset.t==k?'page':'false')});const p=$('#page');p.hidden=k=='hill';p.className=k=='world'?'map':'';$('#amt').hidden=k!='hill';
+ if(k=='hill')p.innerHTML='';else{({kin:pKin,ups:pUps,aw:pAw,world:pWorld})[k](p);if(!keep)p.scrollTop=0}if(!keep)$('#toast').textContent='';paint()}
+
+/* ---- pages ---- */
+const skTxt=(i,L)=>{const v=SK_[i](L),n=i==3||i==4||i==7?Math.round(v*100):i==6?Math.round((1/v-1)*100):v;return t('fx')[i].replace('#',G.lang=='el'?String(n).replace('.',','):n)};
+function pKin(p){const lvOn=G.st.rec>0;p.innerHTML=`<h2>${t('kinT')}</h2><p>${t(lvOn?'lvS':'kinS').replace('+2%','+'+Math.round(recP()*100)+'%')}</p>`+SHOPS.map((d,i)=>`<div class="card"><div class="face">${face(LOOK[i],LOOK[i].bg,AREAS[G.area].look)}</div><div><div class="top"><h3>${esc(name(i))}</h3></div><div class="job">${sn(i)}${lvOn?`<span class="lv">${t('lvl')}${G.lv[i]}</span>`:''}</div><div class="say">${t('says')[i]}</div><div class="fx">${skTxt(i,G.lv[i])}</div>${lvOn&&G.lv[i]<LVMAX?`<div class="nx">${t('lvl')}${G.lv[i]+1}: ${skTxt(i,G.lv[i]+1)}</div>`:''}</div>${lvOn?`<div class="pw">${[5,10].map((n,k)=>`<span class="${G.lv[i]>=n?'ok':''}"><b>${n}</b>${LVP[i][k][G.lang]}</span>`).join('')}</div>`:''}${lvOn?'<div class="two">':''}${has(i)?`<div class="pill">${t('job')}</div>`:`<button class="btn c" data-h="${i}"></button>`}${lvOn?(G.lv[i]<LVMAX?`<button class="btn vio" data-l="${i}"><span>${t('lvl')}${G.lv[i]+1}</span><span>${num(lvCost(G.lv[i]),1)} ${t('recs')}</span></button>`:`<div class="pill">${t('top')}</div>`)+'</div>':''}</div>`).join('');
+ p.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const i=+b.dataset.h;if(!hire(i))return SND.no();SND.hire();toast(name(i)+t('works'));moment('hire',i);save();go('kin',1)});p.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l;if(!levelUp(i))return SND.no();SND.mile();toast(name(i)+': '+t('lvl')+G.lv[i]);moment('lvl',i);save();go('kin',1)})}
+const bdg=a=>`<svg viewBox="-26 -26 52 52" aria-hidden="true">${C(0,0,23.5,'#9fd8d2',2.4)+badge[a.ic]()}</svg>`,prog=(a,v)=>a.m?num(v):a.h?Math.floor(v/3600):num(Math.floor(v),1);
+let awTab=0;
+const vial=i=>i==21&&sv(21);
+function souCard(i){const S=SOUV[i],own=sv(i),can=vial(i)&&G.sun!=new Date().toDateString();modal(`<div class="pic sou ${own?'':'no'}"><svg viewBox="-16 -16 32 32">${GLYPH[S.g]()}</svg></div><h2>${S[G.lang]}</h2><p><b>${S.d[G.lang]}</b></p><p>${t('from')}${i+1}. ${pn(i)}</p>${vial(i)?mbtn('u',t(can?'use':'used'),can?'':'off'):''}${mbtn('x',t('close'),'w')}`,b=>on(b,{x:shut,u:()=>{if(!can)return SND.no();G.sun=new Date().toDateString();G.boost.push({m:10,left:30});SND.mile();save();shut();go('hill')}}))}
+function pSou(p){const n=SOUV.filter((_,i)=>sv(i)).length;p.innerHTML=`${awSeg()}<p>${t('souS')}</p><div class="bar cnt"><i style="transform:scaleX(${n/24})"></i><b>${n}${t('of')}24</b></div><div class="shelf">${SOUV.map((S,i)=>`<button class="${sv(i)?'':'no'}" data-s="${i}"><svg viewBox="-16 -16 32 32" aria-hidden="true">${GLYPH[S.g]()}</svg><span>${pn(i)}</span></button>`).join('')}</div>`;segOn(p);p.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>souCard(+b.dataset.s))}
+const awSeg=()=>`<div class="seg tabs">${['awT','souT'].map((k,i)=>`<button data-k="${i}" class="${i==awTab?'on':''}" aria-pressed="${i==awTab}">${t(k)}</button>`).join('')}</div>`,segOn=p=>p.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{awTab=+b.dataset.k;go('aw')});
+function pAw(p){if(awTab)return pSou(p);const l=[...AWARDS].sort((a,b)=>G.ach.includes(a.id)-G.ach.includes(b.id)||b.v()/b.n-a.v()/a.n),k=G.ach.length;p.innerHTML=`${awSeg()}<p>${t('awS').replace('+1%','+'+Math.round(awP()*100)+'%')}</p><div class="bar cnt"><i style="transform:scaleX(${k/AWARDS.length})"></i><b>${k}${t('of')}${AWARDS.length}: ${t('profit')}+${Math.round(k*awP()*100)}%</b></div>`+l.map(a=>{const ok=G.ach.includes(a.id),v=Math.min(a.v(),a.n);return `<div class="aw ${ok?'':'no'}">${bdg(a)}<div><h3>${a[G.lang][0]}</h3><small>${a[G.lang][1]}</small>${ok?'':`<div class="pr"><i><b style="width:${v/a.n*100}%"></b></i>${prog(a,v)} / ${prog(a,a.n)}</div>`}</div></div>`}).join('');segOn(p)}
+const upName=u=>u.i<0?t('upAll')[u.t]:(G.area?u.t<3?UPT[AREAS[G.area].shops[u.i].f][u.t][G.lang=='el'?0:1]:0:t('up')[u.i][u.t])||t('upN')+(u.t+1);
+let upKey='';const upK=()=>G.lang+has(3)+G.all+G.s.map(s=>s.u+(s.n?'a':'b')).join();
+function pUps(p){upKey=upK();const l=upgrades();p.innerHTML=`<h2>${t('upsT')}</h2><p>${t(has(3)?'upsD':'upsS').replace('#',Math.round(sk(3)*100))}</p>`+(l.length?l.map(u=>`<div class="up">${thumb(u.i)}<div><h3>${upName(u)}</h3><small>${u.i<0?t('all'):sn(u.i)}: ${t('x3')}</small></div><button class="btn" data-u="${u.i}" data-c="${u.c}">${eur(u.c)}</button></div>`).join(''):`<p>${t('none')}</p>`);
+ p.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const i=+b.dataset.u;if(!upgrade(i))return SND.no();SND.hire();toast((i<0?t('all'):sn(i))+': '+t('x3'));save();go('ups',1)})}
+let mapW=1000;
+/* The map: greece.jpg with the route and stops drawn on top. Drag to move. */
+function mapSvg(){const big=mapW>600,k=1000/mapW*.98,pk=big?k:k*.62;return `<svg viewBox="0 0 2000 1992">`+ROUTE.legs.map((l,i)=>{const dn=i<G.area;return l.sea?`<path d="${l.d}" fill="none" stroke="#123a5a" stroke-width="${12*pk}" opacity=".35" stroke-linecap="round"/><path id="leg${i}" d="${l.d}" fill="none" stroke="${dn?'#ffd34d':'#fff'}" stroke-width="${7*pk}" stroke-dasharray="${2*pk} ${16*pk}" stroke-linecap="round"/>`:`<path d="${l.d}" fill="none" stroke="#2b1a2e" stroke-width="${13*pk}" stroke-linecap="round" stroke-linejoin="round"/><path id="leg${i}" d="${l.d}" fill="none" stroke="${dn?'#ff8a2a':'#fff6e2'}" stroke-width="${8*pk}" stroke-linecap="round" stroke-linejoin="round"/>`}).join('')
+ +ROUTE.stops.map(([x,y],i)=>{const cur=i==G.area,on=i<=G.area,nm=pn(i),[a,b]=TAG[i],X=x+a*k,Y=y+b*k,w=(nm.length*17.5+58)*k,lab=big;return `<g data-p="${i}" tabindex="0" role="button" aria-label="${i+1}. ${esc(nm)}" style="cursor:pointer">`+(lab?`<path d="M${x} ${y}L${X} ${Y}" stroke="#2b1a2e" stroke-width="${3.5*k}"/>`:`<circle cx="${x}" cy="${y}" r="${30*pk}" fill="transparent"/>`)+`<circle cx="${x}" cy="${y}" r="${(cur?18:12)*pk}" fill="${on?'#e8443a':'#fff6e2'}" stroke="#2b1a2e" stroke-width="${5*pk}"/>`+(lab?`<rect x="${X-w/2}" y="${Y-25*k}" width="${w}" height="${50*k}" rx="${16*k}" fill="${cur?'#ffd34d':on?'#ffe9b0':'#fff6e2'}" stroke="#2b1a2e" stroke-width="${4.5*k}"/><circle cx="${X-w/2+25*k}" cy="${Y}" r="${17*k}" fill="${on?'#e8443a':'#5b4a60'}"/><text x="${X-w/2+25*k}" y="${Y+9*k}" font-family="Num" font-weight="900" font-size="${26*k}" fill="#fff" text-anchor="middle">${i+1}</text><text x="${X+19*k}" y="${Y+11.5*k}" font-family="Num" font-weight="900" font-size="${35*k}" fill="#2b1a2e" text-anchor="middle">${esc(nm)}</text>`:'')+'</g>'}).join('')+`<g id="van"></g></svg>`}
+function vanAt(x,y){const v=$('#van');if(v)v.innerHTML=`<g transform="translate(${x} ${y-30*1000/mapW}) scale(${1.9*1000/mapW})">${pita()}</g>`}
+function drawMap(cx,cy){const b=$('#mapin');b.style.width=mapW+'px';b.innerHTML=`<img alt="" draggable="false" src="greece.jpg">`+mapSvg();const [x,y]=ROUTE.stops[G.area];vanAt(x,y);const m=$('#mapbox'),z=mapW/2000;m.scrollLeft=(cx??x)*z-m.clientWidth/2;m.scrollTop=(cy??y)*z-m.clientHeight*.55;
+ b.querySelectorAll('[data-p]').forEach(e=>{const f=()=>{if(!dragged)placeCard(+e.dataset.p)};e.onclick=f;e.onkeydown=k=>{if(k.key=='Enter')f()}});$('#mz').textContent=t(mapW>600?'whole':'near')}
+let dragged=0;
+const souRow=(i,h)=>`<div class="sr"><svg viewBox="-16 -16 32 32" aria-hidden="true">${GLYPH[SOUV[i].g]()}</svg><span><b>${h}${SOUV[i][G.lang]}</b>${SOUV[i].d[G.lang]}</span></div>`;
+function placeCard(i){const A=AREAS[i],R=RULES[i];modal(`<img class="land" alt="" src="${landImg(i,0)}"><h2>${i+1}. ${pn(i)}</h2><p>${esc(A.sub[G.lang])}</p><div class="rl"><b>${R.n[G.lang]}</b>${R.d[G.lang]}</div>${souRow(i,sv(i)?'✓ ':t('win'))}${i?`<p class="sl">${A.shops.map(s=>`<span><svg viewBox="-14 -14 28 28" aria-hidden="true">${GLYPH[s.g]()}</svg>${esc(s[G.lang])}</span>`).join('')}</p>`:''}${(G.sto>i?mbtn('st',t('stoB'),'w'):'')}${mbtn('x',i==G.area?t('letsgo'):t('close'))}`,b=>on(b,{x:()=>{shut();if(tab=='hill')storyDue()},st:()=>{shut();story(i)}}))}
+function pWorld(p){p.innerHTML=`<div id="mapbox"><div id="mapin"></div></div><button id="mz"></button><div class="sell"><h3 id="art"></h3><div class="bar cnt" style="margin:0 0 10px"><i id="arf"></i><b id="arc"></b></div><p id="kb"></p><button class="btn c" id="trv"></button></div><div class="sell"><h3>${t('sellT')}</h3><p>${t('sellB').replace('+2%','+'+Math.round(recP()*100)+'%')}</p><div class="g"><span id="ha"></span><span id="hb"></span></div><div class="g"><span id="ga"></span><span id="gb"></span></div><button class="btn c" id="sellb">${t('sellBtn')}</button></div>`;
+ drawMap();$('#mz').onclick=()=>{mapW=mapW>600?412:1000;drawMap()};
+ const m=$('#mapbox');let d=null;m.onpointerdown=e=>{dragged=0;if(e.pointerType=='mouse')d=[e.clientX,e.clientY,m.scrollLeft,m.scrollTop]};m.onpointermove=e=>{if(!d)return;const z=+app.dataset.z,x=(e.clientX-d[0])/z,y=(e.clientY-d[1])/z;if(Math.abs(x)+Math.abs(y)>6)dragged=1;m.scrollLeft=d[2]-x;m.scrollTop=d[3]-y};m.onpointerup=m.onpointerleave=()=>d=null;
+ $('#trv').onclick=()=>{if(!canMove())return SND.no();const left=Math.min(...G.lv)<LVMAX&&G.rec>=lvCost(Math.min(...G.lv));modal(`<img class="land" alt="" src="${landImg(G.area+1,0)}"><h2>${t('trav2')}${pn(G.area+1)}${G.lang=='el'?';':'?'}</h2><p>${t('travB')}</p>${souRow(G.area,t('win'))}${left?`<p><b>${t('travW')}${num(G.rec,1)}</b></p>`:''}${mbtn('y',t('travY'))}${mbtn('n',t('cancel'),'w')}`,b=>on(b,{n:shut,y:travel}))};
+ $('#sellb').onclick=()=>{const r=recipes();if(r<1)return SND.no();modal(`<h2>${t('sure')}</h2><p>${t('sureB')}<b>${num(r,1)} ${t(r==1?'rec1':'recs')}</b>.</p>${mbtn('y',t('yes'),'red')}${mbtn('n',t('cancel'),'w')}`,b=>on(b,{n:shut,y:()=>{sell();shut();save();SND.hire();tab='hill';build();wrap.scrollTop=1e6;toast(t('sold'))}}))}}
+/* The trip: the pita follows the road on the map, then the new place opens. */
+function travel(){shut();const a=G.area;if(!move())return;save();drop();SND.mile();const done=()=>{tab='hill';build();wrap.scrollTop=0;modal(`<h2>${t('won')}</h2><div class="pic sou"><svg viewBox="-16 -16 32 32">${GLYPH[SOUV[a].g]()}</svg></div><h2>${SOUV[a][G.lang]}</h2><p><b>${SOUV[a].d[G.lang]}</b></p>${mbtn('x',t('letsgo'))}`,b=>on(b,{x:()=>{shut();placeCard(G.area)}}));SND.hire();wrap.scrollTo({top:0});setTimeout(()=>wrap.scrollTo({top:1e6,behavior:reduce?'auto':'smooth'}),900)};
+ const l=$('#leg'+a);if(reduce||!l)return done();$('#page').scrollTop=0;mapW=1000;tripping=1;G.area=a;drawMap();G.area=a+1;const q=$('#leg'+a),L=q.getTotalLength(),s=performance.now(),D=3200,m=$('#mapbox');(function f(n){const k=Math.min(1,(n-s)/D),e=k*k*(3-2*k),p=q.getPointAtLength(L*e);vanAt(p.x,p.y);m.scrollLeft=p.x/2-m.clientWidth/2;m.scrollTop=p.y/2-m.clientHeight*.55;if(k<1)requestAnimationFrame(f);else setTimeout(()=>{tripping=0;done()},500)})(s)}
+let tripping=0;
+/* ---- story, recipes, Christmas ---- */
+const CAST=i=>i==8?{o:{k:'long',hair:'#c9622e',shirt:'#4fb865',apron:1},bg:'#ffc79a',n:t('lena')}:{o:LOOK[i],bg:LOOK[i].bg,n:name(i)};
+function story(i,end){const S=STORY[i];if(!S)return end&&end();let k=0;const pl=Math.min(i,AREAS_N-1),show=()=>{const [w,el,en]=S[k],c=w==9?null:CAST(w);modal(`<img class="land" alt="" src="${landImg(pl,0)}"><div class="say2 ${c?'':'note'}">${c?`<div class="face">${face(c.o,c.bg,AREAS[pl].look)}</div>`:`<div class="face bk"><svg viewBox="-16 -16 32 32">${badge.book()}</svg></div>`}<div><b>${esc(c?c.n:t('granp'))}</b><p>${G.lang=='el'?el:en}</p></div></div><div class="dots">${S.map((_,j)=>`<i class="${j<=k?'on':''}"></i>`).join('')}</div>${mbtn('go',k<S.length-1?t('stoN'):t('letsgo'))}${k<S.length-1?mbtn('no',t('stoS'),'w'):''}`,b=>{if(k)b.style.animation='none';on(b,{go:()=>{SND.tap();if(++k<S.length)show();else fin()},no:()=>fin()})})},fin=()=>{shut();if(i>=G.sto)G.sto=i+1;save();end&&end()};show()}
+const storyDue=()=>{if(G.sto<=G.area&&$('#modal').hidden&&tab=='hill'){G.sto=G.area;story(G.area)}else if(G.area==AREAS_N-1&&G.arec>=AREA&&G.sto==AREAS_N&&$('#modal').hidden)story(AREAS_N)};
+function recInfo(){const r=recipes(),pc='+'+Math.round(recP()*100)+'%';modal(`<h2>${t('recT')}</h2><div class="big" style="color:#7a3fa0">${num(G.rec,1)}</div><ul class="info">${t('recI').map(s=>`<li>${s.replace('+2%',pc).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</li>`).join('')}</ul><p><b>${r?t('recN')+num(r,1)+'.':t('notyet')+eur(Math.max(0,nextRec()))}</b></p>${mbtn('m',t('recM'))}${mbtn('x',t('close'),'w')}`,b=>on(b,{x:shut,m:()=>{shut();go('world')}}))}
+/* One present a day. Christmas opens a box, the other holidays let you pick one of three. */
+function present(){if(!SEA)return;const d=today().toDateString();if(SEA.id=='xmas')return boxDay(d);const art=`<div class="pic wide"><svg viewBox="-60 -116 120 122">${SEA.obj()}</svg></div>`,T=`<h2>${SEA[G.lang]}</h2>`,L=G.lang=='el'?0:1;
+ if(G.gift==d)return modal(`${art}${T}<p>${t('xN')}</p>${mbtn('x','OK')}`,b=>on(b,{x:shut}));
+ modal(`${art}${T}<p>${SEA.ask[L]}</p>${(L?SEA.pickE:SEA.pick).map((s,i)=>mbtn('g'+i,s)).join('')}${mbtn('no',t('cancel'),'w')}`,b=>{const go=()=>{G.gift=d;stat('g_'+SEA.id);const u=Math.random(),k=u<.45?0:u<.85?1:2,x=Math.max(rate(true)*[2700,5400,14400][k],G.run*.2,200);earn(x);if(k==2){G.rec+=5;stat('rec',5)}save();SND[k==2?'mile':'hire']();modal(`${art}<h2>${t('sW')[k]}</h2><div class="big">+${eur(x)}</div>${k==2?`<p><b>+5 ${t('recs')}</b></p>`:''}${mbtn('x',t('col'))}`,b=>on(b,{x:shut}))};on(b,{no:shut,g0:go,g1:go,g2:go})})}
+function boxDay(d){if(G.gift==d)return modal(`<h2>${t('xT')}</h2><p>${t('xN')}</p>${mbtn('x','OK')}`,b=>on(b,{x:shut}));G.gift=d;stat('gift');const x=Math.max(rate(true)*3600,G.run*.2,200),big=[25,1].includes(today().getDate());earn(x);if(big){G.rec+=10;stat('rec',10)}save();SND.hire();
+ modal(`<div class="pic" style="width:150px;height:124px"><svg viewBox="-46 -112 92 116">${xtree()}</svg></div><h2>${t('xT')}</h2><p>${t('xB')}</p><div class="big">+${eur(x)}</div>${big?`<p><b>${t('xR')}</b></p>`:''}${mbtn('x',t('col'))}`,b=>on(b,{x:shut}))}
+function credits(){const li=n=>SNDCRED.filter(c=>c[3]==n).map(c=>`<li><b>${esc(c[2])}</b> ${esc(c[1])} <small>#${c[0]}</small></li>`).join('');
+ modal(`<h2>${TL('Οι ήχοι των τόπων','The sounds of the places')}</h2><p>${TL('Αληθινές ηχογραφήσεις από το freesound.org. Τις κόψαμε, τις καθαρίσαμε και τις ανακατέψαμε.','Real recordings from freesound.org. We cut, cleaned and mixed them.')}</p><div class="cred"><h3>${TL('Με άδεια Creative Commons Attribution 3.0','Under Creative Commons Attribution 3.0')}</h3><small>creativecommons.org/licenses/by/3.0</small><ul>${li(1)}</ul><h3>${TL('Χαρισμένες σε όλους (CC0). Ευχαριστούμε!','Given to everyone (CC0). Thank you!')}</h3><ul>${li(0)}</ul></div>${mbtn('x','OK')}`,b=>on(b,{x:settings}))}
+function settings(){const seg=(id,opts,cur)=>`<div class="seg">${opts.map(([v,s])=>`<button data-s="${id}" data-v="${v}" class="${v==cur?'on':''}" aria-pressed="${v==cur}">${s}</button>`).join('')}</div>`;
+ modal(`<h2>${t('set')}</h2><div class="row"><b>${t('lang')}</b>${seg('lang',[['el','Ελληνικά'],['en','English']],G.lang)}</div>${[['amb',TL('Ήχοι του τόπου','Sounds of the place')],['vo',TL('Φωνές','Voices')],['snd',TL('Ήχοι κουμπιών','Button sounds')]].map(([k,n])=>`<div class="row two"><b>${n}</b>${seg(k,[[1,t('on')],[0,t('off')]],G[k])}</div>`).join('')}<div class="row"><b>${t('clock')}</b>${seg('clock',Object.entries(t('ck')),G.clock)}</div><div class="row"><div class="stat"><span>${t('total')}</span><span>${eur(G.life)}</span></div><div class="stat"><span>${t('sales')}</span><span>${G.sold}</span></div></div><div class="row"><b>${t('bk')}</b>${t('bkB')}<textarea id="code" spellcheck="false" aria-label="${t('bk')}"></textarea><div class="seg" style="margin-top:6px"><button data-b="cp">${t('copy')}</button><button data-b="ld">${t('load')}</button></div></div>${window.CLOUDROW?CLOUDROW():''}${mbtn('cr',TL('Ποιοι ηχογράφησαν τους ήχους','Who recorded the sounds'),'w')}${mbtn('x',t('close'))}${mbtn('rs',t('reset'),'w')}`,b=>{
+  const a=b.querySelector('#code');a.value=btoa(unescape(encodeURIComponent(pack())));
+  b.querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>{G[e.dataset.s]=['snd','amb','vo'].includes(e.dataset.s)?+e.dataset.v:e.dataset.v;if(!G.vo)hush();ambTick();save();const y=wrap.scrollTop;build();wrap.scrollTop=y;settings()});
+  window.CLOUDBIND&&CLOUDBIND(b);on(b,{x:shut,cr:credits,cp:()=>{a.select();const ok=()=>toast(t('copied'));navigator.clipboard?navigator.clipboard.writeText(a.value).then(ok,()=>document.execCommand('copy')&&ok()):document.execCommand('copy')&&ok()},
+   ld:()=>{try{G=read(decodeURIComponent(escape(atob(a.value.trim()))));isN=null;G.at=Date.now();save();shut();tab='hill';build()}catch(e){SND.no();toast(t('bad'))}},
+   rs:()=>modal(`<h2>${t('reset')}</h2><p>${t('resetB')}</p>${mbtn('y',t('resetY'),'red')}${mbtn('n',t('cancel'),'w')}`,b=>on(b,{n:shut,y:()=>{const l=G.lang;G=fresh();G.lang=l;save();shut();tab='hill';build();wrap.scrollTop=1e6}}))})})}
+
+/* ---- random events ---- */
+const evFace=e=>e.w=='santa'?face({hair:'#fff',beard:1,shirt:'#e8443a',nox:1,hat:'santa'},'#9fd8d2'):e.w=='goblin'?face({skin:'#7fb55a',ears:1,hair:'#3a5a2a',shirt:'#8a5532',nox:1},'#ffd34d'):e.w=='goat'?`<svg viewBox="0 0 82 92" aria-hidden="true"><rect width="82" height="92" fill="#bfe3a8"/>${G2(35,84,goat(),1.45)}</svg>`:e.w=='cat'?`<svg viewBox="0 0 82 92" aria-hidden="true"><rect width="82" height="92" fill="#9fd8d2"/>${G2(38,84,cat(0,0),2.9)}</svg>`:face({k:e.w,hair:'#5a4030',shirt:e.c,capc:e.c,mou:e.w=='cap'||e.w=='bald'},'#ffd34d',AREAS[G.area].look);
+function offer(k){let e=k!=null&&EVENTS[k];if(!e){const i=G.nx.findIndex(x=>x.at<=G.ev);if(i>=0){const n=G.nx.splice(i,1)[0].id;e=EVENTS.find(x=>x.id==n)}else{const l=EVENTS.filter(x=>!x.next&&!G.rc.includes(x.id)&&(!x.area||x.area==G.area)&&(!x.s||SEA&&x.s==SEA.id)&&(!x.ny||[30,31,1,2].includes(today().getDate()))),loc=pick(l.filter(x=>x.area||x.s));e=loc&&Math.random()<.3?loc:pick(l)}}ev=e;evLeft=45;const b=$('#event');b.innerHTML=evFace(ev);b.setAttribute('aria-label',ev[G.lang][0]);b.hidden=false;SND.bell()}
+const drop=()=>{ev=null;$('#event').hidden=true;evAt=(110+Math.random()*110)*(has(6)?sk(6):1)*(sv(11)?.75:1)};
+/* What each answer does, worked out by trying it on a pretend player with bad and good luck. */
+function hint(a){const L=G.lang=='el',long=s=>{s=Math.round(s);return s<60?s+(L?' δεύτερα':' seconds'):(s%60?dur(s):s/60)+(s==60?(L?' λεπτό':' minute'):(L?' λεπτά':' minutes'))},loc=x=>G.lang=='el'?String(x).replace('.',','):String(x),one=r=>{const st=JSON.stringify(G.st),o=[],later=[];
+  a.f({r,fee:x=>o.push(t('hFee').replace('#',loc(+(x*100*(sv(4)?.5:1)).toFixed(1)))),later:()=>later.push(1),boost:(m,l)=>o.push(t('hBoost').replace('#',loc(m))+long(l*(sv(8)&&m>1?2:1))),pay:s=>{o.push(t('hPay').replace('#',long(s*evPay())));return 1}});G.st=JSON.parse(st);return o.length?o.join(', '):t(later.length?'hLater':'hNone')};
+ const x=one(.1),y=one(.9);return x==y?x:t('hRisk')+x+t('hOr')+y}
+const evBtn=(k,a)=>`<button class="btn c ev" data-b="${k}"><span>${a[G.lang]}</span><small>${hint(a)}</small></button>`;
+function openEv(){const e=ev;if(!e)return;drop();const L=G.lang;
+ modal(`<div class="pic">${evFace(e)}</div><h2>${e[L][0]}</h2><p>${e[L][1]}</p>${evBtn('0',e.a[0])}${evBtn('1',e.a[1])}`,b=>{const ans=k=>()=>{G.ev++;if(!G.seen.includes(e.id))G.seen.push(e.id);G.rc=[...G.rc.filter(x=>x!=e.id),e.id].slice(-6);if(e.w=='cat')stat('cat');
+  const o=e.a[k].f({r:Math.random(),fee:x=>G.cash*=1-x*(sv(4)?.5:1),later:(id,n)=>{if(!G.nx.some(x=>x.id==id))G.nx.push({id,at:G.ev+n})},boost:(m,left)=>G.boost.push({m,left:left*(sv(8)&&m>1?2:1)}),pay:s=>{const x=Math.max(rate()*s,G.cash*.03,20)*evPay();earn(x);return x}});if(o.bad)stat('bad');SND[o.x?'hire':o.bad?'no':'buy']();save();
+  modal(`<div class="pic">${evFace(e)}</div><p>${o[L]}</p>${o.x?`<div class="big">+${eur(o.x)}</div>`:''}${mbtn('x','OK')}`,b=>on(b,{x:shut}))};on(b,{0:ans(0),1:ans(1)})})}
+
+/* ---- people in the street ---- */
+const SK=['#eeb58a','#d99a6c','#f3c6a0','#b97a50'],SHC=['#4fb865','#ff8a2a','#5b8bd0','#ffd34d','#c7566b','#7a8a55','#8a4fb0'],HR=['#3a2430','#7b3f22','#e0b040','#20151f','#8d8a96'],pick=a=>a[Math.floor(Math.random()*a.length)];let walkers=0;
+const roadSeen=()=>side.offsetHeight-wrap.scrollTop-ROAD+150<wrap.clientHeight;
+function walker(f){if(reduce||!f&&walkers>5||tab!='hill'||document.hidden)return;const y0=side.offsetHeight-wrap.scrollTop-ROAD,vis=[-1];G.s.forEach((s,i)=>{const y=y0-STEP*i;if(s.n&&y>110&&y<wrap.clientHeight+60)vis.push(i,i)});
+ if(f){const a=app.getBoundingClientRect(),k=412/a.width;for(let j=vis.length;j--;)if(vis[j]<0?!roadSeen():(els[vis[j]].el.getBoundingClientRect().top-a.top)*k+143<262)vis.splice(j,1)}if(!vis.length)return;const i=pick(vis),host=i<0?$('#goal').parentElement:els[i].el,e=document.createElement('div');e.className='walk';e.style.top=(i<0?34:143)+'px';const o={k:pick(['','','long','cap','bald','bun','curl']),skin:pick(SK),shirt:pick(SHC),hair:pick(HR),capc:pick(SHC),mou:Math.random()<.2,hat:SEA&&Math.random()<.7?SEA.hat:''};if(o.k)o.mou=o.k=='bald';if(f){const h=o.hat;for(const k in o)delete o[k];Object.assign(o,{skin:SK[0]},f.o,{hat:h})}
+ const draw=a=>{N=isN?1:0;e.innerHTML=`<svg viewBox="-26 -62 52 64"><g class="b"${f&&f.s?` transform="scale(${f.s})"`:''}>${man(0,0,{...o,arm:a||o.arm})}</g></svg>`;N=0};draw(0);host.append(e);walkers++;
+ const L=i<0?null:i%2==0,from=i<0?(Math.random()<.5?-30:442):L?-30:442,to=i<0?412-from:L?26:386,sp=1000/42,flip=(a,b)=>b<a?' scaleX(-1)':'';
+ const mv=(a,b,cb)=>{e.style.transform=`translateX(${b}px)`;e.animate([{transform:`translateX(${a}px)${flip(a,b)}`},{transform:`translateX(${b}px)${flip(a,b)}`}],{duration:Math.abs(b-a)*sp}).onfinish=cb},end=()=>{e.remove();walkers--};
+ if(i<0){draw(!f&&Math.random()<.5);mv(from,to,end)}else mv(from,to,()=>setTimeout(()=>{if(!e.isConnected)return walkers--;draw(i==1||i==0||i==2);mv(to,from,end)},f?f.stay:900));if(f)e.wait=i<0?2.6:1.5;return e}
+function taxiGo(ms){const e=$('#taxi');if(!e||reduce)return;e.animate([{transform:'translateX(-80px)'},{transform:'translateX(500px)'}],{duration:ms>0?ms:5200})}
+
+/* ---- repaint ---- */
+const set=(e,s)=>{if(e&&e.textContent!==s)e.textContent=s};
+function goal(){const g=t('goals'),s=G.s;if(canMove())return g[8];if(!G.alife&&!s[0].on)return g[0];if(s[0].n<4&&!s[1].n)return g[1];if(!s[1].n)return g[2];if(!s.some(x=>x.m))return g[3];for(let i=0;i<8;i++){if(!s[i].n)return g[4]+sn(i);if(!s[i].m&&(i<2||!s[i+1]||s[i+1].n))return g[5]+name(i)}return g[canMove()?8:recipes()<1?6:7]}
+function paint(){const n=night();if(n!==isN){if(isN===false&&n)stat('night');isN=n;app.classList.toggle('night',n)}
+ set($('#cash'),eur(G.cash));$('#cash').classList.toggle('sm',$('#cash').textContent.length>11);set($('#rate'),(app.dataset.fx=='fog'?'? ? ?':eur(rate()))+' '+t('persec'));set($('#recbtn b'),num(G.rec,1));
+ set($('#goal'),goal());
+ const rs=RULE.st(),ru=$('#rule'),rh=`<small>${esc(RULE.n[G.lang])}</small><b>${esc(rs.s)}</b>`;if(ru.dataset.was!=rh){ru.innerHTML=rh;ru.dataset.was=rh}ru.classList.toggle('live',!!rs.live);ru.classList.toggle('ready',!!rs.ready);ru.hidden=tab!='hill';
+ const fx=RULE.fx&&RULE.on()?RULE.fx:SEA&&SEA.sky?'flake':'';if(SEA)$('#tree').classList.toggle('new',G.gift!=today().toDateString());if(app.dataset.fx!=fx){app.dataset.fx=fx;$('#weather').innerHTML=fx=='snow'||fx=='confetti'||fx=='flake'?[...Array(fx=='flake'?13:26)].map((_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:${-(i*.43)%5}s;animation-duration:${3.4+(i%5)*.6}s;${fx=='confetti'?'background:'+['#e8443a','#ffd34d','#4fb865','#ff5fa2','#3477c6'][i%5]:fx=='flake'?'background:'+SEA.sky[i%SEA.sky.length]+(SEA.up?';animation-direction:reverse':'')+(SEA.conf?';border-radius:1px;height:10px':''):''}"></i>`).join(''):''}const fog=fx=='fog';
+ const am=$('#amt'),al={max:t('max'),next:t('nxt')}[G.buy]||'×'+G.buy,ah=t('amt')+': <b>'+al+'</b>';if(am.dataset.was!=ah){am.innerHTML=ah;am.dataset.was=ah}
+ const bh=G.boost.map(b=>`<span class="${b.m<1?'bad':''}">×${G.lang=='el'?String(b.m).replace('.',','):b.m} ${dur(b.left)}</span>`).join('');if($('#boosts').dataset.was!=bh){$('#boosts').innerHTML=bh;$('#boosts').dataset.was=bh}
+ els.forEach((e,i)=>{if(e.own!=G.s[i].n>0)drawTer(i);const s=G.s[i],k=amount(i),c=cost(i,k);e.btn.classList.toggle('off',G.cash<c);set(e.c,eur(c));
+  if(!s.n){set(e.k,'');set(e.sub,t(i==0||G.s[i-1].n?'free':'soon'));return}
+  const T=time(i),fast=s.m&&T<.4;set(e.q,'×'+s.n);set(e.k,'×'+k);set(e.inc,fog?'? ? ?':fast?eur(pay(i)*avg(i)/T)+'/'+t('s'):'+'+eur(pay(i)));e.bar.classList.toggle('full',!!fast);
+  const nm=mileList().find(m=>m>s.n),w=SHOPS[i].when,now=w&&w==(night()?'night':'day');
+  set(e.sub,!s.m&&!s.on?t('tap'):T>5&&(s.m||s.on)&&Math.floor(G.play/4)%2?t('in')+dur(Math.max(1,(1-s.p)*T)):now&&Math.floor(G.play/4)%3==0?t(w=='day'?'day':'nig'):nm?t('nextx')+nm:t('every')+dur(T))});
+ const dots={kin:SHOPS.some((d,i)=>G.s[i].n&&!G.s[i].m&&G.cash>=mgOf(i)),ups:upgrades().some(u=>u.c<=G.cash),aw:awNew&&tab!='aw',world:canMove()||recipes()>=Math.max(20,G.rec)};
+ document.querySelectorAll('#nav button').forEach(b=>b.querySelector('.dot').hidden=!dots[b.dataset.t]);
+ if(tab=='kin')document.querySelectorAll('[data-h]').forEach(b=>{const i=+b.dataset.h,o=G.s[i].n;set(b,o?eur(mgOf(i)):t('need')+sn(i));b.classList.toggle('off',!o||G.cash<mgOf(i))});if(tab=='kin')document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('off',G.rec<lvCost(G.lv[+b.dataset.l])));
+ if(tab=='ups'){if(upKey!=upK())pUps($('#page'));document.querySelectorAll('[data-u]').forEach(b=>b.classList.toggle('off',G.cash<+b.dataset.c))}
+ if(tab=='world'){const r=recipes(),ar=Math.min(AREA,G.arec),nxt=G.area<AREAS_N-1;set($('#art'),nxt?pn(G.area)+' → '+pn(G.area+1):ar<AREA?pn(G.area):t('allG'));set($('#kb'),t('keyb')+'×'+num(KEY5**G.area,1));$('#trv').hidden=!nxt;set($('#trv'),nxt?t('travel')+pn(G.area+1):'');$('#trv').classList.toggle('off',!canMove());$('#arf').style.transform=`scaleX(${ar/AREA})`;set($('#arc'),num(ar,1)+t('of')+AREA+' '+t('recs'));set($('#ha'),t('have')+num(G.rec,1)+' '+t(G.rec==1?'rec1':'recs'));set($('#hb'),t('profit')+'+'+num(G.rec*recP()*100,1)+'%');
+  if(r<1){set($('#ga'),t('notyet')+eur(Math.max(0,nextRec())));set($('#gb'),'')}else{set($('#ga'),'+'+num(r,1)+' '+t(r==1?'rec1':'recs'));set($('#gb'),t('profit')+'+'+num(r*recP()*100,1)+'%')}$('#sellb').classList.toggle('off',r<1)}}
+
+/* ---- clock ---- */
+let awT=0;const daily=()=>{const d=new Date().toDateString();if(!sv(7)||G.day==d)return;G.day=d;const x=rate(true)*1800;if(x>0){earn(x);toast(t('gift')+eur(x));SND.hire()}};
+const award=()=>{const l=newAwards();if(!l.length)return;awNew=1;SND.mile();toast(l.length>2?t('gotN').replace('#',l.length):t('got')+l.map(a=>a[G.lang][0]).join(', '));save();if(tab=='aw')go('aw',1)};
+let amT=0,slow=0,wk=0,svT=0,tx=6;
+function onPay(i,x,party){const T=time(i),now=performance.now();if(party){pop(i,t('party')+num(party),1);SND.mile();return}if(T<.4||now-(popAt[i]||0)<700)return;popAt[i]=now;pop(i,'+'+eur(x))}
+function back(sec){if(sec<60)return;const x=away(sec);if(x>0){stat('away');save();modal(`<h2>${t('back')}</h2><p>${t('backB')}</p><div class="big">${eur(x)}</div><p>${t('backT')+dur(Math.round(sec/60)*60)}${sec>offCap()?t('cap').replace('12',Math.round(offCap()/3600)):''}</p>${mbtn('x',t('col'))}`,b=>on(b,{x:()=>{SND.hire();shut();const w=G.s.map((s,i)=>s.m&&MOMENT.back[i]?i:-1).filter(i=>i>=0);if(w.length)moment('back',pick(w))}}))}}
+function frame(now){requestAnimationFrame(frame);let dt=(now-last)/1000;last=now;if(dt>60){back(dt);dt=0}
+ if(tripping)return;if(dt>0){tick(dt,onPay);RULE.tick(dt);slow+=dt;wk+=dt;svT+=dt;if(!talking)tx-=dt;talkTick(dt);
+  if($('#modal').hidden){if(ev){if((evLeft-=dt)<0)drop()}else if(G.s[1].n&&(evAt-=dt)<0)offer()}
+  els.forEach((e,i)=>{if(e.fill)e.fill.style.transform=`scaleX(${Math.min(1,G.s[i].p)})`});
+  talkFrame();if(slow>.1){slow=0;paint();if((amT+=1)>6){amT=0;ambTick()}}if((awT+=dt)>1&&$('#modal').hidden){awT=0;if((seasonNow()||{}).id!=(SEA||{}).id&&$('#modal').hidden){const y=wrap.scrollTop;build();wrap.scrollTop=y}daily();award();storyDue()}if(wk>1.3){wk=0;walker()}if(svT>5){svT=0;save()}if(tx<0){tx=14+Math.random()*12;taxiGo()}}
+}
+
+/* Street sound and voices. The words are in lines.js, the recordings in snd_*.js, loaded only when needed.
+   Each place has snd_amb<number>.js: a loop, then short sounds (a bell, a horn, a gull) that come at random. AMB in ambidx.js says where they are. */
+const BUF={},WAIT={},KEEP=[];
+const TL=(el,en)=>G.lang=='el'?el:en;
+/* ---- recordings ---- */
+window.SNDPACK=(k,b)=>{const s=atob(b),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);const end=x=>{if(x){BUF[k]=x;if(k[0]!='a'){KEEP.push(k);if(KEEP.length>6)delete BUF[KEEP.shift()]}}const w=WAIT[k]||[];delete WAIT[k];w.forEach(f=>f(x))};
+ try{ac.decodeAudioData(a.buffer,end,()=>end(null))}catch(e){end(null)}};
+function sndLoad(k){return new Promise(ok=>{if(BUF[k]||!ac)return ok(BUF[k]||null);if(WAIT[k])return WAIT[k].push(ok);WAIT[k]=[ok];const e=document.createElement('script');e.src='snd_'+k+'.js';e.onload=()=>e.remove();e.onerror=()=>{e.remove();const w=WAIT[k]||[];delete WAIT[k];w.forEach(f=>f(null))};document.head.append(e)})}
+const chOf=id=>id.replace(/\d/g,'');
+async function clip(id){const c=VCLIP[id];if(!c||!G.vo||!ac||ac.state!='running')return null;const b=await sndLoad(chOf(id));return b&&{b,s:c[0],d:c[1]}}
+/* ---- background sound ---- */
+let amb=null,talking=0;
+function ambTick(){const k=G.amb&&ac&&ac.state=='running'&&AMB[G.area]?'amb'+G.area:'';
+ if(amb&&amb.k!=k){const o=amb;amb=null;try{o.g.gain.setTargetAtTime(0,ac.currentTime,.4);o.src&&o.src.stop(ac.currentTime+2);o.ev&&o.ev.stop(ac.currentTime+2)}catch(e){}if(o.k!='amb'+G.area)delete BUF[o.k]}
+ if(k&&!amb){const a=amb={k,g:ac.createGain(),f:ac.createBiquadFilter()};a.g.gain.value=0;a.f.type='lowpass';a.f.frequency.value=16000;a.f.connect(a.g).connect(ac.destination);
+  sndLoad(k).then(b=>{if(!b||amb!=a)return;const s=a.src=ac.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=.25;s.loopEnd=.25+AMB[k.slice(3)][0];s.connect(a.f);s.start(0,.25);a.b=b;a.t=ac.currentTime+4+Math.random()*5})}
+ if(amb&&amb.b&&ac.currentTime>amb.t){const l=AMB[G.area];if(talking||l.length<2)amb.t=ac.currentTime+2;else{let i;do i=1+Math.floor(Math.random()*(l.length-1));while(i==amb.i&&l.length>2);amb.i=i;const s=amb.ev=ac.createBufferSource(),g=ac.createGain();s.buffer=amb.b;g.gain.value=.7+Math.random()*.4;s.connect(g).connect(amb.f);s.start(0,l[i][0],l[i][1]);amb.t=ac.currentTime+l[i][1]+7+Math.random()*14}}
+ if(amb){const n=ac.currentTime;amb.g.gain.setTargetAtTime((isN?.5:.95)*(talking?.45:1)*(tab=='hill'?1:.45),n,.35);amb.f.frequency.setTargetAtTime(isN?2600:16000,n,.8)}}
+/* ---- one line ---- */
+const whoN=c=>c.kin!=null?CAST(c.kin).n:c.n[G.lang=='el'?0:1],whoF=c=>{const k=c.kin!=null?CAST(c.kin):c;return face(k.o,k.bg,AREAS[G.area].look)};
+let bub=null,srcs=[];
+const hush=()=>{srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[]};
+function bubble(id,e){const f=id.split('+')[0],c=WHO[chOf(f)],two=id.includes('+'),x=document.createElement('div');x.className=e?'bub':'say3 '+(bubble.side=1-(bubble.side||0)?'r':'');
+ x.innerHTML=(e?'':`<div class="f">${whoF(c)}</div>`)+`<p><b>${esc(two?id.split('+').map(i=>whoN(WHO[chOf(i)])).join(' + '):whoN(c))}</b>${esc(LINES[f][G.lang=='el'?0:1])}</p>`;$('#fx').append(x);bub={x,e};talkFrame();return x}
+function talkFrame(){if(!bub||!bub.e)return;const e=bub.e.firstChild||bub.e,a=app.getBoundingClientRect(),r=e.getBoundingClientRect(),k=412/a.width,w=bub.x.offsetWidth/2||90,h=bub.x.offsetHeight||40;if(!bub.e.isConnected||!r.width){bub.x.style.opacity=0;return}
+ const px=(r.left+r.width/2-a.left)*k,py=(r.top-a.top)*k,x=Math.max(w+8,Math.min(404-w,px)),y=Math.max(104+h,py+2);bub.x.style.left=x-w+'px';bub.x.style.top=y-h-9+'px';bub.x.style.setProperty('--t',Math.max(14,Math.min(2*w-14,px-x+w))+'px')}
+const nap=s=>new Promise(f=>setTimeout(f,s*1000));
+async function say(id,e){const cs=await Promise.all(id.split('+').map(clip)),txt=LINES[id.split('+')[0]][G.lang=='el'?0:1];let d=1.1+txt.length*.058;const got=cs.filter(Boolean),x=bubble(id,e);
+ if(got.length){d=Math.max(...got.map(c=>c.d));got.forEach(c=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=c.b;g.gain.value=.95/got.length**.5;s.connect(g).connect(ac.destination);s.start(ac.currentTime+.05,c.s,c.d);srcs.push(s)})}
+ await nap(d+.12);if(G.lang!='el'&&got.length)await nap(.5);srcs=[];if(bub&&bub.x==x)bub=null;x.classList.add('out');setTimeout(()=>x.remove(),220)}
+/* ---- who talks, and when ---- */
+let talkT=9,sceneT=75,old=[],oldS=[],queue=[];
+const free=()=>$('#modal').hidden&&!document.hidden&&!tripping,car=()=>G.area!=17,lenaHere=()=>G.area>=8;
+const here=c=>{const w=WHO[c];return w.kin==8?lenaHere():w.kin!=null?!!G.s[w.kin].m:c=='tx'?car():true};
+const okLine=id=>!old.includes(id),mark=id=>{old.push(id);if(old.length>25)old.shift()};
+function moment(k,i){const id=MOMENT[k][i];if(id)queue=[id]}
+async function hold(f){talking=1;ambTick();try{await f()}catch(e){hush();if(bub){bub.x.remove();bub=null}}talking=0;ambTick()}
+async function passer(c,id){const w=WHO[c];if(w.kin!=null||reduce)return say(id);clip(id);
+ if(w.taxi){if(!roadSeen())return say(id);taxiGo(9500);await nap(1.3);return say(id,$('#taxi'))}
+ const c0=VCLIP[id],e=walker({o:w.o,s:w.s,stay:((G.vo&&c0?c0[1]:1.1+LINES[id][0].length*.058)+.6)*1000});if(!e)return say(id);await nap(e.wait);return say(id,e)}
+async function scene(s){for(const id of s.l){if(!free())return;mark(id);await say(id);await nap(.12)}}
+function talkTick(dt){if(talking||!free())return;if(queue.length){const id=queue.shift();mark(id);talkT=Math.max(talkT,8);return void hold(()=>say(id))}
+ if(tab!='hill')return;talkT-=dt;sceneT-=dt;if(talkT>0)return;
+ if(sceneT<0){const l=SCENES.map((s,i)=>i).filter(i=>{const s=SCENES[i];return !oldS.includes(i)&&(s.from||0)<=G.area&&(!s.cars||car())&&s.l.every(x=>x.split('+').every(y=>here(chOf(y))))});
+  if(l.length){const i=pick(l);oldS.push(i);if(oldS.length>Math.max(2,l.length-2))oldS.shift();sceneT=150+Math.random()*120;talkT=22+Math.random()*16;return void hold(()=>scene(SCENES[i]))}sceneT=60}
+ const kin=Math.random()<.28,cs=Object.keys(SOLO).filter(c=>(WHO[c].kin!=null)==kin&&here(c)&&SOLO[c].some(okLine));if(!cs.length){talkT=kin?.5:12;return}
+ const c=pick(cs),id=pick(SOLO[c].filter(okLine));mark(id);talkT=20+Math.random()*18;hold(()=>passer(c,id))}
+document.addEventListener('visibilitychange',()=>{if(!ac)return;try{document.hidden?ac.suspend():ac.resume()}catch(e){}});
+
+/* ---- start ---- */
+$('#gear').onclick=settings;$('#recbtn').onclick=recInfo;$('#event').onclick=openEv;
+$('#rule').onclick=()=>{const s=RULE.st();if(s.ready&&RULE.go){SND.buy();RULE.go();paint();save()}else modal(`<h2>${RULE.n[G.lang]}</h2><p>${RULE.d[G.lang]}</p>${mbtn('x','OK')}`,b=>on(b,{x:shut}))};
+RT={toast,pop:s=>{const e=document.createElement('div');e.className='pop';e.textContent=s;e.style.left='110px';e.style.top=wrap.clientHeight-40+'px';$('#fx').append(e);setTimeout(()=>e.remove(),1100)},ask:(r,opts,say)=>modal(`<h2>${r.n[G.lang]}</h2><p>${say||r.d[G.lang]}</p>${opts.map((o,i)=>mbtn('o'+i,o[0])).join('')}${mbtn('no',t('cancel'),'w')}`,b=>on(b,{no:shut,...Object.fromEntries(opts.map((o,i)=>['o'+i,()=>{o[1]();SND.mile();shut();paint();save()}]))}))};
+$('#amt').onclick=()=>{const o=[1,10,100,'next','max'];G.buy=o[(o.indexOf(G.buy)+1)%o.length];SND.tap();paint()};
+$('#modal').onclick=e=>{if(e.target.id=='modal'&&e.target.querySelector('[data-b=x],[data-b=n],[data-b=no]'))shut()};
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#modal').hidden&&$('#modal [data-b=x],#modal [data-b=n],#modal [data-b=no]'))shut()});
+addEventListener('resize',zoom);addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
+try{G=raw?read(raw):fresh()}catch(e){G=fresh()}
+if(!raw&&!/^el/i.test(navigator.language||'el'))G.lang='en';
+zoom();build();wrap.scrollTop=1e6;back((Date.now()-G.at)/1000);requestAnimationFrame(x=>{last=x;frame(x)});
+const loadSave=x=>{const g=read(x),at=+JSON.parse(x).at||Date.now();G=g;isN=null;ev=null;$('#event').hidden=true;G.at=Date.now();save();shut();tab='hill';build();wrap.scrollTop=1e6;back((Date.now()-at)/1000)};
+window.GAME={ui:{modal,shut,mbtn,on,toast,TL,esc,eur,pn,settings},pack,load:loadSave,st:()=>({tab,area:G.area,made:G.life,auto:G.s.some(x=>x.m),cap:offCap()}),passer,scene,hold,say,talk:f=>f({get ac(){return ac},get amb(){return amb},get bub(){return bub},get srcs(){return srcs},get talking(){return talking},set talkT(v){talkT=v},get talkT(){return talkT},set sceneT(v){sceneT=v},old,BUF}),story,present,recInfo,souCard,travel,placeCard,offer,openEv,go,build,save,paint,drawTer};
+}
