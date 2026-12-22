@@ -12,9 +12,10 @@ const R=(x,y,w,h,f,r=0,s=2.2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h
 const P=(d,f,s=2.2)=>`<path d="${d}" fill="${q(f)}" ${s?st(s):''}/>`;
 const L=(d,c,w)=>`<path d="${d}" fill="none" stroke="${q(c)}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const C=(x,y,r,f,s=2.2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${q(f)}" ${s?st(s):''}/>`;
-const T=(x,y,t,sz,f='#fff',o={})=>`<text x="${x}" y="${y}" font-family="${o.ff||'Num'}" font-weight="${o.w||(o.ff=='Oi'||o.ff=='Man'?400:900)}" font-size="${sz}" text-anchor="${o.a||'middle'}" fill="${f}" ${o.s?`stroke="${o.sc||INK}" stroke-width="${o.s}" paint-order="stroke" stroke-linejoin="round"`:''} ${o.ls?`letter-spacing="${o.ls}"`:''} ${o.fl?`filter="url(#${o.fl})"`:''}>${t}</text>`;
+// neon signs glow with wide see-through strokes; blur filters and blend modes are too slow on phones
+const T=(x,y,t,sz,f='#fff',o={})=>(o.fl?[[13,.13],[8.5,.2],[4.5,.34]].map(([w,a])=>`<text x="${x}" y="${y}" font-family="Num" font-weight="900" font-size="${sz}" text-anchor="middle" fill="none" stroke="${f}" stroke-width="${w}" stroke-linejoin="round" opacity="${a}" aria-hidden="true">${t}</text>`).join(''):'')+`<text x="${x}" y="${y}" font-family="${o.ff||'Num'}" font-weight="${o.w||(o.ff=='Oi'||o.ff=='Man'?400:900)}" font-size="${sz}" text-anchor="${o.a||'middle'}" fill="${f}" ${o.s?`stroke="${o.sc||INK}" stroke-width="${o.s}" paint-order="stroke" stroke-linejoin="round"`:''} ${o.ls?`letter-spacing="${o.ls}"`:''}>${t}</text>`;
 const G_=(x,y,s,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})">${s}</g>`;
-const glow=(x,y,rx,ry,c='gw',o=1)=>N?`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${c})" opacity="${o}" style="mix-blend-mode:screen"/>`:'';
+const glow=(x,y,rx,ry,c='gw',o=1)=>N?`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${c})" opacity="${o}"/>`:'';
 const awn=(x,y,w,a,b,n=9,h=20)=>{let o='',s=w/n;for(let i=0;i<n;i++)o+=P(`M${x+i*s} ${y}h${s}v${h-6}a${s/2} 6 0 0 1 ${-s} 0z`,S(i%2?b:a),1.8);return o};
 // people --------------------------------------------------
 function man(x,y,o={}){const sv=SHD;SHD=0;try{return man_(x,y,o)}finally{SHD=sv}}
@@ -45,7 +46,7 @@ function man_(x,y,o={}){const S=c=>N?mix(c,'#1f2464',.2):c;const sk=S(o.skin||'#
  return G_(x,y,g,o.z||1)}
 const pita=()=>P('M-13 -9 q13-13 26 0 L4 22 q-4 4-8 0z','#f0c077',2.4)+P('M-11 -8 q3-9 9-4 q3-8 8-2 q6-2 5 5 q-11 5-22 1z','#9a4a22',1.8)+C(-5,-9,3,'#e04334',1.2)+C(6,-9,2.6,'#6fae3d',1.2)+P('M-9 3 L10 1 4 22 q-4 4-8 0z','#fff6e2',1.8)+L('M-5 9l10-1M-3 15l7-1','#3a7bd0',1.6);
 const spit=(h=46)=>{let o='<g class="spit">'+L(`M0 ${-h-8}V4`,'#c8ccd6',3);o+=P(`M-14 ${-h} q14-5 28 0 L7 -2 q-7 3-14 0z`,'#a9552a',2);for(let i=1;i<5;i++){let y=-h+i*h/5,w=14-i*1.5;o+=L(`M${-w} ${y} q${w} 5 ${2*w} 0`,i%2?'#d9864a':'#7c3517',2.4)}return o+C(0,-h-7,4,'#e04334',1.6)+'</g>'};
-const smoke=(x,y)=>[0,1,2].map(i=>`<circle class="smk" style="animation-delay:${i*-.9}s" cx="${x+[0,7,-1][i]}" cy="${y-i*13}" r="${5+i*3}" fill="#fff" opacity="${.5-i*.13}"/>`).join('');
+const smoke=(x,y)=>[0,1,2].map(i=>`<circle class="smk" style="animation-delay:${i*-.8}s" cx="${x+[0,7,-1][i]}" cy="${y-i*13}" r="${5+i*3}" fill="#fff" opacity="${.5-i*.13}"/>`).join('');
 const coin=(x,y,r=9)=>C(x,y,r,'#ffcf3f',2)+C(x,y,r*.66,'#ffe38a',0)+T(x,y+r*.52,'€',r*1.45,'#a8640c');
 const bulbs=(x,y,w,d=14,n=7)=>{let o=L(`M${x} ${y} q${w/2} ${d*2} ${w} 0`,INK,1.6);for(let i=1;i<n;i++){let t=i/n;o+=glow(x+w*t,y+4*d*t*(1-t)+4,13,13)+C(x+w*t,y+4*d*t*(1-t)+4,3.4,['#ffd84d','#ff6a4d','#5fd0c5'][i%3],1.2)}return o};
 const cat=(x,y,c='#e8954a')=>G_(x,y,P('M-9 0 q-2-13 6-14 l0-7 4 3 4 0 4-3 1 9 q2 9 -3 12z',S(c),1.8)+L('M-9 -1 q-9-2-6-10',INK,5)+L('M-9 -1 q-9-2-6-10',S(c),2.4)+C(1,-13,1,INK,0)+C(6,-13,1,INK,0));
@@ -96,9 +97,8 @@ tv(){return R(8,-104,196,104,S('#6f7fb5'))+glow(106,-50,130,80)+L('M176 -104V-14
 function rent(){return R(8,-104,196,104,S('#b9ab9d'))+P('M8 -84l30-20M204 -40l-50 40M8 -20l20 20',S('#9c8d82'),1.6)+R(24,-72,108,50,S('#8d8086'),2)+L('M24 -62h108M24 -52h108M24 -42h108M24 -32h108',S('#6f6470'),2)+R(150,-66,38,66,S('#76655f'),2)+L('M150 -50l38 26M150 -24l38-26',S('#cfa56a'),6)
  +`<g transform="rotate(-4 106 -66)">`+R(30,-92,150,48,'#ffe135',3)+R(35,-87,140,38,'#e02d2d',2,0)+T(105,-60,sign('rent'),28,'#ffe135')+'</g>'+cat(118,-104,'#4a4250')}
 
-const DEFS=`<defs><radialGradient id="gw"><stop offset="0" stop-color="#ffb84d" stop-opacity=".75"/><stop offset="1" stop-color="#ffb84d" stop-opacity="0"/></radialGradient><radialGradient id="gp"><stop offset="0" stop-color="#ff3f9a" stop-opacity=".7"/><stop offset="1" stop-color="#ff3f9a" stop-opacity="0"/></radialGradient>
-<linearGradient id="day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb6d9"/><stop offset=".55" stop-color="#ffd9a0"/><stop offset="1" stop-color="#ffb27a"/></linearGradient><linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151640"/><stop offset="1" stop-color="#4b2f77"/></linearGradient>
-<filter id="neon" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+const DEFS=`<defs><radialGradient id="gw"><stop offset="0" stop-color="#ffd27a" stop-opacity=".6"/><stop offset="1" stop-color="#ffc063" stop-opacity="0"/></radialGradient><radialGradient id="gp"><stop offset="0" stop-color="#ff62ae" stop-opacity=".6"/><stop offset="1" stop-color="#ff3f9a" stop-opacity="0"/></radialGradient>
+<linearGradient id="day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb6d9"/><stop offset=".55" stop-color="#ffd9a0"/><stop offset="1" stop-color="#ffb27a"/></linearGradient><linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151640"/><stop offset="1" stop-color="#4b2f77"/></linearGradient></defs>`;
 const G2=G_;
 function ground(k,left,gr='#c9a27c'){const g2=mix(gr,'#2b1a2e',.09),g3=mix(gr,'#ffffff',.18);let o=P(`M-4 0h420v46h-420z`,S(gr)),sd=(k+3)*777;
  for(let r=0;r<3;r++)for(let i=-1;i<9;i++){sd=(sd*9301+49297)%233280;o+=R(i*52+(r%2)*26,13+r*11,52,11,S([gr,g2,g3][Math.floor(sd/233280*3)]),4,1.3)}

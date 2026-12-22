@@ -22,8 +22,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 .board .h.l{font-size:17.5px}.board .h.ll span:first-child{font-size:14.5px;white-space:normal;line-height:.88}.board .q{flex:none}.board .q{background:var(--ink);color:var(--yel);border-radius:9px;font-size:15.5px;padding:2px 7px}
 .bar{position:relative;height:27px;border:1.8px solid var(--ink);border-radius:8px;background:#e4d3bd;overflow:hidden;margin-top:3px}
 .bar i{position:absolute;inset:0;background:#4fb865;transform-origin:0 0;transform:scaleX(0)}
-.bar.full i{transform:none!important;background:repeating-linear-gradient(110deg,#4fb865 0 14px,#63cb78 14px 28px);background-size:200% 100%;animation:slide 1.4s linear infinite}
-@keyframes slide{to{background-position:-59.6px 0}}
+.bar.full i{right:-60px;background:repeating-linear-gradient(110deg,#4fb865 0 14px,#63cb78 14px 28px);animation:slide 1.4s linear infinite}
+@keyframes slide{from{transform:none}to{transform:translateX(-59.6px)}}
 .bar b,.btn{-webkit-text-stroke:3.4px var(--ink);paint-order:stroke fill;color:#fff}
 .bar b{position:relative;display:block;text-align:center;font-size:18px;line-height:23px;white-space:nowrap}
 .sub{font:500 13px/1.2 Txt,sans-serif;color:var(--mut);margin:4px 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -35,9 +35,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 #goal{position:absolute;left:14px;width:178px;background:var(--cream);border:2.2px solid var(--ink);border-radius:12px;text-align:center;font:900 18px/1.12 Num,sans-serif;padding:8px 10px;color:var(--red);min-height:44px;display:grid;place-content:center}
 .walk{position:absolute;width:0;height:0;pointer-events:none}.walk svg{position:absolute;left:-26px;top:-62px;width:52px;height:64px;overflow:visible}.walk svg g.b{animation:bob .36s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translateY(-2.6px)}}
-.spit{animation:tw 1.3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}@keyframes tw{from{transform:scaleX(1)}to{transform:scaleX(.9)}}
-.smk{animation:smk 2.7s linear infinite}@keyframes smk{from{transform:translateY(8px)}to{transform:translateY(-14px);opacity:0}}
-.fire{animation:fire .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes fire{to{transform:scale(.92,1.12)}}
+/* every floor, bar and walker has its own layer; otherwise each frame of a filling bar paints the whole street again and phones crawl */
+.ter,.bar i,.walk{will-change:transform}
+/* the moving parts of a drawing step together, 10 times a second: each step paints the whole floor again */
+.spit{animation:tw 1.2s steps(12) infinite alternate;transform-box:fill-box;transform-origin:50% 50%}@keyframes tw{from{transform:scaleX(1)}to{transform:scaleX(.9)}}
+.smk{animation:smk 2.4s steps(24) infinite}@keyframes smk{from{transform:translateY(8px)}to{transform:translateY(-14px);opacity:0}}
+.fire{animation:fire .4s steps(4) infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes fire{to{transform:scale(.92,1.12)}}
 .cloud{animation:cl 40s ease-in-out infinite alternate}@keyframes cl{to{transform:translateX(46px)}}
 .rocket{animation:bob 1.2s ease-in-out infinite alternate}
 #hud{position:absolute;inset:0 0 auto;height:96px}#hud .bg{position:absolute;inset:0;width:100%;height:100%}
@@ -81,7 +84,7 @@ input,textarea{width:100%;border:2.2px solid var(--ink);border-radius:10px;backg
 #fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}.pop{position:absolute;font:900 22px/1 Num,sans-serif;color:var(--yel);-webkit-text-stroke:4.4px var(--ink);paint-order:stroke fill;white-space:nowrap;animation:up 1.1s ease-out forwards}.pop.big{font-size:30px;color:#ff8cc3}
 @keyframes up{0%{transform:translate(-50%,0) scale(.6)}15%{transform:translate(-50%,-12px) scale(1.1)}100%{transform:translate(-50%,-62px);opacity:0}}
 #toast{position:absolute;left:24px;right:24px;bottom:136px;text-align:center;pointer-events:none}#toast span{display:inline-block;background:var(--ink);color:var(--cream);border-radius:12px;padding:9px 15px;font-weight:700;font-size:15px;animation:pop .2s ease-out}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pop{animation:up 1.1s forwards!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.bar.full i{transform:none!important}.pop{animation:up 1.1s forwards!important}}
 
 .vista{position:absolute;left:0;top:96px;width:412px;height:296px;overflow:hidden;border-bottom:2.2px solid var(--ink)}.vista img{position:absolute;left:0;top:0;width:412px;height:296px;object-fit:cover;object-position:bottom}.vista b{position:absolute;left:12px;bottom:10px;background:var(--cream);border:2.2px solid var(--ink);border-radius:12px;padding:4px 12px;font:900 21px/1.15 Num,sans-serif}
 #rule{position:absolute;left:10px;top:102px;min-height:44px;max-width:210px;text-align:left;padding:4px 13px;background:var(--ink);color:var(--cream);border:2.2px solid var(--cream);border-radius:16px;font:900 17px/1.05 Num,sans-serif}#rule small{display:block;font:800 14px/1.1 Num,sans-serif;opacity:.85}#rule.live{background:#2f8a48}#rule.ready{background:var(--org);color:var(--ink);border-color:var(--ink)}
@@ -106,6 +109,8 @@ input,textarea{width:100%;border:2.2px solid var(--ink);border-radius:10px;backg
 #tree{position:absolute;right:8px;top:100px;width:178px;height:116px}#tree svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#tree b{display:none;position:absolute;left:66px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--red);border:2.2px solid var(--ink);color:#fff;font:900 17px/20px Num,sans-serif}#tree.new b{display:block;animation:nudge 1.8s infinite}
 #app[data-fx=flake] #weather i{width:6px;height:6px;opacity:.9}
 
+/* drawings nobody sees stand still: the other half of day and night, and floors off the screen */
+#app.night .d *,#app:not(.night) .n *,.off svg *,.off .bar i{animation:none!important}
 .box .pic.wide{width:150px;height:128px;background:#fff}
 
 /* people talking */

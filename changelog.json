@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.9.3",
+    "date": "2026-12-23",
+    "changes": [
+      "Much smoother picture, above all at night.",
+      "Day and night always change every 4 minutes; the setting is gone."
+    ],
+    "changes_el": [
+      "Πολύ πιο ομαλή εικόνα, κυρίως τη νύχτα.",
+      "Μέρα και νύχτα αλλάζουν πάντα κάθε 4 λεπτά. Η ρύθμιση βγήκε."
+    ]
+  },
+  {
     "version": "0.9.2",
     "date": "2026-12-23",
     "changes": [
