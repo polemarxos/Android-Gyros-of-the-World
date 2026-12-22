@@ -1,0 +1,20 @@
+[
+  {
+    "version": "0.9.1",
+    "date": "2026-12-22",
+    "changes": [
+      "See-through icon: no plate behind it on the home screen.",
+      "Sturdier cloud save."
+    ]
+  },
+  {
+    "version": "0.9.0",
+    "date": "2026-12-22",
+    "changes": [
+      "First Android version: 24 real places in Greece, 8 relatives, about a year of play.",
+      "187 spoken lines and street sound for every place.",
+      "Cloud save with a name, password and recovery key.",
+      "Phone notifications when the till is full, never at night."
+    ]
+  }
+]
