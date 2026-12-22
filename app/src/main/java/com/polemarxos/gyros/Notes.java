@@ -12,7 +12,7 @@ import org.json.JSONArray;
 
 /** The notifications of the phone. The game writes a short plan [[time, title, text], …] when it closes; each one waits as an alarm. */
 public class Notes extends BroadcastReceiver {
-    static final int MAX = 4;
+    static final int MAX = 6;
 
     static void channel(Context c) {
         NotificationChannel ch = new NotificationChannel("family", c.getString(R.string.channel), NotificationManager.IMPORTANCE_DEFAULT);

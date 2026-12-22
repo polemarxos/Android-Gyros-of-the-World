@@ -1,5 +1,15 @@
 [
   {
+    "version": "0.9.4",
+    "date": "2026-12-23",
+    "changes": [
+      "Notifications: 20 new lines from the family, a call when a holiday starts and one for tomorrow's present."
+    ],
+    "changes_el": [
+      "Ειδοποιήσεις: 20 ατάκες από την οικογένεια, ειδοποίηση όταν ξεκινά γιορτή και μία για το αυριανό δώρο."
+    ]
+  },
+  {
     "version": "0.9.3",
     "date": "2026-12-23",
     "changes": [

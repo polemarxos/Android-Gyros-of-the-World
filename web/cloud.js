@@ -60,10 +60,42 @@ setTimeout(first,1500);
 let N;try{N=localStorage.gyros_note}catch(e){}
 const setN=v=>{N=v;try{localStorage.gyros_note=v}catch(e){}};
 const hm=t=>{const d=new Date(t),h=d.getHours();if(h>=22||h<10){if(h>=22)d.setDate(d.getDate()+1);d.setHours(10,15,0,0)}return d.getTime()};
-window.GAMENOTES=()=>{if(N!='1'||GAME.st().made<1)return[];const now=Date.now(),s=GAME.st(),l=[],T=TL('Ο Γύρος του Κόσμου','Gyros of the World');
- if(s.auto)l.push([now+s.cap*1e3,T,TL(`Το ταμείο στο μέρος «${U.pn(s.area)}» γέμισε. Έλα να το αδειάσεις!`,`The till in ${U.pn(s.area)} is full. Come and empty it!`)]);
- l.push([now+30*36e5,TL('Γιαγιά Τασούλα','Grandma Tasoula'),TL('Έφαγες; Τα μαγαζιά σε ρωτάνε.','Have you eaten? The shops are asking for you.')]);l.push([now+78*36e5,TL('Πεθερά Ευτέρπη','Mother-in-law Efterpi'),TL('Τρεις μέρες άφαντος. Εγώ δεν λέω τίποτα.','Three days without a sign. I’m not saying anything.')]);
- let p=0;return l.map(([a,t,x])=>[hm(a),t,x]).sort((a,b)=>a[0]-b[0]).filter(x=>{const k=x[0]-p>6*36e5;if(k)p=x[0];return k})};
+/* What the phone says: [who, Greek, English]. The line changes every day, so the same one does not come back soon. {p} = the place. */
+const SAY={till:[
+ ['ta','Το ταμείο γέμισε. Έρχομαι να σε βοηθήσω, σε πέντε λεπτά.','The till is full. I’m coming to help, in five minutes.'],
+ ['ts','Γέμισε το ταμείο, πουλάκι μου. Έλα, κι έχω και φαΐ.','The till is full, my little bird. Come, there’s food too.'],
+ ['ba','Το ταμείο γέμισε. Ξέρω εγώ κάποιον να το αδειάσει.','The till is full. I know a guy who can empty it.'],
+ ['gi','Δεν κλείνει το ταμείο. Κάθομαι πάνω του. Βιάσου.','The till won’t close. I’m sitting on it. Hurry.'],
+ ['ef','Το ταμείο γέμισε. Εγώ στη θέση σου θα είχα έρθει ήδη.','The till is full. In your place I’d be here already.'],
+ ['va','Όλη η γειτονιά ξέρει ότι γέμισε το ταμείο. Δεν ξέρω ποιος το είπε.','The whole neighbourhood knows the till is full. I don’t know who told them.'],
+ ['mn','Γεμάτο ταμείο στο μέρος «{p}». Με τέσσερα ευρώ τον γύρο, πώς να μη γεμίσει;','A full till in {p}. At four euros a gyros, no wonder.']],
+day:[
+ ['ts','Έφαγες; Τα μαγαζιά σε ρωτάνε.','Have you eaten? The shops are asking for you.'],
+ ['ta','Εγώ άργησα πέντε λεπτά. Εσύ άργησες μια μέρα.','I was five minutes late. You are a day late.'],
+ ['gi','Έκαψα μόνο μία πίτα σήμερα. Έλα να το γιορτάσουμε.','I only burnt one pita today. Come and celebrate.'],
+ ['ba','Όσο έλειπες, έκλεισα μια δουλειά. Μη ρωτήσεις λεπτομέρειες.','While you were away I closed a deal. Don’t ask for details.'],
+ ['va','Σε είδαν χθες να τρως μπέργκερ. Εγώ δεν το πίστεψα.','They saw you eating a burger yesterday. I didn’t believe it.'],
+ ['ef','Εγώ δεν λέω τίποτα. Απλώς κοιτάω το ρολόι.','I’m not saying anything. I’m just looking at the clock.']],
+long:[
+ ['ef','Τρεις μέρες, καμία είδηση. Εγώ δεν λέω τίποτα.','Three days without a sign. I’m not saying anything.'],
+ ['ts','Τρεις μέρες! Σου κράτησα ένα πιάτο. Κρύωσε, αλλά σε περιμένει.','Three days! I kept you a plate. It’s cold, but it’s waiting.'],
+ ['ba','Τρεις μέρες λείπεις. Έβαλα έναν δικό μου στη θέση σου. Έλα γρήγορα.','Three days away. I put a guy of mine in your place. Come quickly.'],
+ ['ta','Τρεις μέρες; Ούτε εγώ δεν αργώ τόσο.','Three days? Not even I am that late.']],
+gift:[
+ ['ts','Έχεις ένα δώρο σήμερα και δεν το άνοιξες. Εγώ το κούνησα λίγο.','You have a present today and you haven’t opened it. I shook it a little.'],
+ ['gi','Αν δεν ανοίξεις το σημερινό δώρο, να το ανοίξω εγώ;','If you don’t open today’s present, may I?'],
+ ['va','Σου άφησαν δώρο στον δρόμο. Το προσέχω εγώ. Και το κοιτάω.','Someone left you a present in the street. I’m guarding it. And looking at it.']]};
+const whoS=c=>{const w=WHO[c];return w.kin!=null?U.name(w.kin):TL(w.n[0],w.n[1])};
+const saysN=(k,at)=>{const l=SAY[k],x=l[dayNo(new Date(at))%l.length];return[whoS(x[0]),TL(x[1],x[2]).replace('{p}',U.pn(GAME.st().area))]};
+const noon=(t,h=11,m=30)=>{const d=new Date(t);d.setHours(h,m,0,0);return d.getTime()};
+/* The plan the phone keeps while the game is closed: a full till, absence of 30 and 78 hours, tomorrow's holiday present, and the first day of the next holiday. */
+window.GAMENOTES=()=>{if(N!='1'||GAME.st().made<1)return[];const now=today().getTime(),s=GAME.st(),l=[],on=t=>SEASONS.find(x=>x.on(new Date(t)));
+ const add=(t,k)=>{t=hm(t);l.push([t,...saysN(k,t),1])};
+ if(s.auto)add(now+s.cap*1e3,'till');add(now+30*36e5,'day');add(now+78*36e5,'long');
+ const d1=noon(now+864e5),cur=on(now);if(cur&&on(d1)==cur)l.push([d1,...saysN('gift',d1),0]);
+ for(let i=1,was=cur;i<=60;i++){const t=noon(now+i*864e5),x=on(t);if(x&&x!=was){l.push([t,x[TL('el','en')],TL('Ο δρόμος στολίστηκε και σε περιμένει ένα δώρο κάθε μέρα.','The street is decorated and a present is waiting for you every day.'),0]);break}was=x}
+ const ok=[];for(const x of l.sort((a,b)=>a[3]-b[3]||a[0]-b[0]))if(!ok.some(y=>Math.abs(y[0]-x[0])<=6*36e5))ok.push(x);       // holidays first; never two within six hours
+ return ok.sort((a,b)=>a[0]-b[0]).map(x=>[x[0],x[1],x[2]])};
 const plan=()=>{if(D&&D.plan)try{D.plan(JSON.stringify(GAMENOTES()))}catch(e){}};
 const askN=()=>modal(`<h2>${TL('Να σε φωνάζουμε;','Shall we call you?')}</h2><p>${TL('Όταν γεμίζει το ταμείο, οι συγγενείς σού στέλνουν μια ειδοποίηση. Ποτέ τη νύχτα.','When the till is full, the family sends you a notification. Never at night.')}</p>${mbtn('y',TL('Ναι, φωνάξτε με','Yes, call me'))}${mbtn('n',TL('Όχι','No'),'w')}`,b=>on(b,{y:()=>{setN('1');shut();D&&D.askNotify&&D.askNotify()},n:()=>{setN('0');shut()}}));
 setInterval(()=>{if(N==null&&D&&GAME.st().auto&&GAME.st().made>2e4&&document.querySelector('#modal').hidden)askN()},45000);
