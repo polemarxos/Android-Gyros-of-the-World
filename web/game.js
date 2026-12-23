@@ -60,7 +60,7 @@ function tapShop(i){const s=G.s[i];G.taps++;RULE.tap&&RULE.tap();SND.tap();if(!s
 /* Ilias at work on his ladder, or waiting on the street with his tools */
 const fixer=up=>[0,1].map(n=>{N=n;const o=`<svg class="${n?'n':'d'}" viewBox="-30 -92 60 94" aria-hidden="true">${up?L('M-15 0L-7 -46M15 0L7 -46M-13 -10h26M-11 -22h22M-9 -34h18',INK,5.400)+L('M-15 0L-7 -46M15 0L7 -46M-13 -10h26M-11 -22h22M-9 -34h18','#d9a35a',2.800):R(13,-13,16,13,'#e8443a',2,1.8)+L('M17 -13v-4h8v4',INK,2)}<g class="b">${man(0,up?-22:0,{...LOOK[10],it:'wrench'})}</g></svg>`;N=0;return o}).join('');
 /* Hara behind the till, at the left end of the street */
-const till=()=>[0,1].map(n=>{N=n;const o=`<svg class="${n?'n':'d'}" viewBox="-62 -96 124 100" aria-hidden="true">${G_(0,-14,man(0,0,{...LOOK[9],z:1.2}))}${R(-50,-34,100,34,'#b5713c',3)}${R(-55,-40,110,8,'#f0d69a',3)}${R(14,-60,30,20,'#5b8bd0',3)}${R(18,-56,22,7,'#dff3df',1,1.3)}${L('M20 -45h4M27 -45h4M34 -45h4','#fff',2.600)}${T(0,-12,TL('ΤΑΜΕΙΟ','TILL'),17,'#fff6e2')}${P('M-42 -40l3-9h15l3 9z','#fff',1.6)}</svg>`;N=0;return o}).join('');
+const till=()=>[0,1].map(n=>{N=n;const wall=N?mix('#e2574c','#1f2464',.3):'#e2574c',o=`<svg class="${n?'n':'d'}" viewBox="-62 -108 124 112" aria-hidden="true">${glow(0,-52,60,44)}${P('M-50 0v-84h100v84z',wall,2.6)}${R(-41,-76,82,42,'#ffe9a8',3,2.2)}${G_(0,-22,man(0,0,{...LOOK[9],z:1}))}${P('M-50 0v-34h100v34z',wall,2.6)}${R(-54,-39,108,7,'#fff6e2',2,2)}${R(16,-54,22,15,'#5b8bd0',2,2)}${R(19,-51,16,5,'#dff3df',1,1.1)}${P('M-36 -39l3-8h12l3 8z','#fff',1.5)}${awn(-58,-94,116,'#fff6e2','#4fb865',9,18)}${R(-34,-107,68,18,'#ffd34d',4,2.4)}${T(0,-93.5,TL('ΤΑΜΕΙΟ','TILL'),14,'#2b1a2e')}${L('M-38 -8h76',N?'#8a3444':'#b8423a',2)}${R(-14,-29,28,17,N?'#8d8aa8':'#fff6e2',2,1.6)}${L('M-9 -24h18M-9 -20h18M-9 -16h11',N?'#5d5a80':'#8a7b88',1.6)}${G_(57,1,pot(0,0),.8)}</svg>`;N=0;return o}).join('');
 const famOut=()=>fam()&&!G.el.length;
 function drawFam(){const h=$('#fam');if(!h)return;h.hidden=!fam();if(h.hidden)return;h.innerHTML=`<button id="till" aria-label="${esc(name(9))}">${till()}</button><button id="ilias" aria-label="${esc(name(10))}" ${G.el.length>=elMax()?'hidden':''}>${fixer(0)}<b>!</b></button>`;$('#till').onclick=()=>go('kin');$('#ilias').onclick=fixAsk}
 function build(){document.documentElement.lang=G.lang;document.title=t('title');$('#defs').innerHTML=`<svg width="0" height="0">${DEFS}</svg>`;
@@ -242,7 +242,7 @@ function frame(now){requestAnimationFrame(frame);let dt=(now-last)/1000;last=now
  if(tripping)return;if(dt>0){tick(dt,onPay,onFam);RULE.tick(dt);slow+=dt;wk+=dt;svT+=dt;if(!talking)tx-=dt;talkTick(dt);
   if($('#modal').hidden){if(ev){if((evLeft-=dt)<0)drop()}else if(G.s[1].n&&(evAt-=dt)<0)offer()}
   els.forEach((e,i)=>{if(e.fill)e.fill.style.transform=`scaleX(${Math.min(1,G.s[i].p)})`});
-  talkFrame();if(slow>.1){slow=0;paint();if((amT+=1)>6){amT=0;ambTick()}}if((awT+=dt)>1&&$('#modal').hidden){awT=0;if((seasonNow()||{}).id!=(SEA||{}).id&&$('#modal').hidden){const y=wrap.scrollTop;build();wrap.scrollTop=y}daily();award();if(fam()&&!G.met&&tab=='hill'&&G.sto>G.area&&$('#modal').hidden)meet();storyDue();if((tipT-=1)<=0||ev&&!G.tip.includes('ev'))tipDue()}if(wk>1.3){wk=0;walker()}if(svT>5){svT=0;save()}if(tx<0){tx=14+Math.random()*12;taxiGo()}}
+  talkFrame();if(slow>.1){slow=0;paint();if((amT+=1)>6){amT=0;ambTick()}}if((awT+=dt)>1&&$('#modal').hidden){awT=0;if((seasonNow()||{}).id!=(SEA||{}).id&&$('#modal').hidden){const y=wrap.scrollTop;build();wrap.scrollTop=y}daily();award();if(fam()&&!G.met&&tab=='hill'&&G.sto>G.area&&$('#modal').hidden)meet();storyDue();if((tipT-=1)<=0||ev&&!G.tip.includes('ev'))tipDue()}if(wk>1.3){wk=0;walker()}if(svT>5){svT=0;save()}if(tx<0){tx=14+Math.random()*12;if(car())taxiGo()}}
 }
 
 /* Street sound and voices. The words are in lines.js, the recordings in snd_*.js, loaded only when needed.
@@ -298,10 +298,13 @@ const spot=id=>{if(id.includes('+')||tab!='hill'||!roadSeen())return null;const 
 async function passer(c,id){const w=WHO[c];if(w.kin!=null||reduce){albMeet(id);return say(id,spot(id))}clip(id);
  if(w.taxi){if(!roadSeen())return say(id);taxiGo(9500);await nap(1.3);return say(id,$('#taxi'))}
  const c0=VCLIP[id],e=walker({o:w.o,s:w.s,stay:((G.vo&&c0?c0[1]:1.1+LINES[id][0].length*.058)+.6)*1000});if(!e){albMeet(id);return say(id)}await nap(e.wait);albMeet(id);return say(id,e)}
-async function scene(s){for(const id of s.l){if(!free())return;mark(id);await say(id,spot(id));await nap(.12)}}
+/* The driver who asks the way: the taxi stops in front of us, talks and drives off. */
+async function taxiAsk(l){const e=$('#taxi');const go=(a,b,ms,ez)=>e.animate([{transform:`translateX(${a}px)`},{transform:`translateX(${b}px)`}],{duration:ms,easing:ez,fill:'forwards'});const m=go(-80,200,1700,'ease-out');clip(l[0]);await nap(1.8);
+ try{for(const id of l){if(!free())return;mark(id);await say(id,chOf(id)=='tx'?e:null);await nap(.12)}}finally{m.cancel();if(e.isConnected){const n=go(200,500,1500,'ease-in');n.onfinish=()=>n.cancel()}}}
+async function scene(s){if(s.cars&&!reduce&&$('#taxi')&&roadSeen())return taxiAsk(s.l);for(const id of s.l){if(!free())return;mark(id);await say(id,spot(id));await nap(.12)}}
 function talkTick(dt){if(talking||!free())return;if(queue.length&&(!/^p\d/.test(queue[0])||tab=='hill')){const id=queue.shift();mark(id);talkT=Math.max(talkT,8);return void hold(()=>/^p\d/.test(id)?passer(id,id):say(id,spot(id)))}
  if(tab!='hill')return;talkT-=dt;sceneT-=dt;if(talkT>0)return;
- if(sceneT<0){const l=SCENES.map((s,i)=>i).filter(i=>{const s=SCENES[i];return !oldS.includes(i)&&(s.from||0)<=G.area&&(!s.cars||car())&&s.l.every(x=>x.split('+').every(y=>here(chOf(y))))});
+ if(sceneT<0){const l=SCENES.map((s,i)=>i).filter(i=>{const s=SCENES[i];return !oldS.includes(i)&&(s.from||0)<=G.area&&(!s.cars||car()&&roadSeen())&&s.l.every(x=>x.split('+').every(y=>here(chOf(y))))});
   if(l.length){const i=pick(l);oldS.push(i);if(oldS.length>Math.max(2,l.length-2))oldS.shift();sceneT=150+Math.random()*120;talkT=22+Math.random()*16;return void hold(()=>scene(SCENES[i]))}sceneT=60}
  if(Math.random()<.6){const id=localLine();if(id){mark(id);talkT=20+Math.random()*18;return void hold(()=>passer(id,id))}}
  const kin=Math.random()<.4,cs=Object.keys(SOLO).filter(c=>(WHO[c].kin!=null)==kin&&here(c)&&SOLO[c].some(okLine));if(!cs.length){talkT=kin?.5:12;return}

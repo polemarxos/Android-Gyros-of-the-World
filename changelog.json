@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.0.3",
+    "date": "2026-12-23",
+    "changes": [
+      "Hara has a kiosk of her own for the till, and there is now a pavement below the road.",
+      "The taxi stops in front of you when the driver asks Mr Manolis the way, then drives off.",
+      "Hydra has cobbles instead of a road, and no taxi drives through any more.",
+      "The recipes window says clearly why you can’t sell yet."
+    ],
+    "changes_el": [
+      "Η Χαρά έχει το δικό της περίπτερο για το ταμείο, και κάτω από τον δρόμο υπάρχει πια πεζοδρόμιο.",
+      "Το ταξί σταματάει μπροστά όταν ο ταξιτζής ζητάει οδηγίες από τον κυρ Μανώλη, και μετά φεύγει.",
+      "Η Ύδρα έχει καλντερίμι αντί για άσφαλτο, και δεν περνάει πια ταξί από εκεί.",
+      "Οι συνταγές λένε καθαρά γιατί δεν μπορείς ακόμα να πουλήσεις."
+    ]
+  },
+  {
     "version": "1.0.2",
     "date": "2026-12-23",
     "changes": [
