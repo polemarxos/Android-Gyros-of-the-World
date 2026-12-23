@@ -1,5 +1,4 @@
 # Ο Γύρος του Κόσμου / Gyros of the World
-**voices: elevenlabs.io**
 
 <img src="art/icon.png" width="160" alt="A wrapped souvlaki in front of the Earth">
 
@@ -20,6 +19,4 @@ Get `GyrosOfTheWorld.apk` from [Releases](../../releases/latest) (Android 8 or n
 Repository secrets: `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASS` (key alias `gyros`).
 
 ## Credits
-- Voices and the street sound of Papingo: made with **elevenlabs.io** on the free plan, for non-commercial use only
-- Street sounds of the other places: field recordings from freesound.org (CC0 and CC BY 3.0). Every name is in the game: Settings, "Who recorded the sounds"
 - Earth in the icon: NASA Blue Marble

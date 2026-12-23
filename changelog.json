@@ -1,5 +1,23 @@
 [
   {
+    "version": "0.9.8",
+    "date": "2026-12-23",
+    "changes": [
+      "Ten locals in each of the 24 places, with their own looks, voices and lines.",
+      "Passers-by who comment on what happens: the night, a new shop, the holidays, a chain you just sold.",
+      "A new background sound for every place.",
+      "Recipes are never lost when you travel. Every place has a limit of them, and each next place gives more.",
+      "New prices for family levels, with a note when a level is a good deal and a warning when it costs you a lot."
+    ],
+    "changes_el": [
+      "Δέκα ντόπιοι σε καθένα από τα 24 μέρη, με δική τους εμφάνιση, φωνή και ατάκες.",
+      "Περαστικοί που σχολιάζουν ό,τι γίνεται: τη νύχτα, ένα καινούριο μαγαζί, τις γιορτές, την αλυσίδα που μόλις πούλησες.",
+      "Καινούριος ήχος στο βάθος για κάθε μέρος.",
+      "Οι συνταγές δεν χάνονται πια όταν ταξιδεύεις. Κάθε μέρος έχει όριο, και κάθε επόμενο δίνει περισσότερες.",
+      "Νέες τιμές στα επίπεδα των συγγενών. Το παιχνίδι σού λέει πότε συμφέρει και σε ρωτάει όταν κοστίζει πολύ."
+    ]
+  },
+  {
     "version": "0.9.7",
     "date": "2026-12-23",
     "changes": [

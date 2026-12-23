@@ -37,7 +37,7 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           if gh release view "v$V" > /dev/null 2>&1; then exit 0; fi
-          gh release create "v$V" dist/GyrosOfTheWorld.apk --target "$GITHUB_SHA" --title "Gyros of the World $V (voices: elevenlabs.io)" --notes-file notes.md
+          gh release create "v$V" dist/GyrosOfTheWorld.apk --target "$GITHUB_SHA" --title "Gyros of the World $V" --notes-file notes.md
           # Agora reads this file to see that there is a new version
           printf '{"versionCode": %s, "versionName": "%s", "apk": "https://github.com/%s/releases/download/v%s/GyrosOfTheWorld.apk"}\n' "$(sed -n 2p version.txt | tr -d '\r ')" "$V" "$GITHUB_REPOSITORY" "$V" > hub/feed.json
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
