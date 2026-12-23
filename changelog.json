@@ -1,5 +1,25 @@
 [
   {
+    "version": "1.0.2",
+    "date": "2026-12-23",
+    "changes": [
+      "An album of the 240 locals: whoever talks to you on the street joins the collection, and you can hear them again any time. All 10 of a place give +5% earnings forever.",
+      "Ilias tells you on the phone when his ×2 ends, so you can send him out again.",
+      "The family cards also show how much each level adds to their own shop.",
+      "A clearer text about what Ilias does.",
+      "Later places were balanced again, so the whole trip still takes about a year.",
+      "Snow and confetti no longer stay on the screen after a holiday ends."
+    ],
+    "changes_el": [
+      "Άλμπουμ με τους 240 ντόπιους: όποιος σου μιλάει στον δρόμο μπαίνει στη συλλογή, και τον ξανακούς όποτε θέλεις. Και οι 10 ενός μέρους δίνουν +5% κέρδη για πάντα.",
+      "Ο Ηλίας σε ειδοποιεί στο κινητό όταν τελειώνει το ×2, για να τον ξαναστείλεις.",
+      "Οι κάρτες των συγγενών δείχνουν πόσο δυναμώνει και το μαγαζί τους με κάθε επίπεδο.",
+      "Πιο καθαρό κείμενο για το τι κάνει ο Ηλίας.",
+      "Οι επόμενες περιοχές ρυθμίστηκαν ξανά, ώστε όλο το ταξίδι να κρατάει περίπου έναν χρόνο.",
+      "Το χιόνι και το κομφετί δεν μένουν πια στην οθόνη όταν τελειώνει μια γιορτή."
+    ]
+  },
+  {
     "version": "1.0.1",
     "date": "2026-12-23",
     "changes": [

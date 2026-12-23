@@ -81,6 +81,12 @@ long:[
  ['ts','Τρεις μέρες! Σου κράτησα ένα πιάτο. Κρύωσε, αλλά σε περιμένει.','Three days! I kept you a plate. It’s cold, but it’s waiting.'],
  ['ba','Τρεις μέρες λείπεις. Έβαλα έναν δικό μου στη θέση σου. Έλα γρήγορα.','Three days away. I put a guy of mine in your place. Come quickly.'],
  ['ta','Τρεις μέρες; Ούτε εγώ δεν αργώ τόσο.','Three days? Not even I am that late.']],
+fix:[
+ ['il','Κουμπάρε, τελείωσα εκεί. Πού με στέλνεις τώρα;','I’m done there, my friend. Where to next?'],
+ ['il','Το μαγαζί γύρισε στα κανονικά του. Κι εγώ κάθομαι. Κρίμα δεν είναι;','The shop is back to normal. And I’m sitting around. Such a waste.'],
+ ['il','Έχω κατσαβίδι και ελεύθερο χρόνο. Στείλε με κάπου πριν ανοίξω την τηλεόραση.','I have a screwdriver and free time. Send me somewhere before I open up the TV.'],
+ ['ri','Ο Ηλίας κάθεται. Στείλ’ τον κάπου, αλλιώς θα μου φτιάξει τη λάμπα. Αστειεύομαι, δεν θα τη φτιάξει.','Ilias is idle. Send him somewhere, or he’ll fix my light bulb. Just kidding, he won’t.'],
+ ['xa','Ο Ηλίας τελείωσε. Εγώ το σημείωσα. Εσύ απλώς στείλ’ τον.','Ilias is done. I wrote it down. You just send him.']],
 gift:[
  ['ts','Έχεις ένα δώρο σήμερα και δεν το άνοιξες. Εγώ το κούνησα λίγο.','You have a present today and you haven’t opened it. I shook it a little.'],
  ['gi','Αν δεν ανοίξεις το σημερινό δώρο, να το ανοίξω εγώ;','If you don’t open today’s present, may I?'],
@@ -88,13 +94,13 @@ gift:[
 const whoS=c=>{const w=WHO[c];return w.kin!=null?U.name(w.kin):TL(w.n[0],w.n[1])};
 const saysN=(k,at)=>{const l=SAY[k],x=l[dayNo(new Date(at))%l.length];return[whoS(x[0]),TL(x[1],x[2]).replace('{p}',U.pn(GAME.st().area))]};
 const noon=(t,h=11,m=30)=>{const d=new Date(t);d.setHours(h,m,0,0);return d.getTime()};
-/* The plan the phone keeps while the game is closed: a full till, absence of 30 and 78 hours, tomorrow's holiday present, and the first day of the next holiday. */
+/* The plan the phone keeps while the game is closed: a full till, Ilias done with a shop, absence of 30 and 78 hours, tomorrow's holiday present, and the first day of the next holiday. */
 window.GAMENOTES=()=>{if(N=='0'||GAME.st().made<1)return[];const now=today().getTime(),s=GAME.st(),l=[],on=t=>SEASONS.find(x=>x.on(new Date(t)));
- const add=(t,k)=>{t=hm(t);l.push([t,...saysN(k,t),1])};
- if(s.auto)add(now+s.cap*1e3,'till');add(now+30*36e5,'day');add(now+78*36e5,'long');
+ const add=(t,k,p=1)=>{t=hm(t);l.push([t,...saysN(k,t),p])};
+ if(s.auto)add(now+s.cap*1e3,'till');if(s.fix)add(now+s.fix*1e3,'fix',2);add(now+30*36e5,'day');add(now+78*36e5,'long');
  const d1=noon(now+864e5),cur=on(now);if(cur&&on(d1)==cur)l.push([d1,...saysN('gift',d1),0]);
  for(let i=1,was=cur;i<=60;i++){const t=noon(now+i*864e5),x=on(t);if(x&&x!=was){l.push([t,x[TL('el','en')],TL('Ο δρόμος στολίστηκε και σε περιμένει ένα δώρο κάθε μέρα.','The street is decorated and a present is waiting for you every day.'),0]);break}was=x}
- const ok=[];for(const x of l.sort((a,b)=>a[3]-b[3]||a[0]-b[0]))if(!ok.some(y=>Math.abs(y[0]-x[0])<=6*36e5))ok.push(x);       // holidays first; never two within six hours
+ const ok=[];for(const x of l.sort((a,b)=>a[3]-b[3]||a[0]-b[0]))if(!ok.some(y=>Math.abs(y[0]-x[0])<=6*36e5))ok.push(x);       // holidays first, Ilias last; never two within six hours
  return ok.sort((a,b)=>a[0]-b[0]).map(x=>[x[0],x[1],x[2]])};
 /* The owner's test build (its version name ends in "test"): a button that sends one notification after a minute, and the one that deletes the progress. */
 let tryN=0;                                                  // when the test notification is due

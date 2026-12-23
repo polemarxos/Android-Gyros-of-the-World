@@ -12,7 +12,7 @@ const BASE=[ // c0 first price, g price growth, t seconds per round, r pay per r
 const SHOPS=BASE.map(d=>({...d}));                           // the shops of the place we are in; setArea fills them
 const AREAS_N=24,SCALE=50,KEY5=5;                          // prices grow ×50 per place; every finished place gives ×5 for good
 /* How much each place slows earnings, so that it lasts about 15 days (24 places = one year). Found with sim_areas.js. */
-const SLOW=[1,39,480,6000,110000,840000,5800000,49000000,260000000,1600000000,8400000000,66000000000,390000000000,2800000000000,20000000000000,100000000000000,580000000000000,3600000000000000,23000000000000000,140000000000000000,660000000000000000,5500000000000000000,50000000000000000000,460000000000000000000];
+const SLOW=[1,43,520,6500,120000,940000,8500000,48000000,360000000,2100000000,16000000000,110000000000,620000000000,5600000000000,34000000000000,210000000000000,1000000000000000,7300000000000000,40000000000000000,300000000000000000,1400000000000000000,15000000000000000000,84000000000000000000,690000000000000000000];
 /* Rhythm: how long a round takes in each place, against the usual. Pay follows, so only the feel changes. */
 const BEAT=[[1,1,1,1,1,1,1,1],[1,2,.6,1.5,.7,1.4,.8,1.2],[1.3,.7,1.6,.6,1.5,.7,1.3,.8],[.8,1.4,.8,1.6,.6,1,1.4,.7]];
 let LIFE0=5e13;
@@ -24,9 +24,12 @@ const OFFCAP=12*3600, CYCLE=240;                            // longest absence p
 const REXP=.3,AREA=500;                          // recipe steps of a place = 100·(earned there/LIFE0)^REXP; AREA of them are all it has (Mykonos has no end)
 const RMUL=a=>1;                                 // what one step is worth in recipes: the same everywhere
 let G;
-const fresh=()=>({v:1,cash:0,run:0,life:0,rec:0,sold:0,s:SHOPS.map((_,i)=>({n:i?0:1,p:0,on:0,m:0,u:0})),all:0,boost:[],lang:'el',snd:1,amb:1,vo:1,tod:0,buy:1,at:Date.now(),play:0,ev:0,tut:0,taps:0,lv:SHOPS.map(()=>0),ach:[],rk:1,pal:null,st:{},seen:[],nx:[],rc:[],area:0,alife:0,arec:0,rs:{},day:'',sun:'',gift:'',sto:0,lx:[0,0],ab:1,el:[],met:0,hi:[],tip:[]});
+const fresh=()=>({v:1,cash:0,run:0,life:0,rec:0,sold:0,s:SHOPS.map((_,i)=>({n:i?0:1,p:0,on:0,m:0,u:0})),all:0,boost:[],lang:'el',snd:1,amb:1,vo:1,tod:0,buy:1,at:Date.now(),play:0,ev:0,tut:0,taps:0,lv:SHOPS.map(()=>0),ach:[],rk:1,pal:null,st:{},seen:[],nx:[],rc:[],area:0,alife:0,arec:0,rs:{},day:'',sun:'',gift:'',sto:0,lx:[0,0],ab:1,el:[],met:0,hi:[],tip:[],al:[]});
 /* The rule of the place: rules.js sets these. mul = earnings of shop i, spd = speed, prc = prices. */
 let RULE={mul:()=>1,spd:()=>1,prc:()=>1};
+/* The album of the locals: G.al[place] has one bit for each of its ten people. All ten of a place: +5% for good. */
+const AL10=1023,alN=a=>{let n=0;for(let b=G.al[a]||0;b;b>>=1)n+=b&1;return n},alDone=()=>{let n=0;for(const b of G.al)if(b==AL10)n++;return n},alHas=i=>(G.al[Math.floor(i/10)]||0)>>i%10&1;
+function alAdd(i){const a=Math.floor(i/10);if(i>=AREAS_N*10||alHas(i))return 0;while(G.al.length<=a)G.al.push(0);G.al[a]|=1<<i%10;return G.al[a]==AL10?2:1}
 const night=()=>G.tod>=CYCLE;
 const has=i=>G.s[i].m;
 /* Souvenirs: one from each finished place, in order (see souvenirs.js). sv(a): do we own the one from place a. */
@@ -61,7 +64,7 @@ const mileList=()=>sv(3)?[10,...MILE]:MILE,miles=n=>mileList().filter(m=>n>=m).l
 const time=i=>SHOPS[i].t/2**miles(G.s[i].n)/(has(i)&&i<2?sk(i):1)/pace()/(OFF?1:RULE.spd(i));
 let OFF=0;                                                 // 1 while away earnings are counted: no local rule then
 const boostM=()=>G.boost.reduce((a,b)=>a*b.m,1);
-const mult=(i,off)=>3**(G.s[i].u+G.all)*KEY5**G.area*(off?1:RULE.mul(i))*(OFF||!elOn(i)?1:2)*(1+recP()*G.rec)*(1+awP()*G.ach.length)*1.3**G.lv[i]*(sv(23)?10:1)*(i==0&&lvp(0,10)?10:1)*(i==2&&has(2)?sk(2):1)*(has(7)?1+sk(7):1)*(off?1:boostM()*(SHOPS[i].when==(night()?'night':'day')?2:1));
+const mult=(i,off)=>3**(G.s[i].u+G.all)*KEY5**G.area*(off?1:RULE.mul(i))*(OFF||!elOn(i)?1:2)*(1+recP()*G.rec)*(1+awP()*G.ach.length)*(1+.05*alDone())*1.3**G.lv[i]*(sv(23)?10:1)*(i==0&&lvp(0,10)?10:1)*(i==2&&has(2)?sk(2):1)*(has(7)?1+sk(7):1)*(off?1:boostM()*(SHOPS[i].when==(night()?'night':'day')?2:1));
 const pay=(i,off)=>SHOPS[i].r*G.s[i].n*mult(i,off);
 const avg=i=>(i==5&&has(5)?1+partyP()*(sk(5)-1):1)*(sv(12)?1.36:1);   // parties and carnival rounds, on average
 const one=(i,off)=>pay(i,off)*avg(i)/time(i),rate=off=>G.s.reduce((a,s,i)=>a+(s.n&&(s.m||(!off&&s.on))?one(i,off):0),0);
@@ -81,10 +84,10 @@ const steps=()=>Math.max(0,Math.min(last()?1e15:AREA,Math.floor(100*(G.alife/LIF
 const recipes=()=>{const r=Math.round((G.arec+steps())*RMUL(G.area))-Math.round(G.arec*RMUL(G.area));return r+Math.floor(r*two(2,.1,.25))};      // what selling the chain gives now
 /* What a fresh start brings along. */
 function kit(){if(sv(0))G.s[0].n=10;if(sv(16))for(let i=0;i<3;i++)G.s[i].m=1;if(sv(10))G.boost.push({m:3,left:300})}
-function sell(){const r=recipes(),q=steps();if(q<1)return 0;const o=G,f=fresh();G=Object.assign(f,{rec:o.rec+r,life:o.life,sold:o.sold+1,lang:o.lang,snd:o.snd,amb:o.amb,vo:o.vo,tod:o.tod,buy:o.buy,play:o.play,ev:o.ev,tut:9,taps:o.taps,lv:o.lv,ach:o.ach,st:o.st,seen:o.seen,nx:o.nx,rc:o.rc,area:o.area,alife:o.alife,arec:o.arec+q,pal:o.pal,rs:o.rs,day:o.day,sun:o.sun,gift:o.gift,sto:o.sto,lx:o.lx,ab:o.ab,met:o.met,hi:o.hi,tip:o.tip});kit();stat('rec',r);return r}
+function sell(){const r=recipes(),q=steps();if(q<1)return 0;const o=G,f=fresh();G=Object.assign(f,{rec:o.rec+r,life:o.life,sold:o.sold+1,lang:o.lang,snd:o.snd,amb:o.amb,vo:o.vo,tod:o.tod,buy:o.buy,play:o.play,ev:o.ev,tut:9,taps:o.taps,lv:o.lv,ach:o.ach,st:o.st,seen:o.seen,nx:o.nx,rc:o.rc,area:o.area,alife:o.alife,arec:o.arec+q,pal:o.pal,rs:o.rs,day:o.day,sun:o.sun,gift:o.gift,sto:o.sto,lx:o.lx,ab:o.ab,met:o.met,hi:o.hi,tip:o.tip,al:o.al});kit();stat('rec',r);return r}
 const canMove=()=>G.arec>=AREA&&G.area<AREAS_N-1;
 /* On to the next place: money, shops and upgrades start over; recipes, levels and awards stay. */
-function move(){if(!canMove())return 0;const o=G;G=Object.assign(fresh(),{rec:o.rec,life:o.life,sold:o.sold,lang:o.lang,snd:o.snd,amb:o.amb,vo:o.vo,tod:o.tod,buy:o.buy,play:o.play,ev:o.ev,tut:9,taps:o.taps,lv:o.lv,ach:o.ach,st:o.st,seen:o.seen,nx:o.nx,rc:o.rc,area:o.area+1,pal:o.pal,day:o.day,sun:o.sun,gift:o.gift,sto:o.sto,lx:o.lx,ab:o.ab,met:o.met,hi:o.hi,tip:o.tip});setArea();kit();return 1}
+function move(){if(!canMove())return 0;const o=G;G=Object.assign(fresh(),{rec:o.rec,life:o.life,sold:o.sold,lang:o.lang,snd:o.snd,amb:o.amb,vo:o.vo,tod:o.tod,buy:o.buy,play:o.play,ev:o.ev,tut:9,taps:o.taps,lv:o.lv,ach:o.ach,st:o.st,seen:o.seen,nx:o.nx,rc:o.rc,area:o.area+1,pal:o.pal,day:o.day,sun:o.sun,gift:o.gift,sto:o.sto,lx:o.lx,ab:o.ab,met:o.met,hi:o.hi,tip:o.tip,al:o.al});setArea();kit();return 1}
 let wt=0;
 function tick(dt,onPay,onFam){G.play+=dt;if(fam()){const l=elTick(dt);if((wt+=dt)>=1){wt=0;const w=wife();if(w)l.push(w)}onFam&&l.forEach(onFam)}G.tod=(G.tod+dt)%(CYCLE*2);
  G.boost=G.boost.filter(b=>(b.left-=dt)>0);
