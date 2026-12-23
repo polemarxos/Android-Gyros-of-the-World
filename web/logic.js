@@ -12,7 +12,7 @@ const BASE=[ // c0 first price, g price growth, t seconds per round, r pay per r
 const SHOPS=BASE.map(d=>({...d}));                           // the shops of the place we are in; setArea fills them
 const AREAS_N=24,SCALE=50,KEY5=5;                          // prices grow ×50 per place; every finished place gives ×5 for good
 /* How much each place slows earnings, so that it lasts about 15 days (24 places = one year). Found with sim_areas.js. */
-const SLOW=[1,34,440,4400,94000,790000,8800000,51000000,350000000,2400000000,20000000000,120000000000,830000000000,7500000000000,39000000000000,240000000000000,1400000000000000,10000000000000000,68000000000000000,420000000000000000,2300000000000000000,20000000000000000000,130000000000000000000,1.2e+21];
+const SLOW=[1,39,480,6000,110000,840000,5800000,49000000,260000000,1600000000,8400000000,66000000000,390000000000,2800000000000,20000000000000,100000000000000,580000000000000,3600000000000000,23000000000000000,140000000000000000,660000000000000000,5500000000000000000,50000000000000000000,460000000000000000000];
 /* Rhythm: how long a round takes in each place, against the usual. Pay follows, so only the feel changes. */
 const BEAT=[[1,1,1,1,1,1,1,1],[1,2,.6,1.5,.7,1.4,.8,1.2],[1.3,.7,1.6,.6,1.5,.7,1.3,.8],[.8,1.4,.8,1.6,.6,1,1.4,.7]];
 let LIFE0=5e13;
@@ -22,9 +22,9 @@ const TIERS=[4e4,2e6,2e8,2e11,2e15,2e20,2e25,2e30];      // times c0 → price o
 const ALLUP=[2e10,1e13,1e17,1e22,1e27,1e32,1e37];                // ×3 to every shop
 const OFFCAP=12*3600, CYCLE=240;                            // longest absence paid, seconds of one day or night
 const REXP=.3,AREA=500;                          // recipe steps of a place = 100·(earned there/LIFE0)^REXP; AREA of them are all it has (Mykonos has no end)
-const RMUL=a=>1+.25*a;                           // what one step is worth in recipes: every next place gives more
+const RMUL=a=>1;                                 // what one step is worth in recipes: the same everywhere
 let G;
-const fresh=()=>({v:1,cash:0,run:0,life:0,rec:0,sold:0,s:SHOPS.map((_,i)=>({n:i?0:1,p:0,on:0,m:0,u:0})),all:0,boost:[],lang:'el',snd:1,amb:1,vo:1,tod:0,buy:1,at:Date.now(),play:0,ev:0,tut:0,taps:0,lv:SHOPS.map(()=>0),ach:[],rk:1,st:{},seen:[],nx:[],rc:[],area:0,alife:0,arec:0,rs:{},day:'',sun:'',gift:'',sto:0});
+const fresh=()=>({v:1,cash:0,run:0,life:0,rec:0,sold:0,s:SHOPS.map((_,i)=>({n:i?0:1,p:0,on:0,m:0,u:0})),all:0,boost:[],lang:'el',snd:1,amb:1,vo:1,tod:0,buy:1,at:Date.now(),play:0,ev:0,tut:0,taps:0,lv:SHOPS.map(()=>0),ach:[],rk:1,pal:null,st:{},seen:[],nx:[],rc:[],area:0,alife:0,arec:0,rs:{},day:'',sun:'',gift:'',sto:0,lx:[0,0],ab:1,el:[],met:0,hi:[]});
 /* The rule of the place: rules.js sets these. mul = earnings of shop i, spd = speed, prc = prices. */
 let RULE={mul:()=>1,spd:()=>1,prc:()=>1};
 const night=()=>G.tod>=CYCLE;
@@ -33,25 +33,38 @@ const has=i=>G.s[i].m;
 const sv=a=>G.area>a||(a==AREAS_N-1&&G.area==a&&G.arec>=AREA);
 /* Second and third skill of a relative, at level 5 and 10. */
 const lvp=(i,n)=>has(i)&&G.lv[i]>=n,two=(i,a,b)=>lvp(i,10)?b:lvp(i,5)?a:0;
-const LVMAX=10,LVC=[5,15,40,90,180,330,560,900,1350,1900],lvCost=L=>Math.ceil(LVC[Math.min(L,9)]*(sv(14)?.8:1));   // recipes for the next level of a relative
+/* The wife (9) and the best man (10) come with the first sale, cost no money and never leave. Their levels cost half. */
+const fam=()=>G.sold>0||G.area>0,LV=i=>i>8?G.lx[i-9]:G.lv[i],famLv=(i,n)=>fam()&&G.lx[i-9]>=n;
+const lvPrice=i=>i>8?Math.ceil(lvCost(LV(i))/2):lvCost(LV(i));
+const LVMAX=10,LVC=[5,10,20,40,65,105,155,215,285,370],lvCost=L=>Math.ceil(LVC[Math.min(L,9)]*(sv(14)?.8:1));   // recipes for the next level of a relative
 /* Spent recipes stop giving their bonus: the part of all earnings that c recipes hold now. Under a tenth is a fair price. */
-const lossOf=c=>c*recP()/(1+recP()*G.rec),FAIR=.1,fairLv=()=>G.st.rec>0&&G.lv.some(L=>L<LVMAX&&lvCost(L)<=G.rec&&lossOf(lvCost(L))<=FAIR);
+const lossOf=c=>c*recP()/(1+recP()*G.rec),FAIR=.1,fairLv=()=>G.st.rec>0&&[...G.lv.keys(),...(fam()?[9,10]:[])].some(i=>LV(i)<LVMAX&&lvPrice(i)<=G.rec&&lossOf(lvPrice(i))<=FAIR);
 /* What each relative's skill is worth at level L. */
 const SK_=[L=>2+.5*L,L=>3+.5*L,L=>2+L,L=>.15+.03*L,L=>1+.2*L,L=>10+2*L,L=>.6*.93**L,L=>.25+.1*L];
 const sk=i=>SK_[i](G.lv[i]);
 const stat=(k,n=1)=>G.st[k]=(G.st[k]||0)+n;
 const mgOf=i=>SHOPS[i].mg*(sv(2)?.5:1),recP=()=>sv(22)?.03:.02,awP=()=>.01+(sv(19)?.01:0)+two(7,.01,.02);
 const cheap=i=>RULE.prc(i)*(sv(6)?.9:1)*(1-two(3,.1,.25)),pace=()=>1+(sv(5)?.15:0)+(sv(17)?.2:0)+two(1,.2,.5);
-const tapPow=()=>(sv(9)?3:1)*(lvp(0,5)?3:1),evPay=()=>1+two(6,.5,1)+(sv(18)?.5:0),offCap=()=>OFFCAP+3600*((sv(1)?4:0)+two(4,6,12)),partyP=()=>lvp(5,5)?.2:.1;
-function levelUp(i){const c=lvCost(G.lv[i]);if(G.lv[i]>=LVMAX||G.rec<c)return 0;G.rec-=c;G.lv[i]++;return 1}
+const tapPow=()=>(sv(9)?3:1)*(lvp(0,5)?3:1),evPay=()=>1+two(6,.5,1)+(sv(18)?.5:0),offCap=()=>OFFCAP+3600*((sv(1)?4:0)+two(4,6,12)+(fam()?G.lx[0]:0)),partyP=()=>lvp(5,5)?.2:.1;
+function levelUp(i){const c=lvPrice(i);if(LV(i)>=LVMAX||G.rec<c||(i>8&&!fam()))return 0;G.rec-=c;i>8?G.lx[i-9]++:G.lv[i]++;return 1}
+/* Ilias the electrician: G.el holds the shops he looks after: i shop, w seconds of work left, b seconds of double earnings left. */
+const ELW=600,elB=()=>14400+1800*G.lx[1],elMax=()=>G.lx[1]>=5?2:1,elOn=i=>G.el.some(x=>x.i==i&&x.w<=0&&x.b>0);
+function elGo(i){if(!fam()||!G.s[i].n||G.el.some(x=>x.i==i))return 0;while(G.el.length>=elMax())G.el.shift();G.el.push({i,w:ELW,b:elB()});return 1}
+const elBest=()=>{let b=-1,v=0;G.s.forEach((s,i)=>{if(!s.n||!s.m||G.el.some(x=>x.i==i))return;const x=one(i);if(x>v){v=x;b=i}});return b};
+/* Time passes for him; tells what happened: ['done'|'end'|'auto', shop]. */
+function elTick(dt){const o=[];G.el=G.el.filter(x=>{if(x.w>0){x.w-=dt;if(x.w>0)return 1;x.b+=x.w;x.w=0;o.push(['done',x.i])}else x.b-=dt;if(x.b>0)return 1;o.push(['end',x.i]);return 0});
+ if(famLv(10,10))while(G.el.length<elMax()){const b=elBest();if(b<0)break;elGo(b);o.push(['auto',b])}return o}
+/* Hara: from level 5 she buys upgrades that cost up to a tenth of the cash, at level 10 she brings the relatives back. */
+function wife(){if(famLv(9,10)){const l=G.s.map((s,i)=>i).filter(i=>G.s[i].n&&!G.s[i].m).sort((a,b)=>mgOf(a)-mgOf(b))[0];if(l!=null&&hire(l))return ['hire',l]}
+ if(famLv(9,5)&&G.ab){const u=upgrades()[0];if(u&&u.c<=G.cash*.1&&upgrade(u.i))return ['up',u]}return null}
 const mileList=()=>sv(3)?[10,...MILE]:MILE,miles=n=>mileList().filter(m=>n>=m).length;
 const time=i=>SHOPS[i].t/2**miles(G.s[i].n)/(has(i)&&i<2?sk(i):1)/pace()/(OFF?1:RULE.spd(i));
 let OFF=0;                                                 // 1 while away earnings are counted: no local rule then
 const boostM=()=>G.boost.reduce((a,b)=>a*b.m,1);
-const mult=(i,off)=>3**(G.s[i].u+G.all)*KEY5**G.area*(off?1:RULE.mul(i))*(1+recP()*G.rec)*(1+awP()*G.ach.length)*1.3**G.lv[i]*(sv(23)?10:1)*(i==0&&lvp(0,10)?10:1)*(i==2&&has(2)?sk(2):1)*(has(7)?1+sk(7):1)*(off?1:boostM()*(SHOPS[i].when==(night()?'night':'day')?2:1));
+const mult=(i,off)=>3**(G.s[i].u+G.all)*KEY5**G.area*(off?1:RULE.mul(i))*(OFF||!elOn(i)?1:2)*(1+recP()*G.rec)*(1+awP()*G.ach.length)*1.3**G.lv[i]*(sv(23)?10:1)*(i==0&&lvp(0,10)?10:1)*(i==2&&has(2)?sk(2):1)*(has(7)?1+sk(7):1)*(off?1:boostM()*(SHOPS[i].when==(night()?'night':'day')?2:1));
 const pay=(i,off)=>SHOPS[i].r*G.s[i].n*mult(i,off);
 const avg=i=>(i==5&&has(5)?1+partyP()*(sk(5)-1):1)*(sv(12)?1.36:1);   // parties and carnival rounds, on average
-const rate=off=>G.s.reduce((a,s,i)=>a+(s.n&&(s.m||(!off&&s.on))?pay(i,off)*avg(i)/time(i):0),0);
+const one=(i,off)=>pay(i,off)*avg(i)/time(i),rate=off=>G.s.reduce((a,s,i)=>a+(s.n&&(s.m||(!off&&s.on))?one(i,off):0),0);
 const cost=(i,k)=>cheap(i)*SHOPS[i].c0*SHOPS[i].g**G.s[i].n*(SHOPS[i].g**k-1)/(SHOPS[i].g-1);
 const maxBuy=i=>Math.max(0,Math.floor(Math.log(G.cash/cheap(i)*(SHOPS[i].g-1)/(SHOPS[i].c0*SHOPS[i].g**G.s[i].n)+1)/Math.log(SHOPS[i].g)+1e-9));
 const amount=i=>{const n=G.s[i].n;if(G.buy=='max')return Math.max(1,maxBuy(i));if(G.buy=='next')return (mileList().find(m=>m>n)||n+1)-n;return n?G.buy:1};
@@ -68,15 +81,19 @@ const steps=()=>Math.max(0,Math.min(last()?1e15:AREA,Math.floor(100*(G.alife/LIF
 const recipes=()=>{const r=Math.round((G.arec+steps())*RMUL(G.area))-Math.round(G.arec*RMUL(G.area));return r+Math.floor(r*two(2,.1,.25))};      // what selling the chain gives now
 /* What a fresh start brings along. */
 function kit(){if(sv(0))G.s[0].n=10;if(sv(16))for(let i=0;i<3;i++)G.s[i].m=1;if(sv(10))G.boost.push({m:3,left:300})}
-function sell(){const r=recipes(),q=steps();if(q<1)return 0;const o=G,f=fresh();G=Object.assign(f,{rec:o.rec+r,life:o.life,sold:o.sold+1,lang:o.lang,snd:o.snd,amb:o.amb,vo:o.vo,tod:o.tod,buy:o.buy,play:o.play,ev:o.ev,tut:9,taps:o.taps,lv:o.lv,ach:o.ach,st:o.st,seen:o.seen,nx:o.nx,rc:o.rc,area:o.area,alife:o.alife,arec:o.arec+q,rs:o.rs,day:o.day,sun:o.sun,gift:o.gift,sto:o.sto});kit();stat('rec',r);return r}
+function sell(){const r=recipes(),q=steps();if(q<1)return 0;const o=G,f=fresh();G=Object.assign(f,{rec:o.rec+r,life:o.life,sold:o.sold+1,lang:o.lang,snd:o.snd,amb:o.amb,vo:o.vo,tod:o.tod,buy:o.buy,play:o.play,ev:o.ev,tut:9,taps:o.taps,lv:o.lv,ach:o.ach,st:o.st,seen:o.seen,nx:o.nx,rc:o.rc,area:o.area,alife:o.alife,arec:o.arec+q,pal:o.pal,rs:o.rs,day:o.day,sun:o.sun,gift:o.gift,sto:o.sto,lx:o.lx,ab:o.ab,met:o.met,hi:o.hi});kit();stat('rec',r);return r}
 const canMove=()=>G.arec>=AREA&&G.area<AREAS_N-1;
 /* On to the next place: money, shops and upgrades start over; recipes, levels and awards stay. */
-function move(){if(!canMove())return 0;const o=G;G=Object.assign(fresh(),{rec:o.rec,life:o.life,sold:o.sold,lang:o.lang,snd:o.snd,amb:o.amb,vo:o.vo,tod:o.tod,buy:o.buy,play:o.play,ev:o.ev,tut:9,taps:o.taps,lv:o.lv,ach:o.ach,st:o.st,seen:o.seen,nx:o.nx,rc:o.rc,area:o.area+1,day:o.day,sun:o.sun,gift:o.gift,sto:o.sto});setArea();kit();return 1}
-function tick(dt,onPay){G.play+=dt;G.tod=(G.tod+dt)%(CYCLE*2);
+function move(){if(!canMove())return 0;const o=G;G=Object.assign(fresh(),{rec:o.rec,life:o.life,sold:o.sold,lang:o.lang,snd:o.snd,amb:o.amb,vo:o.vo,tod:o.tod,buy:o.buy,play:o.play,ev:o.ev,tut:9,taps:o.taps,lv:o.lv,ach:o.ach,st:o.st,seen:o.seen,nx:o.nx,rc:o.rc,area:o.area+1,pal:o.pal,day:o.day,sun:o.sun,gift:o.gift,sto:o.sto,lx:o.lx,ab:o.ab,met:o.met,hi:o.hi});setArea();kit();return 1}
+let wt=0;
+function tick(dt,onPay,onFam){G.play+=dt;if(fam()){const l=elTick(dt);if((wt+=dt)>=1){wt=0;const w=wife();if(w)l.push(w)}onFam&&l.forEach(onFam)}G.tod=(G.tod+dt)%(CYCLE*2);
  G.boost=G.boost.filter(b=>(b.left-=dt)>0);
  G.s.forEach((s,i)=>{if(!s.n||!(s.m||s.on))return;s.p+=dt/time(i);if(s.p<1)return;
   let k=Math.floor(s.p),x=pay(i)*k,party=0;if(!s.m){k=1;x=pay(i);s.p=0;s.on=0}else s.p-=k;
   if(sv(12)){if(k>3)x*=1.36;else if(Math.random()<1-.96**k){x+=pay(i)*9;party=10}}
   if(i==5&&s.m){if(k>3)x*=1+partyP()*(sk(5)-1);else if(Math.random()<1-(1-partyP())**k){x+=pay(i)*(sk(5)-1);party=sk(5);stat('party');if(lvp(5,10)&&!G.boost.some(b=>b.r))G.boost.push({m:2,left:10,r:1})}}
   earn(x);onPay&&onPay(i,x,party)})}
-function away(sec){sec=Math.min(sec,offCap());OFF=1;const x=rate(true)*sec*(has(4)?sk(4):.5)*(sv(20)?1.5:1);OFF=0;if(x>0)earn(x);return x}
+/* What the double earnings of Ilias add in so many seconds away. At level 10 he goes on by himself. */
+function elAway(sec){const auto=famLv(10,10),B=elB(),part=B/(B+ELW),l=G.el.map(x=>[x.i,x.w,x.w+x.b]);if(auto)while(l.length<elMax()){let b=-1,v=0;G.s.forEach((s,i)=>{if(!s.n||!s.m||l.some(x=>x[0]==i))return;const x=one(i,1);if(x>v){v=x;b=i}});if(b<0)break;l.push([b,0,0])}
+ return l.reduce((a,[i,w,e])=>a+(G.s[i].n&&G.s[i].m?one(i,1):0)*(Math.max(0,Math.min(sec,e)-w)+(auto?Math.max(0,sec-e)*part:0)),0)}
+function away(sec){const all=sec;sec=Math.min(sec,offCap());OFF=1;const x=(rate(true)*sec+elAway(sec))*(has(4)?sk(4):.5)*(sv(20)?1.5:1);OFF=0;if(fam())elTick(all);if(x>0)earn(x);return x}

@@ -114,5 +114,6 @@ window.CLOUDROW=()=>`<div class="row two"><b>${TL('Ειδοποιήσεις','No
 window.CLOUDBIND=b=>{on(b,{cl:panel,su:sure,...(window.TESTAPP?{nt:TESTAPP.go}:{})});b.querySelectorAll('[data-n]').forEach(e=>e.onclick=()=>{setN(e.dataset.n);plan();if(N=='1'&&D&&D.askNotify)D.askNotify();U.settings()})};
 /* the back button of the phone: closes a window, then goes to the shops, then leaves */
 window.BACKKEY=()=>{const m=document.querySelector('#modal');if(!m.hidden){const b=m.querySelector('[data-b=x],[data-b=no],[data-b=n]');b&&b.click();return true}if(GAME.st().tab!='hill'){GAME.go('hill');return true}return false};
+window.CLOUDKIT={net,hash,seal,open,raw};
 window.CLOUDTEST={create,enter,up,down,get C(){return C},hm};
 })();

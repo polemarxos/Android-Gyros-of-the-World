@@ -1,5 +1,27 @@
 [
   {
+    "version": "1.0.0",
+    "date": "2026-12-23",
+    "changes": [
+      "New in the family: Hara, your wife, runs the till and collects earnings for more hours while you’re away. At level 5 she buys the cheap upgrades herself, and at 10 she brings the relatives back after a sale.",
+      "And Ilias, the best man and electrician: send him to a shop and it earns double for 4 hours, even while you’re away.",
+      "Ten greetings from every relative when you come back: different ones in the morning, at night, or after days away. Plus 12 new dialogues.",
+      "The whole story is read aloud, in the voice of each relative and of Grandpa.",
+      "Ranking with friends: start a crew, share the code and see on the map how far everyone has got.",
+      "Every place now has 500 recipes, and family levels have new prices.",
+      "Selling the chain has moved into the recipes, at the top right, and shows what you have now and what you would have."
+    ],
+    "changes_el": [
+      "Νέα στην οικογένεια: η Χαρά, η σύζυγος, κρατάει το ταμείο και μαζεύει κέρδη περισσότερες ώρες όσο λείπεις. Στο επίπεδο 5 αγοράζει μόνη της τις φθηνές αναβαθμίσεις, και στο 10 ξαναφέρνει τους συγγενείς μετά την πώληση.",
+      "Και ο Ηλίας, ο κουμπάρος ηλεκτρολόγος: τον στέλνεις σε ένα μαγαζί και βγάζει διπλά για 4 ώρες, και όσο λείπεις.",
+      "Δέκα χαιρετισμοί για κάθε συγγενή όταν επιστρέφεις: άλλα λένε το πρωί, άλλα τη νύχτα, άλλα αν λείπεις μέρες. Μαζί και 12 νέοι διάλογοι.",
+      "Όλη η ιστορία διαβάζεται δυνατά, με τη φωνή του κάθε συγγενή και του παππού.",
+      "Κατάταξη με φίλους: φτιάξε παρέα, δώσε τον κωδικό και δες στον χάρτη πού έφτασε ο καθένας.",
+      "Κάθε μέρος έχει τώρα 500 συνταγές, και τα επίπεδα των συγγενών έχουν νέες τιμές.",
+      "Η πώληση της αλυσίδας είναι μέσα στις συνταγές, πάνω δεξιά, και δείχνει τι έχεις τώρα και τι θα έχεις."
+    ]
+  },
+  {
     "version": "0.9.8",
     "date": "2026-12-23",
     "changes": [

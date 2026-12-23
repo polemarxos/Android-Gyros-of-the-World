@@ -125,3 +125,15 @@ input,textarea{width:100%;border:2.2px solid var(--ink);border-radius:10px;backg
 .cerr{color:#b3261e;font-weight:700;min-height:1.3em;margin:4px 0}.rkey{font:700 21px/1.4 monospace;background:#fff;border:2.2px solid var(--ink);border-radius:10px;padding:12px 6px;margin:8px 0;user-select:text;-webkit-user-select:text}
 .news{text-align:left;margin:6px 0 10px;padding-left:20px;line-height:1.35}.news li{margin:5px 0}.ver{text-align:center;opacity:.7;margin:2px 0 10px}
 .fair{-webkit-text-stroke:0;text-shadow:none;letter-spacing:0;font:800 11.5px/15px Num,sans-serif;font-style:normal;background:#ffe27a;color:#3a2030;border-radius:8px;padding:0 8px;margin-top:2px}.fair[hidden]{display:none}
+.pals{list-style:none;margin:8px 0 12px;padding:0}.pals li{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:11px}.pals .me{background:#ffe9b0}.pals .pk{width:20px;text-align:center;font:900 19px/1 Num,sans-serif}.pals i{flex:none;width:34px;height:34px;border:2.2px solid var(--ink);border-radius:50%;color:#fff;font:900 19px/30px Num,sans-serif;text-align:center}.pals span{min-width:0}.pals span b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pals small{display:block;font-size:13px;line-height:1.25}
+#palbtn{left:65px;top:18px;width:40px;height:40px}#palbtn svg{width:25px;height:25px}#palbtn[hidden]{display:none}
+.round .dot{position:absolute;top:-4px;right:-3px;width:17px;height:17px;border-radius:50%;background:var(--red);border:2px solid var(--cream);color:#fff;font:900 11px/13px Num,sans-serif;text-align:center}.round .dot[hidden]{display:none}
+.recs{background:#ffe9b0;border-radius:12px;padding:11px 12px 3px;margin:0 0 12px;text-align:left}.recs .g{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:900 19px/1.2 Num,sans-serif;color:#7a3fa0;margin-bottom:8px}.recs .g[hidden]{display:none}.recs .g span+span{color:var(--grn);font-size:17px;white-space:nowrap}.recs .say{font:600 15px/1.35 inherit;color:#5e4a5a}
+.box .info{margin-top:14px}#pals{text-align:left}#pals p,#pals h2{text-align:center}
+
+/* Hara at the till and Ilias the electrician */
+#fam{position:absolute;left:0;top:96px;width:200px;height:120px}#till{position:absolute;left:8px;top:0;width:124px;height:104px}#ilias{position:absolute;left:134px;top:8px;width:62px;height:96px}#fam svg,.fixer svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+#ilias>b{position:absolute;left:38px;top:0;width:22px;height:22px;border-radius:50%;background:var(--red);border:2.2px solid var(--ink);color:#fff;font:900 16px/18px Num,sans-serif;text-align:center}
+.fixer{position:absolute;top:50px;width:60px;height:94px;margin-left:-30px;pointer-events:none}.fixer .b{animation:bob .36s ease-in-out infinite alternate}
+.volt{position:absolute;right:8px;top:-20px;background:var(--yel);border:2px solid var(--ink);border-radius:9px;font:900 14px/19px Num,sans-serif;padding:0 8px;white-space:pre}.volt.w{background:#cfe3f5}
+.els{grid-column:1/-1;margin-top:8px;font:800 15px/1.25 Num,sans-serif;color:#2c5f96}.btn.elb{justify-content:space-between}.box .meet{text-align:left}
