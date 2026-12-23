@@ -89,23 +89,29 @@ const whoS=c=>{const w=WHO[c];return w.kin!=null?U.name(w.kin):TL(w.n[0],w.n[1])
 const saysN=(k,at)=>{const l=SAY[k],x=l[dayNo(new Date(at))%l.length];return[whoS(x[0]),TL(x[1],x[2]).replace('{p}',U.pn(GAME.st().area))]};
 const noon=(t,h=11,m=30)=>{const d=new Date(t);d.setHours(h,m,0,0);return d.getTime()};
 /* The plan the phone keeps while the game is closed: a full till, absence of 30 and 78 hours, tomorrow's holiday present, and the first day of the next holiday. */
-window.GAMENOTES=()=>{if(N!='1'||GAME.st().made<1)return[];const now=today().getTime(),s=GAME.st(),l=[],on=t=>SEASONS.find(x=>x.on(new Date(t)));
+window.GAMENOTES=()=>{if(N=='0'||GAME.st().made<1)return[];const now=today().getTime(),s=GAME.st(),l=[],on=t=>SEASONS.find(x=>x.on(new Date(t)));
  const add=(t,k)=>{t=hm(t);l.push([t,...saysN(k,t),1])};
  if(s.auto)add(now+s.cap*1e3,'till');add(now+30*36e5,'day');add(now+78*36e5,'long');
  const d1=noon(now+864e5),cur=on(now);if(cur&&on(d1)==cur)l.push([d1,...saysN('gift',d1),0]);
  for(let i=1,was=cur;i<=60;i++){const t=noon(now+i*864e5),x=on(t);if(x&&x!=was){l.push([t,x[TL('el','en')],TL('Ο δρόμος στολίστηκε και σε περιμένει ένα δώρο κάθε μέρα.','The street is decorated and a present is waiting for you every day.'),0]);break}was=x}
  const ok=[];for(const x of l.sort((a,b)=>a[3]-b[3]||a[0]-b[0]))if(!ok.some(y=>Math.abs(y[0]-x[0])<=6*36e5))ok.push(x);       // holidays first; never two within six hours
  return ok.sort((a,b)=>a[0]-b[0]).map(x=>[x[0],x[1],x[2]])};
-/* The owner's test build (its version name ends in "test"): a button that sends one notification a minute after the game closes, and the one that deletes the progress. */
-let tryN=0;                                                  // 1 = wanted, then the time it is due
-if(D&&D.version&&/test/.test(D.version()))window.TESTAPP={row:()=>mbtn('nt',TL('Δοκιμή ειδοποίησης','Test notification'),'w'),go(){tryN=1;D.askNotify&&D.askNotify();modal(`<h2>${TL('Δοκιμή ειδοποίησης','Test notification')}</h2><p>${TL('Κλείσε τώρα το παιχνίδι. Σε ένα με δύο λεπτά θα έρθει μία ειδοποίηση.','Close the game now. A notification comes in one or two minutes.')}</p>${mbtn('x','OK')}`,b=>on(b,{x:shut}))}};
-const plan=()=>{if(D&&D.plan)try{const l=GAMENOTES(),t=Date.now()+6e4;if(tryN)tryN=t;D.plan(JSON.stringify(tryN?[[t,...saysN('till',t)],...l]:l))}catch(e){}};
-const askN=()=>modal(`<h2>${TL('Να σε φωνάζουμε;','Shall we call you?')}</h2><p>${TL('Όταν γεμίζει το ταμείο, οι συγγενείς σού στέλνουν μια ειδοποίηση. Ποτέ τη νύχτα.','When the till is full, the family sends you a notification. Never at night.')}</p>${mbtn('y',TL('Ναι, φωνάξτε με','Yes, call me'))}${mbtn('n',TL('Όχι','No'),'w')}`,b=>on(b,{y:()=>{setN('1');shut();D&&D.askNotify&&D.askNotify()},n:()=>{setN('0');shut()}}));
-setInterval(()=>{if(N==null&&D&&GAME.st().auto&&GAME.st().made>2e4&&document.querySelector('#modal').hidden)askN()},45000);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){plan();auto()}else{if(tryN>1&&Date.now()>tryN)tryN=0;D&&D.plan&&D.plan('[]');if(C.key&&ready){ready=0;first()}}});
+/* The owner's test build (its version name ends in "test"): a button that sends one notification after a minute, and the one that deletes the progress. */
+let tryN=0;                                                  // when the test notification is due
+if(D&&D.version&&/test/.test(D.version()))window.TESTAPP={row:()=>mbtn('nt',TL('Δοκιμή ειδοποίησης','Test notification'),'w'),go(){tryN=Date.now()+6e4;D.askNotify&&D.askNotify();plan();modal(`<h2>${TL('Δοκιμή ειδοποίησης','Test notification')}</h2><p>${TL('Σε ένα λεπτό θα έρθει μία ειδοποίηση. Κλείσε το παιχνίδι, και από τις πρόσφατες εφαρμογές.','A notification comes in one minute. Close the game, from the recent apps too.')}</p>${mbtn('x','OK')}`,b=>on(b,{x:shut}))}};
+/* The phone gets the plan every minute, not only when the game closes: the game may be swiped away without a word. */
+const plan=()=>{if(D&&D.plan)try{const l=GAMENOTES();D.plan(JSON.stringify(tryN>Date.now()?[[tryN,...saysN('till',tryN),1],...l]:l))}catch(e){}};
+/* Notifications are on unless the player turns them off. After the first relative the phone asks for its permission, once.
+   Then, on makes that stop closed apps, one window with the two switches that keep the notifications coming. noteState: 1 allowed, 2 no battery limits, 4 has an autostart screen. */
+const mem=(k,v)=>{try{if(v)localStorage[k]=v;return localStorage[k]}catch(e){return 1}},ns=()=>D&&D.noteState?D.noteState():3,weak=()=>N!='0'&&(!(ns()&2)||ns()&4);
+const sure=()=>{mem('gyros_sure','1');const s=ns(),a=mem('gyros_auto');modal(`<h2>${TL('Να έρχονται σίγουρα','Make sure they come')}</h2><p id="surebox">${s&4?TL('Το κινητό σου σταματάει τις εφαρμογές που κλείνεις, μαζί με τις ειδοποιήσεις τους. Άλλαξέ το μία φορά:','Your phone stops the apps you close, and their notifications too. Change this once:'):TL('Το κινητό μπορεί να καθυστερεί τις ειδοποιήσεις για να κρατάει μπαταρία. Άλλαξέ το μία φορά:','The phone may hold notifications back to save battery. Change this once:')}</p>${s&2?`<p><b>${TL('Μπαταρία: εντάξει','Battery: done')}</b></p>`:mbtn('ba',TL('Μπαταρία χωρίς περιορισμούς','No battery limits'))}${s&4?mbtn('au',TL('Αυτόματη εκκίνηση','Autostart'),a?'w':'')+`<p>${TL('Στη λίστα που ανοίγει, άναψε το «Ο Γύρος του Κόσμου».','In the list that opens, switch on “Gyros of the World”.')}</p>`:''}${mbtn('x',TL('Κλείσιμο','Close'),'w')}`,b=>on(b,{ba:()=>D.openBattery(),au:()=>{mem('gyros_auto','1');D.openStarter()},x:shut}))};
+const quiet=()=>document.querySelector('#modal').hidden&&!document.hidden;
+setInterval(()=>{if(!D||N=='0'||!quiet()||!GAME.st().auto||GAME.st().made<=2e4)return;if(!mem('gyros_asked')){mem('gyros_asked','1');D.askNotify&&D.askNotify()}else if(ns()&4&&ns()&1&&!mem('gyros_sure'))sure()},20000);
+if(D){setInterval(()=>{if(!document.hidden)plan()},60000);setTimeout(plan,4000)}
+document.addEventListener('visibilitychange',()=>{plan();if(document.hidden)auto();else{if(!document.querySelector('#modal').hidden&&document.querySelector('#surebox'))sure();if(C.key&&ready){ready=0;first()}}});
 /* ---- rows in the settings ---- */
-window.CLOUDROW=()=>`<div class="row two"><b>${TL('Ειδοποιήσεις','Notifications')}</b><div class="seg">${[['1',TL('Ναι','On')],['0',TL('Όχι','Off')]].map(([v,s])=>`<button data-n="${v}" class="${(N||'0')==v?'on':''}" aria-pressed="${(N||'0')==v}">${s}</button>`).join('')}</div></div>${mbtn('cl','Cloud save'+(C.key?': '+C.user:''),'w')}`;
-window.CLOUDBIND=b=>{on(b,{cl:panel,...(window.TESTAPP?{nt:TESTAPP.go}:{})});b.querySelectorAll('[data-n]').forEach(e=>e.onclick=()=>{setN(e.dataset.n);if(N=='1'&&D&&D.askNotify)D.askNotify();U.settings()})};
+window.CLOUDROW=()=>`<div class="row two"><b>${TL('Ειδοποιήσεις','Notifications')}</b><div class="seg">${[['1',TL('Ναι','On')],['0',TL('Όχι','Off')]].map(([v,s])=>`<button data-n="${v}" class="${(N||'1')==v?'on':''}" aria-pressed="${(N||'1')==v}">${s}</button>`).join('')}</div></div>${weak()?mbtn('su',TL('Να έρχονται σίγουρα οι ειδοποιήσεις','Make sure notifications come'),'w'):''}${mbtn('cl','Cloud save'+(C.key?': '+C.user:''),'w')}`;
+window.CLOUDBIND=b=>{on(b,{cl:panel,su:sure,...(window.TESTAPP?{nt:TESTAPP.go}:{})});b.querySelectorAll('[data-n]').forEach(e=>e.onclick=()=>{setN(e.dataset.n);plan();if(N=='1'&&D&&D.askNotify)D.askNotify();U.settings()})};
 /* the back button of the phone: closes a window, then goes to the shops, then leaves */
 window.BACKKEY=()=>{const m=document.querySelector('#modal');if(!m.hidden){const b=m.querySelector('[data-b=x],[data-b=no],[data-b=n]');b&&b.click();return true}if(GAME.st().tab!='hill'){GAME.go('hill');return true}return false};
 window.CLOUDTEST={create,enter,up,down,get C(){return C},hm};

@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.9.7",
+    "date": "2026-12-23",
+    "changes": [
+      "Notifications are on by default. Turn them off in the settings.",
+      "They are handed to the phone while you play, so they come even if you swipe the game away.",
+      "Some phones stop closed apps: the settings now open the right switches for that."
+    ],
+    "changes_el": [
+      "Οι ειδοποιήσεις είναι ανοιχτές από την αρχή. Κλείνουν από τις Ρυθμίσεις.",
+      "Τις κρατάει το κινητό όσο παίζεις, κι έτσι έρχονται και όταν κλείνεις το παιχνίδι από τις πρόσφατες εφαρμογές.",
+      "Μερικά κινητά σταματούν τις κλειστές εφαρμογές: οι Ρυθμίσεις ανοίγουν τώρα τους σωστούς διακόπτες."
+    ]
+  },
+  {
     "version": "0.9.6",
     "date": "2026-12-23",
     "changes": [

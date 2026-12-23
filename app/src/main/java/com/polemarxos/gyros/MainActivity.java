@@ -2,11 +2,15 @@ package com.polemarxos.gyros;
 
 import android.Manifest;
 import android.app.Activity;
+import android.content.ComponentName;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
@@ -24,6 +28,7 @@ import java.util.Collections;
 /** Shows the game (the files of web/) in a WebView. The page has its own https address, but every file of it comes from inside the app. */
 public class MainActivity extends Activity {
     static final String HOST = "appassets.androidplatform.net", HOME = "https://" + HOST + "/index.html";
+    static volatile boolean front;
     private WebView web;
     private FrameLayout root;
 
@@ -103,10 +108,23 @@ public class MainActivity extends Activity {
 
     private void back() { web.evaluateJavascript("window.BACKKEY?BACKKEY():false", r -> { if (!"true".equals(r)) moveTaskToBack(true); }); }
     @Override public void onBackPressed() { back(); }
-    @Override protected void onResume() { super.onResume(); web.onResume(); Notes.clear(this); }
-    @Override protected void onPause() { web.onPause(); super.onPause(); }     // the page hears "hidden": it saves, sends to the cloud and plans the notifications
+    @Override protected void onResume() { super.onResume(); front = true; web.onResume(); Notes.clear(this); }
+    @Override protected void onPause() { front = false; web.onPause(); super.onPause(); }     // the page hears "hidden": it saves, sends to the cloud and plans the notifications
     @Override protected void onDestroy() { root.removeAllViews(); web.destroy(); super.onDestroy(); }
     @Override public void onConfigurationChanged(Configuration c) { super.onConfigurationChanged(c); root.requestApplyInsets(); }
+
+    private boolean go(Intent i) { try { startActivity(i); return true; } catch (Exception e) { return false; } }
+    private void details() { go(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))); }
+
+    /** The "autostart" screens of the makers that need one. */
+    static String[] starters() {
+        String m = (Build.MANUFACTURER + " " + Build.BRAND).toLowerCase(java.util.Locale.ROOT);
+        if (m.matches(".*(xiaomi|redmi|poco).*")) return new String[]{"com.miui.securitycenter/com.miui.permcenter.autostart.AutoStartManagementActivity"};
+        if (m.matches(".*(huawei|honor).*")) return new String[]{"com.huawei.systemmanager/com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity", "com.hihonor.systemmanager/com.hihonor.systemmanager.startupmgr.ui.StartupNormalAppListActivity", "com.huawei.systemmanager/com.huawei.systemmanager.optimize.process.ProtectActivity"};
+        if (m.matches(".*(oppo|realme|oneplus).*")) return new String[]{"com.coloros.safecenter/com.coloros.safecenter.permission.startup.StartupAppListActivity", "com.coloros.safecenter/com.coloros.safecenter.startupapp.StartupAppListActivity", "com.oppo.safe/com.oppo.safe.permission.startup.StartupAppListActivity", "com.oneplus.security/com.oneplus.security.chainlaunch.view.ChainLaunchAppListActivity"};
+        if (m.matches(".*(vivo|iqoo).*")) return new String[]{"com.vivo.permissionmanager/com.vivo.permissionmanager.activity.BgStartUpManagerActivity", "com.iqoo.secure/com.iqoo.secure.ui.phoneoptimize.BgStartUpManager"};
+        return new String[0];
+    }
 
     class Droid {
         @JavascriptInterface public void plan(String json) { Notes.plan(getApplicationContext(), json); }
@@ -114,6 +132,20 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> {
                 if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
                     requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
+            });
+        }
+        /** 1 = may show notifications, 2 = no battery limits, 4 = a make of phone that stops closed apps unless "autostart" is on */
+        @JavascriptInterface public int noteState() {
+            boolean may = getSystemService(android.app.NotificationManager.class).areNotificationsEnabled(), free = getSystemService(android.os.PowerManager.class).isIgnoringBatteryOptimizations(getPackageName());
+            return (may ? 1 : 0) | (free ? 2 : 0) | (starters().length > 0 ? 4 : 0);
+        }
+        @JavascriptInterface public void openBattery() {
+            runOnUiThread(() -> { if (!go(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getPackageName())))) details(); });
+        }
+        @JavascriptInterface public void openStarter() {
+            runOnUiThread(() -> {
+                for (String s : starters()) { String[] p = s.split("/"); if (go(new Intent().setComponent(new ComponentName(p[0], p[1])))) return; }
+                details();
             });
         }
         @JavascriptInterface public int code() { return (int) Updater.installed(MainActivity.this); }
