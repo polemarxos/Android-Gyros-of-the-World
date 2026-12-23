@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.0.1",
+    "date": "2026-12-23",
+    "changes": [
+      "A guide for new players: Grandma Tasoula explains relatives, upgrades, recipes and travel in her own voice, just when you need it.",
+      "An arrow shows what to tap in the first steps.",
+      "“How to play” in the settings has all the tips, to read or hear again.",
+      "Three passers-by got their looks fixed."
+    ],
+    "changes_el": [
+      "Οδηγός για νέους παίκτες: η γιαγιά Τασούλα εξηγεί με τη φωνή της συγγενείς, αναβαθμίσεις, συνταγές και ταξίδια, την ώρα που τα χρειάζεσαι.",
+      "Ένα βελάκι δείχνει πού να πατήσεις στα πρώτα βήματα.",
+      "Στις Ρυθμίσεις, το «Πώς παίζεται» έχει όλες τις συμβουλές για να τις διαβάσεις ή να τις ακούσεις ξανά.",
+      "Διορθώθηκε η εμφάνιση τριών περαστικών."
+    ]
+  },
+  {
     "version": "1.0.0",
     "date": "2026-12-23",
     "changes": [

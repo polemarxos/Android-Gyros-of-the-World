@@ -155,7 +155,7 @@ const LOCALS=[
 ["Κύριος λαχανιασμένος","Breathless man","Εννιακόσια ενενήντα επτά, εννιακόσια… Μου μίλησες! Πάλι από την αρχή.","Nine hundred and ninety-seven, nine hundred… You spoke to me! From the start again.","n bottle"],
 ["Παγωτατζής","Ice cream man","Μου ζήτησαν παγωτό με γεύση γύρο. Το έφτιαξα. Δεν είμαι περήφανος.","They asked for gyros-flavoured ice cream. I made it. I’m not proud.","chef ice"],
 ["Κομπολογάς","Worry bead seller","Το κομπολόι ηρεμεί τα νεύρα. Τα δικά σου. Όχι του διπλανού.","Worry beads calm the nerves. Yours. Not your neighbour’s.","bald m beads"],
-["Κυρία με καπέλο","Lady in a hat","Το Ναύπλιο ήταν πρωτεύουσα. Δεν το έχουμε ξεπεράσει.","Nafplio was once the capital. We’re not over it yet.","strwl fan"],
+["Κυρία με καπέλο","Lady in a hat","Το Ναύπλιο ήταν πρωτεύουσα. Δεν το έχουμε ξεπεράσει.","Nafplio was once the capital. We’re not over it yet.","long strwl fan"],
 ["Φύλακας","Prison guard","Εδώ φυλάκισαν τον Κολοκοτρώνη. Εμένα με φυλακίζουν τα Σαββατοκύριακα.","They locked up Kolokotronis here. Me they lock up at weekends.","capk keys"],
 ["Κυρία σε ρομαντικό ταξίδι","Lady on a romantic trip","Εκείνος κοιτάει εμένα. Εγώ κοιτάω τον γύρο.","He is looking at me. I’m looking at the gyros.","long flowers"],
 ["Βαρκάρης","Boatman","Στο Μπούρτζι έμενε ο δήμιος. Ωραία θέα είχε ο άνθρωπος.","The hangman used to live on Bourtzi island. Nice view he had.","cap m oar"],
@@ -164,12 +164,12 @@ const LOCALS=[
 ["Παιδί","Child","Ανέβηκα όλα τα σκαλιά! Από το πενήντα και μετά με κρατούσε ο μπαμπάς.","I climbed all the steps! From fifty on, daddy carried me.","kidlong"],
 ["Κυρία στο μπαλκόνι","Lady on the balcony","Ψήνετε από τις έξι το πρωί! Ντροπή! Κρατήστε μου δύο.","Grilling since six in the morning! Shame on you! Keep two for me.","curl broom"],
 ["Κύριος με κλειδιά","Man with keys","Βρήκα να παρκάρω στο κέντρο. Δεν ξαναφεύγω. Εδώ μένω πια.","I found a parking spot in the centre. I’m never leaving. I live here now.","bald m keys"],
-["Τουρίστρια","Tourist","Ανέβηκα στην Ακρόπολη μεσημέρι Ιουλίου. Τώρα είμαι κι εγώ αρχαίο.","I climbed the Acropolis at noon in July. Now I’m ancient too.","strwl camera"],
+["Τουρίστρια","Tourist","Ανέβηκα στην Ακρόπολη μεσημέρι Ιουλίου. Τώρα είμαι κι εγώ αρχαίο.","I climbed the Acropolis at noon in July. Now I’m ancient too.","long strwl camera"],
 ["Υπάλληλος γραφείου","Office worker","Έχω δέκα λεπτά διάλειμμα. Τα οκτώ ήμουν στο ασανσέρ.","I have a ten-minute break. Eight of them were in the lift.","n phone"],
 ["Εύζωνας εκτός υπηρεσίας","Off-duty guard","Μία ώρα ακίνητος. Με φαγούρα. Δεν θέλω να το συζητήσω.","One hour without moving. With an itch. I don’t want to talk about it.","evzone"],
 ["Περιπτεράς","Kiosk man","Τσίχλες, νερό, οδηγίες. Οι οδηγίες είναι δωρεάν. Και λάθος.","Gum, water, directions. Directions are free. And wrong.","bald m paper"],
 ["Κουλουράς","Koulouri seller","Κουλούρι Θεσσαλονίκης, εδώ, στην Αθήνα. Μην το πεις πάνω.","Thessaloniki koulouri, here in Athens. Don’t tell them up north.","cap m koul"],
-["Κυρία από τη λαϊκή","Lady from the market","Πήγα στη λαϊκή με το καρότσι. Πάτησα έντεκα πόδια. Προσωπικό ρεκόρ.","I took my trolley to the market. I ran over eleven feet. Personal best.","yia bag"],
+["Κυρία από τη λαϊκή","Lady from the market","Πήγα στη λαϊκή με το καρότσι. Πάτησα έντεκα πόδια. Προσωπικό ρεκόρ.","I took my trolley to the market. I ran over eleven feet. Personal best.","curl bag"],
 ["Φιλόσοφος","Philosopher","Ένα ξέρω, ότι δεν ξέρω τίποτα. Βάλε μου ό,τι θέλεις.","I know one thing, that I know nothing. Give me whatever you like.","zeusb"],
 ["Μαθητής","Schoolboy","Κύριε, αυτά τα μάρμαρα γιατί δεν τα τελείωσαν;","Sir, why didn’t they finish those marbles?","kidcap"],
 ["Αγωγιάτης","Mule driver","Ο γάιδαρος έχει προτεραιότητα. Έχει και γνώμη.","The donkey has right of way. It has opinions too.","strw rope"],
@@ -293,4 +293,4 @@ const LOC={night:[240,245],dawn:[246,248],shop:[249,256],xmas:[257,261],love:[26
 /* the numbers p… of a place (0–23) or of a moment */
 const locIds=k=>{const [a,b]=LOC[k]||[k*10,k*10+9];return Array.from({length:b-a+1},(_,i)=>'p'+(a+i))};
 /* which pack holds the recording */
-const packOf=id=>{if(/^s\d/.test(id))return 'sto'+id.slice(1).split('_')[0];if(/^h\d/.test(id))return 'hi'+id.slice(1).split('_')[0];if(/^d_/.test(id))return 'dlg';if(!/^p\d/.test(id))return id.replace(/\d/g,'');const n=+id.slice(1);return 'loc'+(n<240?Math.floor(n/10):n<249?'n':n<257||n>270?'s':'h')};
+const packOf=id=>{if(/^s\d/.test(id))return 'sto'+id.slice(1).split('_')[0];if(/^h\d/.test(id))return 'hi'+id.slice(1).split('_')[0];if(/^d_/.test(id))return 'dlg';if(/^t_/.test(id))return 'tip';if(!/^p\d/.test(id))return id.replace(/\d/g,'');const n=+id.slice(1);return 'loc'+(n<240?Math.floor(n/10):n<249?'n':n<257||n>270?'s':'h')};

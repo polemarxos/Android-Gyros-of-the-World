@@ -26,6 +26,7 @@ function read(txt){const o=JSON.parse(txt),f=fresh();if(!o||o.v!==1||!Array.isAr
  if(o.rs&&typeof o.rs=='object')for(const k of['c','w','f','k','p','v'])if(nn(o.rs[k],0))f.rs[k]=o.rs[k];if(o.rs&&typeof o.rs.day=='string')f.rs.day=o.rs.day.slice(0,20);f.sto=Math.min(25,Math.floor(nn(o.sto,0)));for(const k of['day','sun','gift'])if(typeof o[k]=='string')f[k]=o[k].slice(0,20);
  f.lx=[0,1].map(i=>Math.min(LVMAX,Math.floor(nn((o.lx||[])[i],0))));f.ab=o.ab===0?0:1;f.met=o.met?1:0;f.hi=(Array.isArray(o.hi)?o.hi:[]).filter(x=>/^\d_\d+$/.test(x)).slice(-100);
  f.el=(Array.isArray(o.el)?o.el:[]).filter((x,j,l)=>x&&SHOPS[x.i]&&f.s[x.i].n&&l.findIndex(y=>y&&y.i==x.i)==j).slice(0,2).map(x=>({i:x.i,w:Math.min(ELW,nn(x.w,0)),b:Math.min(32400,nn(x.b,0))}));
+ {const g=G;G=f;f.tip=Array.isArray(o.tip)?o.tip.filter((x,j,l)=>TIPS.some(y=>y.id===x)&&l.indexOf(x)==j):TIPS.filter(y=>y.did()).map(y=>y.id);G=g}
  f.lang=o.lang=='en'?'en':'el';f.snd=o.snd?1:0;f.amb=o.amb===0?0:1;f.vo=o.vo===0?0:1;if([1,10,100,'next','max'].includes(o.buy))f.buy=o.buy;return f}
 
 /* ---- sound ---- */
@@ -92,6 +93,24 @@ let buyT=0,backS=-1;const soon=id=>setTimeout(()=>{if(!queue.length)queue=[id]},
 function onFam([k,x]){if(k=='done'){toast(t('fam').done+sn(x));elDraw();SND.mile();if(G.lx[1]<10||Math.random()<.15)soon('il3')}else if(k=='end'){elDraw();if(G.lx[1]<10)queue=['il4']}else if(k=='auto')elDraw();
  else if(k=='hire'){toast(t('fam').hired+name(x));SND.hire();if(backS!=G.sold){backS=G.sold;soon('xa5')}if(tab=='kin')go('kin',1)}
  else if(k=='up'){toast(t('fam').bought+upName(x));SND.buy();const n=Date.now();if(n-buyT>9e5){buyT=n;soon('xa6')}}}
+/* ---- lessons ---- */
+let tipT=4,guide='',ptEl=null;
+const TIPF=(x,L)=>`<div class="say2"><div class="face">${face(LOOK[2],LOOK[2].bg,AREAS[G.area].look)}</div><div><b>${esc(name(2))}</b><p><strong>${x[L][0]}</strong><br>${x[L][1]}</p></div></div>`;
+const tipGo={kin:()=>go('kin'),ups:()=>go('ups'),world:()=>go('world'),rec:()=>recInfo(),ev:()=>openEv(),amt:()=>{},gift:()=>wrap.scrollTo({top:1e6,behavior:reduce?'auto':'smooth'})};
+function tipDue(){if(tab!='hill'||!$('#modal').hidden||tripping||talking)return;const x=TIPS.find(x=>!G.tip.includes(x.id)&&x.when({ev,sea:SEA&&G.gift!=today().toDateString()}));if(!x)return;tip(x)}
+function tip(x){const L=G.lang,first=!G.tip.length;G.tip.push(x.id);tipT=45;save();if(!G.vo)SND.bell();modal(`${TIPF(x,L)}${mbtn('go',x[L][2]||t('tipOk'))}${first?mbtn('no',t('tipNo'),'w'):''}`,b=>{stoSay('t_'+x.id);on(b,{go:()=>{shut();if(!x.go)return;guide=x.id;tipGo[x.go]()},no:()=>{G.tip=TIPS.map(y=>y.id);save();shut()}})})}
+function howTo(){modal(`<h2>${t('how')}</h2><div class="how">${TIPS.map(x=>`<h3>${G.vo?`<button data-v="${x.id}" aria-label="${TL('Άκουσέ το','Listen')}"><svg viewBox="0 0 24 24"><path d="M4 9h4l6-5v16l-6-5H4z"/><path d="M17 8q4 4 0 8" fill="none"/></svg></button>`:''}${x[G.lang][0]}</h3><p>${x[G.lang][1]}</p>`).join('')}</div>${mbtn('x',t('close'),'w')}`,b=>{b.querySelectorAll('[data-v]').forEach(e=>e.onclick=()=>stoSay('t_'+e.dataset.v));on(b,{x:()=>{stoHush();settings()}})})}
+/* The bouncing arrow: over the next thing to tap while the first steps last, and after a lesson. */
+function pointAt(){if(!$('#modal').hidden)return null;const nav=k=>tab==k?null:$(`#nav [data-t=${k}]`),q=s=>document.querySelector('#page '+s);
+ if(guide=='kin'){if(G.s.some(s=>s.m))guide='';else return nav('kin')||q('[data-h]:not(.off)')}
+ if(guide=='ups'){if(G.all||G.s.some(s=>s.u))guide='';else return nav('ups')||q('[data-u]:not(.off)')}
+ if(guide=='lv'){if([...G.lv,...G.lx].some(x=>x))guide='';else{const f=[...document.querySelectorAll('#page .fair:not([hidden])')][0];return nav('kin')||f&&f.parentElement}}
+ if(guide=='map'){if(!canMove())guide='';else return nav('world')||$('#trv')}
+ if(guide=='amt'){if(G.buy!=1)guide='';else return tab=='hill'?$('#amt'):null}
+ if(guide=='gift'){if(!SEA||G.gift==today().toDateString())guide='';else return tab=='hill'?$('#tree'):null}
+ if(tab!='hill'||!goal())return null;const s=G.s;
+ if(!s[0].on&&!G.alife)return els[0].el.querySelector('.hit');if(s[0].n<4)return G.cash>=cost(0,1)?els[0].btn:null;if(!s[1].n)return G.cash>=cost(1,1)?els[1].btn:null;return null}
+function pointer(){const e=pointAt();if(e==ptEl&&(!e||e.classList.contains('pt')))return;ptEl&&ptEl.classList.remove('pt');ptEl=e;e&&e.classList.add('pt')}
 /* They come with the first sale. */
 function meet(){let k=0;const show=()=>{const i=9+k,c=CAST(i),id=k?'il1':'xa1';modal(`<div class="say2"><div class="face">${face(c.o,c.bg,AREAS[G.area].look)}</div><div><b>${esc(c.n)}</b><p>${esc(LINES[id][G.lang=='el'?0:1])}</p></div></div><p class="meet">${t('fam').meet[k]}</p><div class="dots">${[0,1].map(j=>`<i class="${j<=k?'on':''}"></i>`).join('')}</div>${mbtn('go',t(k?'letsgo':'stoN'))}`,b=>{stoSay(id);on(b,{go:()=>{SND.tap();if(k++)return shut();show()}})})};G.met=1;save();show()}
 function pKin(p){const lvOn=G.st.rec>0;p.innerHTML=`<h2>${t('kinT')}</h2><p>${t(lvOn?'lvS':'kinS').replace('+2%','+'+Math.round(recP()*100)+'%')}</p>`+(fam()?famCard(9)+famCard(10):'')+SHOPS.map((d,i)=>`<div class="card"><div class="face">${face(LOOK[i],LOOK[i].bg,AREAS[G.area].look)}</div><div><div class="top"><h3>${esc(name(i))}</h3></div><div class="job">${sn(i)}${lvOn?`<span class="lv">${t('lvl')}${G.lv[i]}</span>`:''}</div><div class="say">${t('says')[i]}</div><div class="fx">${skTxt(i,G.lv[i])}</div>${lvOn&&G.lv[i]<LVMAX?`<div class="nx">${t('lvl')}${G.lv[i]+1}: ${skTxt(i,G.lv[i]+1)}</div>`:''}</div>${lvOn?`<div class="pw">${[5,10].map((n,k)=>`<span class="${G.lv[i]>=n?'ok':''}"><b>${n}</b>${LVP[i][k][G.lang]}</span>`).join('')}</div>`:''}${lvOn?'<div class="two">':''}${has(i)?`<div class="pill">${t('job')}</div>`:`<button class="btn c" data-h="${i}"></button>`}${lvOn?(G.lv[i]<LVMAX?lvBtn(i):`<div class="pill">${t('top')}</div>`)+'</div>':''}</div>`).join('');
@@ -144,9 +163,9 @@ function present(){if(!SEA)return;const d=today().toDateString();if(SEA.id=='xma
 function boxDay(d){if(G.gift==d)return modal(`<h2>${t('xT')}</h2><p>${t('xN')}</p>${mbtn('x','OK')}`,b=>on(b,{x:shut}));G.gift=d;stat('gift');const x=Math.max(rate(true)*3600,G.run*.2,200),big=[25,1].includes(today().getDate());earn(x);if(big){G.rec+=10;stat('rec',10)}save();SND.hire();
  modal(`<div class="pic" style="width:150px;height:124px"><svg viewBox="-46 -112 92 116">${xtree()}</svg></div><h2>${t('xT')}</h2><p>${t('xB')}</p><div class="big">+${eur(x)}</div>${big?`<p><b>${t('xR')}</b></p>`:''}${mbtn('x',t('col'))}`,b=>on(b,{x:shut}))}
 function settings(){const seg=(id,opts,cur)=>`<div class="seg">${opts.map(([v,s])=>`<button data-s="${id}" data-v="${v}" class="${v==cur?'on':''}" aria-pressed="${v==cur}">${s}</button>`).join('')}</div>`;
- modal(`<h2>${t('set')}</h2><div class="row"><b>${t('lang')}</b>${seg('lang',[['el','Ελληνικά'],['en','English']],G.lang)}</div>${[['amb',TL('Ήχοι του τόπου','Sounds of the place')],['vo',TL('Φωνές','Voices')],['snd',TL('Ήχοι κουμπιών','Button sounds')]].map(([k,n])=>`<div class="row two"><b>${n}</b>${seg(k,[[1,t('on')],[0,t('off')]],G[k])}</div>`).join('')}<div class="row"><div class="stat"><span>${t('total')}</span><span>${eur(G.life)}</span></div><div class="stat"><span>${t('sales')}</span><span>${G.sold}</span></div></div>${window.CLOUDROW?CLOUDROW():''}${window.UPDROW?UPDROW():''}${window.TESTAPP?TESTAPP.row():''}${mbtn('x',t('close'))}${window.TESTAPP?mbtn('rs',t('reset'),'w'):''}`,b=>{
+ modal(`<h2>${t('set')}</h2><div class="row"><b>${t('lang')}</b>${seg('lang',[['el','Ελληνικά'],['en','English']],G.lang)}</div>${[['amb',TL('Ήχοι του τόπου','Sounds of the place')],['vo',TL('Φωνές','Voices')],['snd',TL('Ήχοι κουμπιών','Button sounds')]].map(([k,n])=>`<div class="row two"><b>${n}</b>${seg(k,[[1,t('on')],[0,t('off')]],G[k])}</div>`).join('')}<div class="row"><div class="stat"><span>${t('total')}</span><span>${eur(G.life)}</span></div><div class="stat"><span>${t('sales')}</span><span>${G.sold}</span></div></div>${window.CLOUDROW?CLOUDROW():''}${window.UPDROW?UPDROW():''}${window.TESTAPP?TESTAPP.row():''}${mbtn('how',t('how'),'w')}${mbtn('x',t('close'))}${window.TESTAPP?mbtn('rs',t('reset'),'w'):''}`,b=>{
   b.querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>{G[e.dataset.s]=['snd','amb','vo'].includes(e.dataset.s)?+e.dataset.v:e.dataset.v;if(!G.vo)hush();ambTick();save();const y=wrap.scrollTop;build();wrap.scrollTop=y;settings()});
-  window.CLOUDBIND&&CLOUDBIND(b);window.UPDBIND&&UPDBIND(b);on(b,{x:shut,rs:()=>modal(`<h2>${t('reset')}</h2><p>${t('resetB')}</p>${mbtn('y',t('resetY'),'red')}${mbtn('n',t('cancel'),'w')}`,b=>on(b,{n:shut,y:()=>{const l=G.lang;G=fresh();G.lang=l;save();shut();tab='hill';build();wrap.scrollTop=1e6}}))})})}
+  window.CLOUDBIND&&CLOUDBIND(b);window.UPDBIND&&UPDBIND(b);on(b,{x:shut,how:howTo,rs:()=>modal(`<h2>${t('reset')}</h2><p>${t('resetB')}</p>${mbtn('y',t('resetY'),'red')}${mbtn('n',t('cancel'),'w')}`,b=>on(b,{n:shut,y:()=>{const l=G.lang;G=fresh();G.lang=l;save();shut();tab='hill';build();wrap.scrollTop=1e6}}))})})}
 
 /* ---- random events ---- */
 const evFace=e=>e.w=='santa'?face({hair:'#fff',beard:1,shirt:'#e8443a',nox:1,hat:'santa'},'#9fd8d2'):e.w=='goblin'?face({skin:'#7fb55a',ears:1,hair:'#3a5a2a',shirt:'#8a5532',nox:1},'#ffd34d'):e.w=='goat'?`<svg viewBox="0 0 82 92" aria-hidden="true"><rect width="82" height="92" fill="#bfe3a8"/>${G2(35,84,goat(),1.45)}</svg>`:e.w=='cat'?`<svg viewBox="0 0 82 92" aria-hidden="true"><rect width="82" height="92" fill="#9fd8d2"/>${G2(38,84,cat(0,0),2.9)}</svg>`:face({k:e.w,hair:'#5a4030',shirt:e.c,capc:e.c,mou:e.w=='cap'||e.w=='bald'},'#ffd34d',AREAS[G.area].look);
@@ -197,7 +216,7 @@ function paint(){const n=night();if(n!==isN){if(isN===false&&n)stat('night');daw
  if(tab=='kin'&&fam())set($('#els'),elTxt());
  if(tab=='ups'){if(upKey!=upK())pUps($('#page'));document.querySelectorAll('[data-u]').forEach(b=>b.classList.toggle('off',G.cash<+b.dataset.c))}
  if(tab=='world'){const mu=RMUL(G.area),ar=Math.min(AREA,G.arec),nxt=G.area<AREAS_N-1;set($('#art'),nxt?pn(G.area)+' → '+pn(G.area+1):ar<AREA?pn(G.area):t('allG'));set($('#kb'),t('keyb')+'×'+num(KEY5**G.area,1));$('#trv').hidden=!nxt;set($('#trv'),nxt?t('travel')+pn(G.area+1):'');$('#trv').classList.toggle('off',!canMove());$('#arf').style.transform=`scaleX(${ar/AREA})`;set($('#arc'),num(Math.round(ar*mu),1)+t('of')+num(AREA*mu,1)+' '+t('recs'));}
- recLive()}
+ recLive();pointer()}
 
 /* ---- clock ---- */
 let awT=0;const daily=()=>{const d=new Date().toDateString();if(!sv(7)||G.day==d)return;G.day=d;const x=rate(true)*1800;if(x>0){earn(x);toast(t('gift')+eur(x));SND.hire()}};
@@ -212,7 +231,7 @@ function frame(now){requestAnimationFrame(frame);let dt=(now-last)/1000;last=now
  if(tripping)return;if(dt>0){tick(dt,onPay,onFam);RULE.tick(dt);slow+=dt;wk+=dt;svT+=dt;if(!talking)tx-=dt;talkTick(dt);
   if($('#modal').hidden){if(ev){if((evLeft-=dt)<0)drop()}else if(G.s[1].n&&(evAt-=dt)<0)offer()}
   els.forEach((e,i)=>{if(e.fill)e.fill.style.transform=`scaleX(${Math.min(1,G.s[i].p)})`});
-  talkFrame();if(slow>.1){slow=0;paint();if((amT+=1)>6){amT=0;ambTick()}}if((awT+=dt)>1&&$('#modal').hidden){awT=0;if((seasonNow()||{}).id!=(SEA||{}).id&&$('#modal').hidden){const y=wrap.scrollTop;build();wrap.scrollTop=y}daily();award();if(fam()&&!G.met&&tab=='hill'&&G.sto>G.area&&$('#modal').hidden)meet();storyDue()}if(wk>1.3){wk=0;walker()}if(svT>5){svT=0;save()}if(tx<0){tx=14+Math.random()*12;taxiGo()}}
+  talkFrame();if(slow>.1){slow=0;paint();if((amT+=1)>6){amT=0;ambTick()}}if((awT+=dt)>1&&$('#modal').hidden){awT=0;if((seasonNow()||{}).id!=(SEA||{}).id&&$('#modal').hidden){const y=wrap.scrollTop;build();wrap.scrollTop=y}daily();award();if(fam()&&!G.met&&tab=='hill'&&G.sto>G.area&&$('#modal').hidden)meet();storyDue();if((tipT-=1)<=0||ev&&!G.tip.includes('ev'))tipDue()}if(wk>1.3){wk=0;walker()}if(svT>5){svT=0;save()}if(tx<0){tx=14+Math.random()*12;taxiGo()}}
 }
 
 /* Street sound and voices. The words are in lines.js, the recordings in snd_*.js, loaded only when needed.
@@ -289,5 +308,5 @@ try{G=raw?read(raw):fresh()}catch(e){G=fresh()}
 if(!raw&&!/^el/i.test(navigator.language||'el'))G.lang='en';
 zoom();build();wrap.scrollTop=1e6;back((Date.now()-G.at)/1000);requestAnimationFrame(x=>{last=x;frame(x)});wake();ambTick();
 const loadSave=x=>{const g=read(x),at=+JSON.parse(x).at||Date.now();G=g;isN=null;ev=null;$('#event').hidden=true;G.at=Date.now();save();shut();tab='hill';build();wrap.scrollTop=1e6;back((Date.now()-at)/1000)};
-window.GAME={num,mapW:()=>mapW,keep:save,ui:{modal,shut,mbtn,on,toast,TL,esc,eur,pn,name,settings},pack,load:loadSave,lang:()=>G.lang,st:()=>({tab,area:G.area,made:G.life,auto:G.s.some(x=>x.m),cap:offCap()}),passer,scene,hold,say,react,localLine,mark,talk:f=>f({get ac(){return ac},get amb(){return amb},get bub(){return bub},get srcs(){return srcs},get talking(){return talking},set talkT(v){talkT=v},get talkT(){return talkT},set sceneT(v){sceneT=v},old,BUF}),story,present,fixAsk,meet,hello,recInfo,souCard,travel,placeCard,offer,openEv,go,build,save,paint,drawTer};
+window.GAME={num,mapW:()=>mapW,keep:save,ui:{modal,shut,mbtn,on,toast,TL,esc,eur,pn,name,settings},pack,load:loadSave,lang:()=>G.lang,st:()=>({tab,area:G.area,made:G.life,auto:G.s.some(x=>x.m),cap:offCap()}),passer,scene,hold,say,react,localLine,mark,talk:f=>f({get ac(){return ac},get amb(){return amb},get bub(){return bub},get srcs(){return srcs},get talking(){return talking},set talkT(v){talkT=v},get talkT(){return talkT},set sceneT(v){sceneT=v},old,BUF}),story,present,tip,tipNow:()=>{tipT=0},howTo,fixAsk,meet,hello,recInfo,souCard,travel,placeCard,offer,openEv,go,build,save,paint,drawTer};
 }

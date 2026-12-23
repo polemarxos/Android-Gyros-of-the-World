@@ -137,3 +137,9 @@ input,textarea{width:100%;border:2.2px solid var(--ink);border-radius:10px;backg
 .fixer{position:absolute;top:50px;width:60px;height:94px;margin-left:-30px;pointer-events:none}.fixer .b{animation:bob .36s ease-in-out infinite alternate}
 .volt{position:absolute;right:8px;top:-20px;background:var(--yel);border:2px solid var(--ink);border-radius:9px;font:900 14px/19px Num,sans-serif;padding:0 8px;white-space:pre}.volt.w{background:#cfe3f5}
 .els{grid-column:1/-1;margin-top:8px;font:800 15px/1.25 Num,sans-serif;color:#2c5f96}.btn.elb{justify-content:space-between}.box .meet{text-align:left}
+
+/* lessons: the arrow over the thing to tap */
+.btn.pt,.btn .pt{position:relative}.pt{overflow:visible!important}.pt::before{content:'';position:absolute;left:50%;top:-31px;width:30px;height:27px;margin-left:-15px;z-index:3;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 27'%3E%3Cpath d='M10 2h10v10h7L15 25 3 12h7z' fill='%23ffd34d' stroke='%232b1a2e' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E");animation:nudge2 .7s ease-in-out infinite alternate;pointer-events:none}@keyframes nudge2{to{transform:translateY(-9px)}}
+.hit.pt::before{top:-6px}#tree.pt::before{top:-24px;left:44%}
+.say2 strong{font:900 18px/1.2 Num,sans-serif}.how{text-align:left}.how h3{font:900 18px/1.2 Num,sans-serif;color:var(--red);margin:10px 0 2px}.how p{margin:0 0 8px;font-size:15px;line-height:1.35}
+.how h3{display:flex;align-items:center;gap:8px}.how button{flex:none;width:44px;height:36px;margin-left:-6px;display:grid;place-items:center}.how svg{width:30px;height:30px;fill:var(--org);stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
