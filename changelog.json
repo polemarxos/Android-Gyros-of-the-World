@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.9.6",
+    "date": "2026-12-23",
+    "changes": [
+      "Cleaner screen: a small sun or moon in Papingo, and the sign on the road leaves after the first steps.",
+      "Greek texts proofread, and a proper prayer rope from Meteora.",
+      "The save code is gone from the settings; cloud save does that job."
+    ],
+    "changes_el": [
+      "Πιο καθαρή οθόνη: ένας μικρός ήλιος ή φεγγάρι στο Πάπιγκο, και η ταμπέλα στον δρόμο φεύγει μετά τα πρώτα βήματα.",
+      "Διορθώθηκαν τα ελληνικά κείμενα, και τα Μετέωρα έχουν κανονικό κομποσκοίνι.",
+      "Ο κωδικός αποθήκευσης βγήκε από τις Ρυθμίσεις. Τη δουλειά του την κάνει το cloud save."
+    ]
+  },
+  {
     "version": "0.9.5",
     "date": "2026-12-23",
     "changes": [

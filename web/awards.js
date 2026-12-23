@@ -16,7 +16,7 @@ const AWARDS=[
  {id:'n4',ic:'spit',n:100,v:()=>Math.min(...owned()),el:['Παντού ουρά','Φτάσε ×100 σε όλα τα μαγαζιά'],en:['Queues everywhere','Reach ×100 in every shop']},
  {id:'kin1',ic:'man',n:1,v:()=>sum(G.s.map(s=>s.m)),el:['Οικογενειακή επιχείρηση','Βάλε έναν συγγενή στη δουλειά'],en:['Family business','Put a relative to work']},
  {id:'kin2',ic:'man',n:8,v:()=>sum(G.s.map(s=>s.m)),el:['Όλο το σόι','Βάλε και τους 8 στη δουλειά'],en:['The whole clan','Put all 8 to work']},
- {id:'kin3',ic:'man',n:5,v:()=>Math.min(...G.lv),el:['Κανείς ριγμένος','Φτάσε και τους 8 συγγενείς στο επίπεδο 5'],en:['No favourites','Get all 8 relatives to level 5']},
+ {id:'kin3',ic:'man',n:5,v:()=>Math.min(...G.lv),el:['Κανένας ριγμένος','Φτάσε και τους 8 συγγενείς στο επίπεδο 5'],en:['No favourites','Get all 8 relatives to level 5']},
  {id:'lv1',ic:'book',n:1,v:()=>Math.max(...G.lv),el:['Μυστικό της γιαγιάς','Ανέβασε επίπεδο σε έναν συγγενή'],en:['Grandma’s secret','Level up a relative']},
  {id:'lv2',ic:'book',n:5,v:()=>Math.max(...G.lv),el:['Δάσκαλος της κουζίνας','Φτάσε έναν συγγενή στο επίπεδο 5'],en:['Kitchen master','Get a relative to level 5']},
  {id:'lv3',ic:'book',n:24,v:()=>sum(G.lv),el:['Σχολή μαγειρικής','Φτάσε 24 επίπεδα συνολικά'],en:['Cooking school','Reach 24 levels in total']},
