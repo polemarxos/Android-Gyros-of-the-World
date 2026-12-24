@@ -25,9 +25,25 @@ const HD={
  paperhat:()=>P('M-13 -44l13-14 13 14q-13 3-26 0z','#f4efe0',1.7)+L('M-6 -48h7M-3 -51h6','#8d8a96',1.2),
  fez:()=>P('M-9 -46l2-12h14l3 12q-9 4-19 0z','#c7202a',1.8)+L('M0 -58q12-2 13 10','#2b1a2e',2.4),
  ghost:()=>P('M-13 2v-38q0-20 13-20t13 20V2l-5-4-4 4-4-4-4 4-4-4z','#fff',1.8)+C(-4,-40,2.4,'#2b1a2e',0)+C(5,-40,2.4,'#2b1a2e',0)+P('M-2 -33q3 5 6 0z','#2b1a2e',0),
+ bear:()=>C(-9,-50,5,'#8a5a3c',1.8)+C(9,-50,5,'#8a5a3c',1.8)+C(0,-40,12.5,'#8a5a3c',1.8)+C(-9,-50,2.2,'#d9a47a',0)+C(9,-50,2.2,'#d9a47a',0)+C(0,-36,5.5,'#e2b48c',1.2)+C(-4,-43,1.5,'#2b1a2e',0)+C(5,-43,1.5,'#2b1a2e',0)+C(0,-38,1.9,'#2b1a2e',0)+L('M-2 -34q2 2 4 0','#2b1a2e',1.2),
+ pirate:()=>P('M-17 -45q4-12 17-13 13 1 17 13-8-4-17-4t-17 4z','#2b2430',1.8)+C(0,-52,2.4,'#fff',0)+L('M-4 -48l8-3M-4 -51l8 3','#fff',1.2)+C(4.500,-39,3.2,'#2b2430',1)+L('M-9 -44L10 -37','#2b2430',1.4),
+ vamp:()=>P('M-10 -40q-1-11 10-11t10 11l-5-3-5 4-5-4z','#20151f',1.7)+P('M-15 -22l4-9 11 6 11-6 4 9-6 4-9-6-9 6z','#a01f2a',1.7)+P('M-3 -33l1.500 3.500 1.500-3.500zM2 -33l1.500 3.500 1.500-3.500z','#fff',.7),
  sg:()=>R(-8,-43,8,6,'#2b1a2e',2,0)+R(1,-43,8,6,'#2b1a2e',2,0)+L('M-1 -41h3','#2b1a2e',1.6)};
 const stick=(c,a=-18,b=28,w=3)=>L(`M0 ${a}V${b}`,'#2b1a2e',w+1.8)+L(`M0 ${a}V${b}`,c,w);
 const IT={
+ tri:()=>P('M0 -14l9 15H-9z','none',4.4)+`<path d="M0 -14l9 15H-9z" fill="none" stroke="#b9c0cc" stroke-width="2.6"/>`+L('M9 -12l-6 7','#2b1a2e',2),
+ gift:()=>R(-8,-9,18,15,'#e8443a',1.5,1.7)+R(-1,-9,4,15,'#ffd34d',0,0)+R(-8,-4,18,3.500,'#ffd34d',0,0)+L('M1 -9q-7-7-6 0M1 -9q7-7 6 0','#ffd34d',2.2),
+ kite:()=>L('M0 0q4-10 2-16','#2b1a2e',1.200)+P('M2 -38l9 11-9 12-9-12z','#ff5fa2',1.7)+L('M2 -38v23M-7 -27h18','#fff',1.300)+L('M2 -15q6 5 1 9','#3477c6',2),
+ flagg:()=>stick('#fff',-24,6,1.800)+G_(1,-24,R(0,0,15,10,'#fff',0,1.5)+L('M7 1.500h7.500M7 5h7.500M0 8.500h14.500','#2f6fc4',1.700)+R(0,0,6,6,'#2f6fc4',0,0)+L('M3 0v6M0 3h6','#fff',1.300)),
+ cod:()=>R(-10,-3,22,4,'#fff',2,1.5)+P('M-8 -4q8-9 15 0l4-3v5l-4-1z','#e8b04a',1.5)+C(-3,-5,1,'#2b1a2e',0),
+ fork:()=>L('M0 12V-16','#2b1a2e',3.800)+L('M0 12V-16','#b9c0cc',2)+L('M-4 -24v6q4 5 8 0v-6','#2b1a2e',2.200)+P('M-5 -12h11v7H-5z','#b5652a',1.4),
+ hanky:()=>P('M-9 -13h13l3 6-2 9-7-3-7 2z','#fff',1.6)+L('M-5 -9l4 3','#8fd0ea',1.200),
+ net2:()=>stick('#c98a4d',-14,14,2.400)+P('M-7 -24q0-6 8-6t8 6-3 12q-5 4-9 0t-4-12z','#ffffff',1.6)+L('M-4 -20h11M-3 -15h9M1 -28v17','#8fd0ea',1),
+ jug:()=>P('M-6 -13h11l-2 5q7 6 5 14-2 5-9 5t-9-5q-2-8 5-14z','#c9703a',1.7)+L('M4 -9q8 0 5 8','#c9703a',2.200)+L('M-9 0h16','#fff6e2',1.400),
+ bucket:()=>P('M-9 -3h19l-3 16h-13z','#8d93a3',1.7)+P('M-8 -3q9-4 17 0-8 3-17 0z','#8fd0ea',1)+L('M-9 -3q9-13 19 0','#2b1a2e',1.600),
+ grapes:()=>R(-11,-3,24,11,'#c98a4d',1.500,1.700)+[-7,-1,5,9].map((x,i)=>C(x,-5-(i%2),3.600,'#6b2f7a',1.200)).join('')+L('M-11 2h24','#8a5532',1.300),
+ drum:()=>P('M-10 -6v13q11 5 21 0V-6z','#e8443a',1.7)+P('M-10 -6q11-5 21 0-10 5-21 0z','#fff6e2',1.5)+L('M-8 6l5-9 5 10 5-10 4 8','#ffd34d',1.300)+L('M3 -8l9-9','#c98a4d',2.400),
+ sign:()=>stick('#c98a4d',-10,18,2.600)+R(-13,-27,28,17,'#fff',2,1.7)+`<circle cx="-6" cy="-18.500" r="4" fill="none" stroke="#2f6fc4" stroke-width="2.400"/>`+L('M0 -22.500l6 8M6 -22.500l-6 8M11 -22.500v8','#2f6fc4',2.400),
  crook:()=>L('M1 28V-18q0-7 5-7t4 6','#2b1a2e',4.6)+L('M1 28V-18q0-7 5-7t4 6','#a5703a',2.8),
  cane:()=>L('M1 28V0q0-5-6-4','#2b1a2e',4.4)+L('M1 28V0q0-5-6-4','#8a5532',2.600),
  poles:()=>stick('#e8443a',-4,27,2)+L('M-4 23h8','#2b1a2e',2)+L('M6 -5l2 31','#2b1a2e',3.2)+L('M6 -5l2 31','#e8443a',1.6),
@@ -102,3 +118,10 @@ const IT={
  lights:()=>L('M-6 -8q8 10 14 0 3 12-4 18','#2f7a45',2)+[[-6,-8],[-1,-3],[5,-4],[9,-7],[7,4],[4,10]].map((p,i)=>C(p[0],p[1],2.200,['#ffd34d','#e8443a','#5b8bd0'][i%3],1)).join(''),
  egg:()=>P('M0 -13q7 4 6 10-1 6-6 6t-6-6q-1-6 6-10z','#c7202a',1.600)};
 const HAND=(o,sk,INKc)=>{let g='';if(o.it&&IT[o.it]&&o.hd!='ghost')g+=L('M7 -25 L15 -24',INKc,6)+G_(16,-25,IT[o.it]())+L('M7 -25 L15 -24',sk,3)+C(16,-24,2.300,sk,1);if(o.arm)g+=o.it?L('M-8 -25 L-16 -31',INKc,6)+L('M-8 -25 L-16 -31',sk,3)+G_(-18,-36,pita(),.5):L('M8 -25 L18 -31',INKc,6)+L('M8 -25 L18 -31',sk,3)+G_(20,-36,pita(),.5);return g};
+/* A passer-by of the holidays, from the same words as the locals. His own dress wins over the holiday hat. */
+function feastWho(s,el,en,id){const n=[...id].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7),h=(m,k)=>(n>>>k)%m,o={k:'',own:1},w={n:[el,en],o};
+ o.shirt=['#4fb865','#ff8a2a','#5b8bd0','#c7566b','#8a4fb0','#2fc0b0'][h(6,3)];o.hair=['#3a2430','#7b3f22','#e0b040','#20151f'][h(4,5)];o.skin=['#eeb58a','#e2a87c','#f3c6a0'][h(3,7)];o.pants=['#3c4a78','#5b4a60','#7a5a3c'][h(3,9)];o.capc=['#1f8a8c','#ffd34d','#7a8a55'][h(3,11)];
+ for(const x of s.split(' ')){if(x=='m')o.mou=1;else if(x=='sg')o.sg=1;else if(x=='santa')Object.assign(o,{hat:'santa',beard:1,shirt:'#e8443a',pants:'#c7202a',hair:'#fff'});else if(x=='wreath'||x=='witch')o.hat=x;else if(x=='burnt')Object.assign(o,{skin:'#e8705a',shirt:'#fff'});else if(x=='tipsy')Object.assign(o,{skin:'#f0957f',shirt:'#8a4fb0'});
+  else if(x.startsWith('kid')){w.s=.68;if(x=='kidbeanie')o.hd='beanie';else o.k=x.slice(3)}else if(HD[x])o.hd=x;else if(IT[x])o.it=x;else if(x!='n')o.k=x}
+ if(o.k=='bald'||o.k=='yia')o.hair='#8d8a96';const f={bear:'#8a5a3c',evzone:'#fff',vamp:'#2b2430',chef:'#fff'}[o.hd];if(f){o.shirt=f;o.pants=f}if(o.hat=='witch')o.shirt=o.pants='#3b2a4a';if(o.hd=='pirate')o.shirt='#c7304a';if(o.hd=='chef')o.pants='#3c4a78';
+ w.bg=['#ffe08a','#cfd8c0','#bfe3a8','#f7a8b8','#8fd0ea','#d3a6ee'][h(6,13)];return w}

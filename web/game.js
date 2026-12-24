@@ -24,7 +24,7 @@ function read(txt){const o=JSON.parse(txt),f=fresh();if(!o||o.v!==1||!Array.isAr
  if(o.pal&&/^[A-Z2-9]{12}$/.test(o.pal.c)&&/^[A-Z2-9]{8}$/.test(o.pal.i)&&typeof o.pal.n=='string'&&o.pal.n.trim())f.pal={c:o.pal.c,i:o.pal.i,n:o.pal.n.slice(0,14)};
  if(!o.rk&&f.area)f.rec+=300+110*f.area;     // before 0.9.8 recipes were lost on the way; places now count on them
  if(o.rs&&typeof o.rs=='object')for(const k of['c','w','f','k','p','v'])if(nn(o.rs[k],0))f.rs[k]=o.rs[k];if(o.rs&&typeof o.rs.day=='string')f.rs.day=o.rs.day.slice(0,20);f.sto=Math.min(25,Math.floor(nn(o.sto,0)));for(const k of['day','sun','gift'])if(typeof o[k]=='string')f[k]=o[k].slice(0,20);
- f.lx=[0,1].map(i=>Math.min(LVMAX,Math.floor(nn((o.lx||[])[i],0))));f.ab=o.ab===0?0:1;f.met=o.met?1:0;f.hi=(Array.isArray(o.hi)?o.hi:[]).filter(x=>/^\d_\d+$/.test(x)).slice(-100);
+ f.lx=[0,1].map(i=>Math.min(LVMAX,Math.floor(nn((o.lx||[])[i],0))));f.ab=o.ab===0?0:1;f.met=o.met?1:0;f.hi=(Array.isArray(o.hi)?o.hi:[]).filter(x=>/^(\d_\d+|f_[a-z]+_[a-z]{2}\d)$/.test(x)).slice(-160);f.sa=nn(o.sa,0);
  f.el=(Array.isArray(o.el)?o.el:[]).filter((x,j,l)=>x&&SHOPS[x.i]&&f.s[x.i].n&&l.findIndex(y=>y&&y.i==x.i)==j).slice(0,2).map(x=>({i:x.i,w:Math.min(ELW,nn(x.w,0)),b:Math.min(32400,nn(x.b,0))}));
  {const g=G;G=f;f.tip=Array.isArray(o.tip)?o.tip.filter((x,j,l)=>TIPS.some(y=>y.id===x)&&l.indexOf(x)==j):TIPS.filter(y=>y.did()).map(y=>y.id);G=g}
  f.al=Array.isArray(o.al)?o.al.slice(0,f.area+1).map(x=>nn(x,0)&AL10):Array(f.area).fill(AL10);     // saves from before the album: the places already left count as met
@@ -166,7 +166,10 @@ function recInfo(){const pc='+'+Math.round(recP()*100)+'%';modal(`<h2>${t('recT'
 /* the numbers of the recipes window, while it is open */
 function recLive(){if(!$('#ha'))return;const r=recipes(),ok=steps()>0,w=n=>' '+t(n==1?'rec1':'recs'),e=n=>t('profit')+'+'+num(n*recP()*100,1)+'%';
  set($('#ha'),t('have')+num(G.rec,1)+w(G.rec));set($('#hb'),e(G.rec));set($('#ga'),ok?t('getR')+num(G.rec+r,1)+(G.rec?' (+'+num(r,1)+')':w(r)):allFound()?t('recA'):t('notyet')+eur(Math.max(0,nextRec())));$('#gr').classList.toggle('say',!ok);set($('#gb'),ok?e(G.rec+r):'');$('#modal [data-b=sell]').classList.toggle('off',!ok)}
-function sellAsk(){const r=recipes();if(steps()<1)return SND.no();modal(`<h2>${t('sure')}</h2><p>${t('sureB')}<b>${num(r,1)} ${t(r==1?'rec1':'recs')}</b>.</p>${mbtn('y',t('yes'),'red')}${mbtn('n',t('cancel'),'w')}`,b=>on(b,{n:recInfo,y:()=>{sell();shut();save();SND.hire();tab='hill';build();wrap.scrollTop=1e6;toast(t('sold'));if(G.met)queue=[pick(['xa2','il8'])];react('sold');talkT=Math.max(talkT,12)}}))}
+/* Hara says so when a sale gives few recipes (the same measure as the red dot on the book). She never says when it is time to sell. */
+let xsOld=0;const early=()=>fam()&&G.met&&steps()<Math.max(20,G.arec*.6);
+function xsLine(){const hr=new Date().getHours(),l=Date.now()-G.sa<36e5&&G.sa<=Date.now()?[7]:hr>=23||hr<5?[8,1,2]:[1,2,3,4,5,6];let n=pick(l);if(l.length>1)while(n==xsOld)n=pick(l);xsOld=n;return 'xs'+n}
+function sellAsk(){const r=recipes();if(steps()<1)return SND.no();const w=early()?xsLine():'';modal(`${w?`<div class="say2"><div class="face">${whoF(WHO.xa)}</div><div><b>${esc(whoN(WHO.xa))}</b><p>${esc(LINES[w][G.lang=='el'?0:1])}</p></div></div>`:''}<h2>${t('sure')}</h2><p>${t('sureB')}<b>${num(r,1)} ${t(r==1?'rec1':'recs')}</b>.</p>${mbtn('y',t('yes'),'red')}${mbtn('n',t('cancel'),'w')}`,b=>{if(w)stoSay(w);on(b,{n:()=>{stoHush();recInfo();if(w)stoSay(pick(['xs11','xs12']))},y:()=>{sell();G.sa=Date.now();shut();save();SND.hire();tab='hill';build();wrap.scrollTop=1e6;toast(t('sold'));if(G.met)queue=[pick(w?['xs9','xs10']:['xa2','il8'])];react('sold');talkT=Math.max(talkT,12)}})})}
 /* One present a day. Christmas opens a box, the other holidays let you pick one of three. */
 function present(){if(!SEA)return;const d=today().toDateString();if(SEA.id=='xmas')return boxDay(d);const art=`<div class="pic wide"><svg viewBox="-60 -116 120 122">${SEA.obj()}</svg></div>`,T=`<h2>${SEA[G.lang]}</h2>`,L=G.lang=='el'?0:1;
  if(G.gift==d)return modal(`${art}${T}<p>${t('xN')}</p>${mbtn('x','OK')}`,b=>on(b,{x:shut}));
@@ -196,7 +199,7 @@ function openEv(){const e=ev;if(!e)return;drop();const L=G.lang;
 const SK=['#eeb58a','#d99a6c','#f3c6a0','#b97a50'],SHC=['#4fb865','#ff8a2a','#5b8bd0','#ffd34d','#c7566b','#7a8a55','#8a4fb0'],HR=['#3a2430','#7b3f22','#e0b040','#20151f','#8d8a96'],pick=a=>a[Math.floor(Math.random()*a.length)];let walkers=0;
 const roadSeen=()=>side.offsetHeight-wrap.scrollTop-ROAD+150<wrap.clientHeight;
 function walker(f){if(reduce||!f&&walkers>5||tab!='hill'||document.hidden)return;const y0=side.offsetHeight-wrap.scrollTop-ROAD,vis=[-1];G.s.forEach((s,i)=>{const y=y0-STEP*i;if(s.n&&y>110&&y<wrap.clientHeight+60)vis.push(i,i)});
- if(f){const a=app.getBoundingClientRect(),k=412/a.width;for(let j=vis.length;j--;)if(vis[j]<0?!roadSeen():(els[vis[j]].el.getBoundingClientRect().top-a.top)*k+143<262)vis.splice(j,1)}if(!vis.length)return;const i=pick(vis),host=i<0?$('#goal').parentElement:els[i].el,e=document.createElement('div');e.className='walk';e.style.top=(i<0?34:143)+'px';const o={k:pick(['','','long','cap','bald','bun','curl']),skin:pick(SK),shirt:pick(SHC),hair:pick(HR),capc:pick(SHC),mou:Math.random()<.2,hat:SEA&&Math.random()<.7?SEA.hat:''};if(o.k)o.mou=o.k=='bald';if(f){const h=o.hat;for(const k in o)delete o[k];Object.assign(o,{skin:SK[0]},f.o,{hat:h})}
+ if(f){const a=app.getBoundingClientRect(),k=412/a.width;for(let j=vis.length;j--;)if(vis[j]<0?!roadSeen():(els[vis[j]].el.getBoundingClientRect().top-a.top)*k+143<262)vis.splice(j,1)}if(!vis.length)return;const i=pick(vis),host=i<0?$('#goal').parentElement:els[i].el,e=document.createElement('div');e.className='walk';e.style.top=(i<0?34:143)+'px';const o={k:pick(['','','long','cap','bald','bun','curl']),skin:pick(SK),shirt:pick(SHC),hair:pick(HR),capc:pick(SHC),mou:Math.random()<.2,hat:SEA&&Math.random()<.7?SEA.hat:''};if(o.k)o.mou=o.k=='bald';if(f){const h=o.hat;for(const k in o)delete o[k];Object.assign(o,{skin:SK[0]},f.o,f.o.own?{}:{hat:h})}
  const draw=a=>{N=isN?1:0;e.innerHTML=`<svg viewBox="-26 -62 52 64"><g class="b"${f&&f.s?` transform="scale(${f.s})"`:''}>${man(0,0,{...o,arm:a||o.arm})}</g></svg>`;N=0};draw(0);host.append(e);walkers++;
  const L=i<0?null:i%2==0,from=i<0?(Math.random()<.5?-30:442):L?-30:442,to=i<0?412-from:L?26:386,sp=1000/42,flip=(a,b)=>b<a?' scaleX(-1)':'';
  const mv=(a,b,cb)=>{e.style.transform=`translateX(${b}px)`;e.animate([{transform:`translateX(${a}px)${flip(a,b)}`},{transform:`translateX(${b}px)${flip(a,b)}`}],{duration:Math.abs(b-a)*sp}).onfinish=cb},end=()=>{e.remove();walkers--};
@@ -235,7 +238,8 @@ const award=()=>{const l=newAwards();if(!l.length)return;awNew=1;SND.mile();toas
 let amT=0,slow=0,wk=0,svT=0,tx=6;
 function onPay(i,x,party){const T=time(i),now=performance.now();if(party){pop(i,t('party')+num(party),1);SND.mile();return}if(T<.4||now-(popAt[i]||0)<700)return;popAt[i]=now;pop(i,'+'+eur(x))}
 /* Who says hello: anyone who works here. Each has ten greetings and repeats none until the others that fit were said. */
-function hello(sec,hr=new Date().getHours()){const w=[...G.s.map((s,i)=>s.m?i:-1).filter(i=>i>=0),...(fam()&&G.met?[8,9]:[])];if(!w.length)return null;const h=pick(w),said=n=>G.hi.includes(h+'_'+n),sp=helloFit(h,sec,hr,sec>=offCap());
+function hello(sec,hr=new Date().getHours()){const w=[...G.s.map((s,i)=>s.m?i:-1).filter(i=>i>=0),...(fam()&&G.met?[8,9]:[])];if(!w.length)return null;const h=pick(w),fe=SEA?feastIds(SEA.id,HK[h]):[],said=n=>G.hi.includes(h+'_'+n),sp=helloFit(h,sec,hr,sec>=offCap());
+ G.hi=G.hi.filter(x=>x[0]!='f'||SEA&&x.startsWith('f_'+SEA.id+'_'));const fl=fe.filter(x=>!G.hi.includes(x));if(fl.length&&Math.random()<.75){const x=pick(fl);G.hi.push(x);mark(x);save();return x}
  let l=sp.filter(n=>!said(n));if(!l.length||Math.random()<.25)l=[1,2,3,4,5].filter(n=>!said(n));if(!l.length){G.hi=G.hi.filter(x=>!x.startsWith(h+'_'));l=[...sp,1,2,3,4,5]}const n=pick(l);G.hi.push(h+'_'+n);save();return helloId(h,n)}
 function back(sec){if(sec<60)return;const x=away(sec);if(x>0){stat('away');save();modal(`<h2>${t('back')}</h2><p>${t('backB')}</p><div class="big">${eur(x)}</div><p>${t('backT')+dur(Math.round(sec/60)*60)}${sec>offCap()?t('cap').replace('12',Math.round(offCap()/3600)):''}</p>${mbtn('x',t('col'))}`,b=>on(b,{x:()=>{SND.hire();shut();const h=hello(sec);if(h)queue=[h]}}))}}
 function frame(now){requestAnimationFrame(frame);let dt=(now-last)/1000;last=now;if(dt>60){back(dt);dt=0}
@@ -286,12 +290,13 @@ const okLine=id=>!old.includes(id),mark=id=>{old.push(id);if(old.length>30)old.s
 /* the locals: ten of the place, and others when something happens */
 let dawnT=0,richA=-1;
 function react(k){const l=locIds(k).filter(okLine);if(l.length&&!queue.some(q=>/^p\d/.test(q)))queue.push(pick(l))}
-function localLine(){const r=Math.random(),h=SEA&&LOC[SEA.id]?locIds(SEA.id):[],own=locIds(G.area),l=a=>a.filter(okLine);
+function localLine(){const r=Math.random(),h=SEA?[...(LOC[SEA.id]?locIds(SEA.id):[]),...feastIds(SEA.id)]:[],own=locIds(G.area),l=a=>a.filter(okLine);
  if(dawnT>0&&!isN){dawnT=0;const d=l(locIds('dawn'));if(d.length)return pick(d)}
  if(richA!=G.area&&G.s.every(s=>s.n&&s.m)&&r<.12){richA=G.area;const d=l(locIds('rich'));if(d.length)return pick(d)}
+ if(h.length&&Math.random()<.35){const d=l(h);if(d.length)return pick(d)}
  const far=[];for(let a=0;a<G.area;a++)if(alN(a)<10)far.push(...locIds(a).filter(x=>!alHas(+x.slice(1))));if(far.length&&Math.random()<.2){const d=l(far);if(d.length)return pick(d)}
  const nu=l(own.filter(x=>!alHas(+x.slice(1))));if(nu.length&&Math.random()<.7)return pick(nu);
- const a=r<(h.length>1?.22:.1)&&l(h).length?l(h):isN&&r<.4?l(locIds('night')):l(own);return a.length?pick(a):null}
+ const a=r<.1&&l(h).length?l(h):isN&&r<.4?l(locIds('night')):l(own);return a.length?pick(a):null}
 function moment(k,i){const id=MOMENT[k][i];if(id)queue=[id]}
 async function hold(f){talking=1;ambTick();try{await f()}catch(e){hush();if(bub){bub.x.remove();bub=null}}talking=0;ambTick()}
 const spot=id=>{if(id.includes('+')||tab!='hill'||!roadSeen())return null;const c=chOf(id),e=c=='xa'?$('#till'):c=='il'?$('#ilias'):null;return e&&!e.hidden&&!e.parentElement.hidden?e.querySelector(isN?'svg.n g':'svg.d g')&&{firstChild:e.querySelector((isN?'svg.n ':'svg.d ')+'g'),get isConnected(){return e.isConnected}}:null};
@@ -306,9 +311,9 @@ function talkTick(dt){if(talking||!free())return;if(queue.length&&(!/^p\d/.test(
  if(tab!='hill')return;talkT-=dt;sceneT-=dt;if(talkT>0)return;
  if(sceneT<0){const l=SCENES.map((s,i)=>i).filter(i=>{const s=SCENES[i];return !oldS.includes(i)&&(s.from||0)<=G.area&&(!s.cars||car()&&roadSeen())&&s.l.every(x=>x.split('+').every(y=>here(chOf(y))))});
   if(l.length){const i=pick(l);oldS.push(i);if(oldS.length>Math.max(2,l.length-2))oldS.shift();sceneT=150+Math.random()*120;talkT=22+Math.random()*16;return void hold(()=>scene(SCENES[i]))}sceneT=60}
- if(Math.random()<.6){const id=localLine();if(id){mark(id);talkT=20+Math.random()*18;return void hold(()=>passer(id,id))}}
+ if(Math.random()<.6){const id=localLine();if(id){mark(id);talkT=20+Math.random()*18;return void hold(()=>passer(chOf(id),id))}}
  const kin=Math.random()<.4,cs=Object.keys(SOLO).filter(c=>(WHO[c].kin!=null)==kin&&here(c)&&SOLO[c].some(okLine));if(!cs.length){talkT=kin?.5:12;return}
- const c=pick(cs),id=pick(SOLO[c].filter(okLine));mark(id);talkT=20+Math.random()*18;hold(()=>passer(c,id))}
+ const c=pick(cs),fe=kin&&SEA?feastIds(SEA.id,c).filter(okLine):[],id=pick(fe.length&&Math.random()<.5?fe:SOLO[c].filter(okLine));mark(id);talkT=20+Math.random()*18;hold(()=>passer(c,id))}
 document.addEventListener('visibilitychange',()=>{if(!ac)return;try{(document.hidden?ac.suspend():ac.resume()).catch(()=>{})}catch(e){}});
 
 /* ---- start ---- */
@@ -324,5 +329,5 @@ try{G=raw?read(raw):fresh()}catch(e){G=fresh()}
 if(!raw&&!/^el/i.test(navigator.language||'el'))G.lang='en';
 zoom();build();wrap.scrollTop=1e6;back((Date.now()-G.at)/1000);requestAnimationFrame(x=>{last=x;frame(x)});wake();ambTick();
 const loadSave=x=>{const g=read(x),at=+JSON.parse(x).at||Date.now();G=g;isN=null;ev=null;$('#event').hidden=true;G.at=Date.now();save();shut();tab='hill';build();wrap.scrollTop=1e6;back((Date.now()-at)/1000)};
-window.GAME={num,mapW:()=>mapW,keep:save,ui:{modal,shut,mbtn,on,toast,TL,esc,eur,pn,name,settings},pack,load:loadSave,lang:()=>G.lang,st:()=>({tab,area:G.area,made:G.life,auto:G.s.some(x=>x.m),cap:offCap(),fix:fam()&&G.lx[1]<10&&G.el.length?Math.min(...G.el.map(x=>Math.max(0,x.w)+x.b)):0}),passer,scene,hold,say,react,localLine,mark,talk:f=>f({get ac(){return ac},get amb(){return amb},get bub(){return bub},get srcs(){return srcs},get talking(){return talking},set talkT(v){talkT=v},get talkT(){return talkT},set sceneT(v){sceneT=v},old,BUF}),story,present,albCard,tip,tipNow:()=>{tipT=0},howTo,fixAsk,meet,hello,recInfo,souCard,travel,placeCard,offer,openEv,go,build,save,paint,drawTer};
+window.GAME={num,mapW:()=>mapW,keep:save,ui:{modal,shut,mbtn,on,toast,TL,esc,eur,pn,name,settings},pack,load:loadSave,lang:()=>G.lang,st:()=>({tab,area:G.area,made:G.life,auto:G.s.some(x=>x.m),cap:offCap(),fix:fam()&&G.lx[1]<10&&G.el.length?Math.min(...G.el.map(x=>Math.max(0,x.w)+x.b)):0}),passer,scene,hold,say,react,localLine,mark,talk:f=>f({get ac(){return ac},get amb(){return amb},get bub(){return bub},get srcs(){return srcs},get talking(){return talking},set talkT(v){talkT=v},get talkT(){return talkT},set sceneT(v){sceneT=v},old,BUF,passer,hold}),story,present,albCard,tip,tipNow:()=>{tipT=0},howTo,fixAsk,meet,hello,recInfo,souCard,travel,placeCard,offer,openEv,go,build,save,paint,drawTer};
 }

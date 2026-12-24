@@ -293,4 +293,4 @@ const LOC={night:[240,245],dawn:[246,248],shop:[249,256],xmas:[257,261],love:[26
 /* the numbers p… of a place (0–23) or of a moment */
 const locIds=k=>{const [a,b]=LOC[k]||[k*10,k*10+9];return Array.from({length:b-a+1},(_,i)=>'p'+(a+i))};
 /* which pack holds the recording */
-const packOf=id=>{if(/^s\d/.test(id))return 'sto'+id.slice(1).split('_')[0];if(/^h\d/.test(id))return 'hi'+id.slice(1).split('_')[0];if(/^d_/.test(id))return 'dlg';if(/^t_/.test(id))return 'tip';if(!/^p\d/.test(id))return id.replace(/\d/g,'');const n=+id.slice(1);return 'loc'+(n<240?Math.floor(n/10):n<249?'n':n<257||n>270?'s':'h')};
+const packOf=id=>{if(/^f_/.test(id))return 'f'+id.split('_')[1];if(/^s\d/.test(id))return 'sto'+id.slice(1).split('_')[0];if(/^h\d/.test(id))return 'hi'+id.slice(1).split('_')[0];if(/^d_/.test(id))return 'dlg';if(/^t_/.test(id))return 'tip';if(!/^p\d/.test(id))return id.replace(/\d/g,'');const n=+id.slice(1);return 'loc'+(n<240?Math.floor(n/10):n<249?'n':n<257||n>270?'s':'h')};

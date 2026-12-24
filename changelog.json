@@ -1,5 +1,25 @@
 [
   {
+    "version": "1.1.0",
+    "date": "2026-12-24",
+    "changes": [
+      "The family has lines of its own for every holiday: 550 new spoken lines, when you open the game and while you play.",
+      "33 new passers-by, three for each holiday: a bear, a lady pirate, Count Dracula, a very sunburnt tourist and more.",
+      "A new holiday: October 28th, with its own decorations, daily present, events and award. Halloween now starts right after it, on October 30th.",
+      "Hara tells you what she thinks when you’re about to sell for just a few recipes. The decision is still yours.",
+      "The recipes window also says that relatives need hiring again after a sale and keep their levels.",
+      "The download is bigger now, about 54 MB, because all the voices are inside."
+    ],
+    "changes_el": [
+      "Οι συγγενείς έχουν δικές τους ατάκες για κάθε γιορτή: 550 νέες, όταν ανοίγεις το παιχνίδι και όσο παίζεις.",
+      "33 νέοι περαστικοί, τρεις σε κάθε γιορτή: ένας αρκούδος, μια πειρατίνα, ο Κόμης Δράκουλας, ένας τουρίστας που κάηκε στον ήλιο και άλλοι.",
+      "Νέα γιορτή: η 28η Οκτωβρίου, με δικό της στολισμό, δώρο της ημέρας, γεγονότα και έπαθλο. Η Νύχτα των Φαντασμάτων αρχίζει πια αμέσως μετά, στις 30 Οκτωβρίου.",
+      "Η Χαρά σου λέει τη γνώμη της όταν πας να πουλήσεις για λίγες συνταγές. Η απόφαση μένει δική σου.",
+      "Οι συνταγές λένε και ότι οι συγγενείς θέλουν πάλι πρόσληψη μετά την πώληση, και ότι κρατούν τα επίπεδά τους.",
+      "Η λήψη είναι πια πιο μεγάλη, περίπου 54 MB, γιατί έχει μέσα όλες τις φωνές."
+    ]
+  },
+  {
     "version": "1.0.3",
     "date": "2026-12-23",
     "changes": [

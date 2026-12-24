@@ -148,7 +148,7 @@ const SCENES=[['ts1','ef21','ts2','ef22','ba1','ts3+ef23'],['ph4','ta1','ph5','t
 /* Greetings when the player comes back: h<relative>_<n>, relative 0–7 as in the family, 8 Hara, 9 Ilias. n: 1–5 any time, 6 morning, 7 night,
    8 back within a quarter, 9 away for many hours, 10 away for days. The first one of the old relatives is their old line (MOMENT.back). */
 const HK=['gi','ta','ts','ba','ef','ri','st','va','xa','il'];
-const chOf=id=>/^p\d/.test(id)?id:/^h\d+_/.test(id)?HK[+id.slice(1).split('_')[0]]:id.replace(/^d_/,'').replace(/\d/g,'');
+const chOf=id=>/^p\d/.test(id)?id:/^xs\d/.test(id)?'xa':/^f_/.test(id)?(/_p\d\d$/.test(id)?id.slice(0,-1):id.slice(-3,-1)):/^h\d+_/.test(id)?HK[+id.slice(1).split('_')[0]]:id.replace(/^d_/,'').replace(/\d/g,'');
 const helloId=(h,n)=>n==1&&MOMENT.back[h]&&h<8?MOMENT.back[h]:'h'+h+'_'+n;
 /* Which greetings fit: seconds away, hour of the day, and whether the till is full. */
 const helloFit=(h,sec,hr,full)=>[...(sec>172800?[10]:[]),...(sec<900?[8]:[]),...(full&&sec<=172800?[9]:[]),...(hr>=6&&hr<11?[6]:[]),...(hr>=23||hr<5?[7]:[])];
