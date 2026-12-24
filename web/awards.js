@@ -42,4 +42,4 @@ const AWARDS=[
  {id:'xmas',ic:'star',n:5,v:()=>G.st.gift||0,el:['Καλά Χριστούγεννα','Άνοιξε 5 δώρα κάτω από το δέντρο (10/12 ως 7/1)'],en:['Merry Christmas','Open 5 presents under the tree (Dec 10 to Jan 7)']},
  {id:'play',ic:'star',n:36000,h:1,v:()=>G.play,el:['Υπάλληλος του μήνα','Παίξε 10 ώρες'],en:['Employee of the month','Play for 10 hours']}];
 SEASONS.slice(1).forEach(s=>AWARDS.splice(AWARDS.length-1,0,{id:'s_'+s.id,ic:'star',n:3,v:()=>G.st['g_'+s.id]||0,el:[s.el,'Πάρε το δώρο της ημέρας 3 φορές ('+s.when[0]+')'],en:[s.en,'Take the daily present 3 times ('+s.when[1]+')']}));
-const newAwards=()=>AWARDS.filter(a=>!G.ach.includes(a.id)&&a.v()>=a.n).map(a=>(G.ach.push(a.id),a));
+const newAwards=()=>AWARDS.filter(a=>!G.ach.includes(a.id)&&a.v()>=a.n).map(a=>(G.ach.push(a.id),news('w',a.id),a));

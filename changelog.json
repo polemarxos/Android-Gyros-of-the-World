@@ -1,5 +1,23 @@
 [
   {
+    "version": "1.1.4",
+    "date": "2026-12-24",
+    "changes": [
+      "Treat a friend once a day: they get 15 minutes of earnings.",
+      "Friends walk down your street with their name, and you can visit theirs.",
+      "Make your own figure: hair, hat, glasses, shirt.",
+      "The crew list shows all the recipes ever collected, the way to the next place, levels, awards, locals and earnings. Tap a friend to compare.",
+      "On the map, tap a friend to see their card, or switch friends off."
+    ],
+    "changes_el": [
+      "Κέρνα έναν φίλο μία φορά τη μέρα: παίρνει κέρδη 15 λεπτών.",
+      "Οι φίλοι περνάνε από τον δρόμο σου με το όνομά τους, και μπορείς να επισκεφτείς τον δικό τους.",
+      "Φτιάξε τη φιγούρα σου: μαλλιά, καπέλο, γυαλιά, μπλούζα.",
+      "Η παρέα δείχνει όλες τις συνταγές που μάζεψε ο καθένας, πόσο θέλει για τον επόμενο τόπο, επίπεδα, έπαθλα, ντόπιους και κέρδη. Πάτα έναν φίλο για σύγκριση.",
+      "Στον χάρτη, πάτα έναν φίλο για να δεις την καρτέλα του, ή κρύψε τους φίλους με τον διακόπτη."
+    ]
+  },
+  {
     "version": "1.1.3",
     "date": "2026-12-24",
     "changes": [
