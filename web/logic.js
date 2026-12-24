@@ -85,6 +85,8 @@ const recipes=()=>{const r=Math.round((G.arec+steps())*RMUL(G.area))-Math.round(
 /* What a fresh start brings along. */
 function kit(){if(sv(0))G.s[0].n=10;if(sv(16))for(let i=0;i<3;i++)G.s[i].m=1;if(sv(10))G.boost.push({m:3,left:300})}
 function sell(){const r=recipes(),q=steps();if(q<1)return 0;const o=G,f=fresh();G=Object.assign(f,{rec:o.rec+r,life:o.life,sold:o.sold+1,lang:o.lang,snd:o.snd,amb:o.amb,vo:o.vo,tod:o.tod,buy:o.buy,play:o.play,ev:o.ev,tut:9,taps:o.taps,lv:o.lv,ach:o.ach,st:o.st,seen:o.seen,nx:o.nx,rc:o.rc,area:o.area,alife:o.alife,arec:o.arec+q,pal:o.pal,rs:o.rs,day:o.day,sun:o.sun,gift:o.gift,sto:o.sto,lx:o.lx,ab:o.ab,met:o.met,hi:o.hi,tip:o.tip,al:o.al});kit();stat('rec',r);return r}
+/* the way to the next recipe, over the ones a sale already gives: how much is still to earn, and how far along (0–1); null when the place has none left */
+const recWay=()=>{const n=G.arec+steps(),T=k=>LIFE0*(k/100)**(1/REXP);if(!last()&&n>=AREA)return null;const a=T(n),b=T(n+1);return{left:Math.max(0,b-G.alife),p:Math.max(0,Math.min(1,(G.alife-a)/(b-a)))}};
 const canMove=()=>G.arec>=AREA&&G.area<AREAS_N-1;
 /* On to the next place: money, shops and upgrades start over; recipes, levels and awards stay. */
 function move(){if(!canMove())return 0;const o=G;G=Object.assign(fresh(),{rec:o.rec,life:o.life,sold:o.sold,lang:o.lang,snd:o.snd,amb:o.amb,vo:o.vo,tod:o.tod,buy:o.buy,play:o.play,ev:o.ev,tut:9,taps:o.taps,lv:o.lv,ach:o.ach,st:o.st,seen:o.seen,nx:o.nx,rc:o.rc,area:o.area+1,pal:o.pal,day:o.day,sun:o.sun,gift:o.gift,sto:o.sto,lx:o.lx,ab:o.ab,met:o.met,hi:o.hi,tip:o.tip,al:o.al});setArea();kit();return 1}

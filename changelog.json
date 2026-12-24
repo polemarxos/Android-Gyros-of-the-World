@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.1.1",
+    "date": "2026-12-24",
+    "changes": [
+      "A bar in the recipes window shows how much you still need for the next recipe, and about how long it will take."
+    ],
+    "changes_el": [
+      "Μια μπάρα στις συνταγές δείχνει πόσα χρήματα θέλεις ακόμα για την επόμενη, και σε πόση ώρα περίπου θα την έχεις."
+    ]
+  },
+  {
     "version": "1.1.0",
     "date": "2026-12-24",
     "changes": [

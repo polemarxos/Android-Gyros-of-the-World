@@ -152,4 +152,4 @@ input,textarea{width:100%;border:2.2px solid var(--ink);border-radius:10px;backg
 #till{height:112px;top:-4px}
 /* the pavement stands in front of the road: the taxi passes behind it */
 #fam,#tree{z-index:1}#fam{top:104px}#tree{top:106px}#goal{z-index:1}
-
+.nxr{border-top:2px dashed #e2c06a;padding:8px 0 9px}.nxr[hidden]{display:none}.nxr span{display:block;font-weight:700;font-size:15px;line-height:1.25;color:#5e4a5a;margin-bottom:4px}
