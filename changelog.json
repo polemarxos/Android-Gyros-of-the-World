@@ -1,5 +1,17 @@
 [
   {
+    "version": "1.1.3",
+    "date": "2026-12-24",
+    "changes": [
+      "Passers-by leave with what the shop sells, in all 192 shops: bougatsa, frappé, cherries, a boat ticket, a room key and more.",
+      "They no longer stop at the edge of the screen: they walk up to the shop, as far as the middle."
+    ],
+    "changes_el": [
+      "Οι περαστικοί φεύγουν με αυτό που πουλάει το μαγαζί, και στα 192 μαγαζιά: μπουγάτσα, φραπέ, κεράσια, εισιτήριο για τη βάρκα, κλειδί δωματίου και άλλα.",
+      "Δεν σταματάνε πια στην άκρη της οθόνης: πλησιάζουν το μαγαζί, ως τη μέση."
+    ]
+  },
+  {
     "version": "1.1.2",
     "date": "2026-12-24",
     "changes": [

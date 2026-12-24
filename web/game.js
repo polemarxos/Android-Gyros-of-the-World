@@ -199,12 +199,14 @@ function openEv(){const e=ev;if(!e)return;drop();const L=G.lang;
 /* ---- people in the street ---- */
 const SK=['#eeb58a','#d99a6c','#f3c6a0','#b97a50'],SHC=['#4fb865','#ff8a2a','#5b8bd0','#ffd34d','#c7566b','#7a8a55','#8a4fb0'],HR=['#3a2430','#7b3f22','#e0b040','#20151f','#8d8a96'],pick=a=>a[Math.floor(Math.random()*a.length)];let walkers=0;
 const roadSeen=()=>side.offsetHeight-wrap.scrollTop-ROAD+150<wrap.clientHeight;
+/* Where to stop: somewhere in front of the shop, from its outer edge to the middle of the screen, away from who is already there. */
+const spotAt=(i,f)=>{const L=i%2==0,busy=[...document.querySelectorAll('.walk')].filter(e=>e.at&&e.at[0]==i).map(e=>e.at[1]),a=f?55:30,b=f?150:200;let x,n=0;do{const d=a+Math.random()*(b-a);x=L?d:412-d}while(busy.some(y=>Math.abs(y-x)<34)&&++n<12);return x};
 function walker(f){if(reduce||!f&&walkers>5||tab!='hill'||document.hidden)return;const y0=side.offsetHeight-wrap.scrollTop-ROAD,vis=[-1];G.s.forEach((s,i)=>{const y=y0-STEP*i;if(s.n&&y>110&&y<wrap.clientHeight+60)vis.push(i,i)});
  if(f){const a=app.getBoundingClientRect(),k=412/a.width;for(let j=vis.length;j--;)if(vis[j]<0?!roadSeen():(els[vis[j]].el.getBoundingClientRect().top-a.top)*k+143<262)vis.splice(j,1)}if(!vis.length)return;const i=pick(vis),host=i<0?$('#goal').parentElement:els[i].el,e=document.createElement('div');e.className='walk';e.style.top=(i<0?34:143)+'px';const o={k:pick(['','','long','cap','bald','bun','curl']),skin:pick(SK),shirt:pick(SHC),hair:pick(HR),capc:pick(SHC),mou:Math.random()<.2,hat:SEA&&Math.random()<.7?SEA.hat:''};if(o.k)o.mou=o.k=='bald';if(f){const h=o.hat;for(const k in o)delete o[k];Object.assign(o,{skin:SK[0]},f.o,f.o.own?{}:{hat:h})}
  const draw=a=>{N=isN?1:0;e.innerHTML=`<svg viewBox="-26 -62 52 64"><g class="b"${f&&f.s?` transform="scale(${f.s})"`:''}>${man(0,0,{...o,arm:a||o.arm})}</g></svg>`;N=0};draw(0);host.append(e);walkers++;
- const L=i<0?null:i%2==0,from=i<0?(Math.random()<.5?-30:442):L?-30:442,to=i<0?412-from:L?26:386,sp=1000/42,flip=(a,b)=>b<a?' scaleX(-1)':'';
+ const L=i<0?null:i%2==0,from=i<0?(Math.random()<.5?-30:442):L?-30:442,to=i<0?412-from:spotAt(i,f),sp=1000/(f&&i>=0?58:42),flip=(a,b)=>b<a?' scaleX(-1)':'';
  const mv=(a,b,cb)=>{e.style.transform=`translateX(${b}px)`;e.animate([{transform:`translateX(${a}px)${flip(a,b)}`},{transform:`translateX(${b}px)${flip(a,b)}`}],{duration:Math.abs(b-a)*sp}).onfinish=cb},end=()=>{e.remove();walkers--};
- if(i<0){draw(!f&&Math.random()<.5);mv(from,to,end)}else mv(from,to,()=>setTimeout(()=>{if(!e.isConnected)return walkers--;draw(i==1||i==0||i==2);mv(to,from,end)},f?f.stay:900));if(f)e.wait=i<0?2.6:1.5;return e}
+ if(i<0){draw(!f&&Math.random()<.5?carry(G.area,pick(G.s.map((s,j)=>s.n?j:-1).filter(j=>j>=0))):0);mv(from,to,end)}else mv(from,to,()=>setTimeout(()=>{if(!e.isConnected)return walkers--;e.at=null;draw(carry(G.area,i));mv(to,from,end)},f?f.stay:900));e.at=i<0?null:[i,to];if(f)e.wait=i<0?2.6:Math.max(1.5,Math.abs(to-from)*sp/1000+.15);return e}
 function taxiGo(ms){const e=$('#taxi');if(!e||reduce)return;e.animate([{transform:'translateX(-80px)'},{transform:'translateX(500px)'}],{duration:ms>0?ms:5200})}
 
 /* ---- repaint ---- */
