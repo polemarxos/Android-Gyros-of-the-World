@@ -51,7 +51,7 @@ const cheap=i=>RULE.prc(i)*(sv(6)?.9:1)*(1-two(3,.1,.25)),pace=()=>1+(sv(5)?.15:
 const tapPow=()=>(sv(9)?3:1)*(lvp(0,5)?3:1),evPay=()=>1+two(6,.5,1)+(sv(18)?.5:0),offCap=()=>OFFCAP+3600*((sv(1)?4:0)+two(4,6,12)+(fam()?G.lx[0]:0)),partyP=()=>lvp(5,5)?.2:.1;
 function levelUp(i){const c=lvPrice(i);if(LV(i)>=LVMAX||G.rec<c||(i>8&&!fam()))return 0;G.rec-=c;i>8?G.lx[i-9]++:G.lv[i]++;return 1}
 /* Ilias the electrician: G.el holds the shops he looks after: i shop, w seconds of work left, b seconds of double earnings left. */
-const ELW=600,elB=()=>14400+1800*G.lx[1],elMax=()=>G.lx[1]>=5?2:1,elOn=i=>G.el.some(x=>x.i==i&&x.w<=0&&x.b>0);
+const ELW=15,elB=()=>14400+1800*G.lx[1],elMax=()=>G.lx[1]>=5?2:1,elOn=i=>G.el.some(x=>x.i==i&&x.w<=0&&x.b>0);
 function elGo(i){if(!fam()||!G.s[i].n||G.el.some(x=>x.i==i))return 0;while(G.el.length>=elMax())G.el.shift();G.el.push({i,w:ELW,b:elB()});return 1}
 const elBest=()=>{let b=-1,v=0;G.s.forEach((s,i)=>{if(!s.n||!s.m||G.el.some(x=>x.i==i))return;const x=one(i);if(x>v){v=x;b=i}});return b};
 /* Time passes for him; tells what happened: ['done'|'end'|'auto', shop]. */

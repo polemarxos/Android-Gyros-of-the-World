@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.1.2",
+    "date": "2026-12-24",
+    "changes": [
+      "Ilias finishes a shop in 15 seconds instead of 10 minutes, so its ×2 starts almost at once. It lasts as long as before."
+    ],
+    "changes_el": [
+      "Ο Ηλίας τελειώνει ένα μαγαζί σε 15 δευτερόλεπτα αντί για 10 λεπτά, οπότε το ×2 αρχίζει σχεδόν αμέσως. Κρατάει όσο και πριν."
+    ]
+  },
+  {
     "version": "1.1.1",
     "date": "2026-12-24",
     "changes": [
