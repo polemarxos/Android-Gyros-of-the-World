@@ -2,7 +2,7 @@
    One friend makes a crew and gives its code to the others. Everything is sealed with a key made from the code, so the server sees only sealed text.
    On the server: save/<crew> holds the list of members, save/<crew + member> the card of one member. */
 (()=>{
-const K=window.CLOUDKIT;window.PALS={needs:()=>false,look(){},pins:()=>'',tog(){},pinOn(){},pass(){},missed(){}};if(!K)return;
+const K=window.CLOUDKIT;window.PALS={rank:()=>null,needs:()=>false,look(){},pins:()=>'',tog(){},pinOn(){},pass(){},missed(){}};if(!K)return;
 const U=GAME.ui,{modal,shut,mbtn,on,toast,TL,esc,pn,name,eur,face,newsOk}=U,AZ='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',MAX=20,te=new TextEncoder,td=new TextDecoder;
 const code=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>AZ[x%32]).join(''),nice=c=>c.replace(/(.{4})(?=.)/g,'$1-'),clean=s=>(s||'').toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g,'');
 const err=k=>Error(k),MSG={net:()=>TL('Δεν βρίσκω τον server. Έλεγξε το ίντερνετ.','Can’t reach the server. Check your internet.'),nocode:()=>TL('Δεν υπάρχει παρέα με αυτόν τον κωδικό.','There is no crew with this code.'),full:()=>TL('Η παρέα γέμισε. Χωράει 20.','The crew is full. It holds 20.'),name:()=>TL('Γράψε ένα όνομα, 2 ως 14 γράμματα.','Write a name, 2 to 14 letters.')};
@@ -99,7 +99,9 @@ function dress(back,first,keep){let f=keep?keep[0]:G.pal.f,v=keep?keep[1]:G.pal.
 function tog(){const b=document.querySelector('#mpal');if(!b)return;b.hidden=!G.pal;if(!G.pal)return;const on=!G.pal.h;b.classList.toggle('no',!on);b.setAttribute('aria-pressed',on);b.innerHTML=`<svg viewBox="-13 -13 26 26" aria-hidden="true">${duo(-5.5,'#3477c6')}${duo(5.5,'#e8443a')}</svg>${TL('Φίλοι','Friends')}<i></i>`;b.onclick=()=>{G.pal.h=on?1:0;GAME.keep();draw()}}
 const look=()=>{if(G.pal&&Date.now()-at>60000)sync().catch(()=>{})};
 const show=()=>{modal(`<h2>${TL('Η παρέα','Your crew')}</h2><div id="pals"></div>${mbtn('x',TL('Κλείσιμο','Close'),'w')}`,b=>on(b,{x:shut}));draw();look()};
-window.PALS={needs,look,pins,tog,pinOn,pass,missed};
+/* where I stand in the crew, for the newspaper: r my place, up and dn the names next to me */
+const rank=()=>{const P=G.pal;if(!P||L.length<2)return null;const l=L.map(x=>x.i==P.i?tidy(card(),P.i):x).sort(far),i=l.findIndex(x=>x.i==P.i);return i<0?null:{r:i+1,up:i?l[i-1].n:'',dn:i<l.length-1?l[i+1].n:''}};
+window.PALS={rank,needs,look,pins,tog,pinOn,pass,missed};
 /* says it when a hat has just been won */
 let hatS=null;setInterval(()=>{if(!G.pal)return hatS=null;const s=wearBits();if(hatS!=null&&s>hatS){const i=WEARS.findIndex((_,i)=>Math.floor(s/2**i)%2&&!(Math.floor(hatS/2**i)%2));if(i>=0){if(!GAME.free())return;toast(TL('Νέο καπέλο για τη φιγούρα σου: ','A new hat for your figure: ')+WEARS[i][TL('el','en')])}}hatS=s},2000);
 const B=document.querySelector('#palbtn'),duo=(x,c)=>`<circle cx="${x}" cy="-4.500" r="4.200" fill="#e9b48a" stroke="#2b1a2e" stroke-width="1.800"/><path d="M${x-6.5} 10q0-8.500 6.500-8.500t6.500 8.500z" fill="${c}" stroke="#2b1a2e" stroke-width="1.800" stroke-linejoin="round"/>`;

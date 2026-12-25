@@ -32,3 +32,10 @@ const TIPS=[
  {id:'map',when:()=>canMove(),go:'world',did:()=>G.area,
   el:['Ώρα για ταξίδι!','Βρήκες όλες τις συνταγές αυτού του τόπου. Στον επόμενο σταθμό ξεκινάς με καινούρια μαγαζιά, και όλα τα κέρδη γίνονται ×5 για πάντα. Συνταγές, επίπεδα και έπαθλα έρχονται μαζί σου.','Άνοιξε τον χάρτη'],
   en:['Time to travel!','You found all the recipes of this place. At the next stop you start with new shops, and all earnings become ×5 forever. Recipes, levels and awards come along.','Open the map']}];
+/* The rest of the help, only to read (Settings, How to play). */
+const MORE=[
+ {el:['Κριτικές πελατών','Κάθε μέρα έρχονται ως επτά. Το μπλοκάκι πάνω δεξιά τις έχει όλες. Απάντησε, μάζεψε αστέρια: κάθε αστέρι στον μέσο όρο δίνει +1% κέρδη.'],en:['Customer reviews','Up to seven come every day. The clipboard at the top right keeps them all. Answer and collect stars: each star of the average gives +1% earnings.']},
+ {el:['Στόλισε το μαγαζί','Με το πινέλο βάζεις όνομα στην ταμπέλα, χρώμα στην τέντα και ένα στολίδι. Κάθε τόπος που τελειώνεις σου δίνει κι άλλο στολίδι.'],en:['Decorate your shop','The brush gives you a name for the sign, a colour for the awning and an ornament. Every place you finish brings one more ornament.']},
+ {el:['Η εφημερίδα της Κυριακής','Βγαίνει κάθε Κυριακή, και έκτακτη όταν ταξιδεύεις. Το κουμπί δίπλα στο πινέλο κρατάει τα τελευταία οκτώ φύλλα.'],en:['The Sunday paper','It comes out every Sunday, with a special edition when you travel. The button next to the brush keeps the last eight issues.']},
+ {el:['Ο τοίχος με τις φωτογραφίες','Πριν φύγεις από έναν τόπο βγαίνετε όλοι φωτογραφία. Θα τις βρεις στα Έπαθλα, στην καρτέλα «Φωτό».'],en:['The wall of photos','Before you leave a place, everybody gets in the picture. Find them in Awards, under “Photos”.']},
+ {el:['Η παρέα','Στην εφαρμογή, το κουμπί δίπλα στις ρυθμίσεις δείχνει τους φίλους σου. Κάλεσέ τους με κωδικό, δες ποιος προηγείται και κέρασέ τους μία φορά τη μέρα.'],en:['Your crew','In the app, the button next to the settings shows your friends. Invite them with a code, see who is ahead and treat one of them every day.']}];

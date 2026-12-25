@@ -148,6 +148,15 @@ public class MainActivity extends Activity {
                 details();
             });
         }
+        /** Sends a picture (a photograph of the wall, the newspaper) through Android's own "share" window. */
+        @JavascriptInterface public void share(String png, String name, String text) {
+            try {
+                Uri u = Pics.keep(MainActivity.this, android.util.Base64.decode(png, android.util.Base64.DEFAULT), name);
+                Intent i = new Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, u).putExtra(Intent.EXTRA_TEXT, text).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                i.setClipData(android.content.ClipData.newRawUri(text, u));
+                runOnUiThread(() -> go(Intent.createChooser(i, text).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)));
+            } catch (Exception e) { android.util.Log.w("gyros", "share", e); }
+        }
         @JavascriptInterface public int code() { return (int) Updater.installed(MainActivity.this); }
         @JavascriptInterface public void update(String url) {
             Updater.start(getApplicationContext(), url, (state, n) -> runOnUiThread(() -> { if (web != null) web.evaluateJavascript("window.UPDATED&&UPDATED('" + state + "'," + n + ")", null); }));

@@ -98,6 +98,7 @@ const noon=(t,h=11,m=30)=>{const d=new Date(t);d.setHours(h,m,0,0);return d.getT
 window.GAMENOTES=()=>{if(N=='0'||GAME.st().made<1)return[];const now=today().getTime(),s=GAME.st(),l=[],on=t=>SEASONS.find(x=>x.on(new Date(t)));
  const add=(t,k,p=1)=>{t=hm(t);l.push([t,...saysN(k,t),p])};
  if(s.auto)add(now+s.cap*1e3,'till');if(s.fix)add(now+s.fix*1e3,'fix',2);add(now+30*36e5,'day');add(now+78*36e5,'long');
+ {const y=new Date(now).getFullYear()+1,j=noon(new Date(y,0,1).getTime());if(G.ny<y&&j-now<30*864e5)l.push([j,TL('Καλή χρονιά!','Happy New Year!'),TL('Η Τασούλα έκοψε τη βασιλόπιτα και το φλουρί έπεσε στα μαγαζιά σου. Έλα να το πάρεις.','Tasoula cut the New Year’s cake and the lucky coin went to your shops. Come and get it.'),0])}
  const d1=noon(now+864e5),cur=on(now);if(cur&&on(d1)==cur)l.push([d1,...saysN('gift',d1),0]);
  for(let i=1,was=cur;i<=60;i++){const t=noon(now+i*864e5),x=on(t);if(x&&x!=was){l.push([t,x[TL('el','en')],TL('Ο δρόμος στολίστηκε και σε περιμένει ένα δώρο κάθε μέρα.','The street is decorated and a present is waiting for you every day.'),0]);break}was=x}
  const ok=[];for(const x of l.sort((a,b)=>a[3]-b[3]||a[0]-b[0]))if(!ok.some(y=>Math.abs(y[0]-x[0])<=6*36e5))ok.push(x);       // holidays first, Ilias last; never two within six hours

@@ -1,5 +1,5 @@
-**Ελληνικά:** Τα στολίδια των μαγαζιών μπαίνουν στη σωστή θέση: λαμπάκια και σημαιάκια δένουν πάνω στο μαγαζί, και οι γλάστρες στέκονται στο έδαφος χωρίς να κρύβουν τον κόσμο.
+**Ελληνικά:** Αντίστροφη μέτρηση και πυροτεχνήματα για την αλλαγή του χρόνου, εφημερίδα κάθε Κυριακή, 28 καινούργια στολίδια για τα μαγαζιά και ένας τοίχος με οικογενειακές φωτογραφίες από κάθε τόπο.
 
-**English:** Shop decorations sit where they belong: lights and flags are tied to the shop, and flower pots stand on the ground without hiding people.
+**English:** A countdown and fireworks for the New Year, a newspaper every Sunday, 28 new ornaments for the shops, and a wall of family photos from every place.
 
 The game updates itself from 0.9.2 on; older versions install this one by hand (or from Agora) once. Android 8 or newer.

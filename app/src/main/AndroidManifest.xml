@@ -14,5 +14,6 @@
             <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter>
         </receiver>
         <receiver android:name=".Updater" android:exported="false" />
+        <provider android:name=".Pics" android:authorities="com.polemarxos.gyros.pics" android:exported="false" android:grantUriPermissions="true" />
     </application>
 </manifest>

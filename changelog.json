@@ -1,5 +1,25 @@
 [
   {
+    "version": "1.2.0",
+    "date": "2026-12-26",
+    "changes": [
+      "The change of the year: countdown on 31 December, fireworks at midnight and the New Year’s cake with the lucky coin. If you miss it, it waits for you until 7 January",
+      "The Sunday paper: silly news, your own numbers and the review of the week, with a special edition when you travel",
+      "28 new ornaments: a table, a cat, a barrel, a neon sign, and one from each place you finish",
+      "The wall of photos in Awards: the whole family in front of your shop, one photo from each place",
+      "Newspapers and photos can be sent to friends as pictures",
+      "“How to play” now also explains reviews, decorating, the paper, the photos and the crew"
+    ],
+    "changes_el": [
+      "Αλλαγή του χρόνου: αντίστροφη μέτρηση στις 31 Δεκεμβρίου, πυροτεχνήματα τα μεσάνυχτα και βασιλόπιτα με φλουρί. Αν λείπεις, σε περιμένει ως τις 7 Ιανουαρίου",
+      "Εφημερίδα της Κυριακής: αστείες ειδήσεις, τα δικά σου νούμερα και η κριτική της εβδομάδας, με έκτακτο φύλλο όταν ταξιδεύεις",
+      "28 καινούργια στολίδια: τραπεζάκι, γάτα, βαρέλι, φωτεινή επιγραφή, και ένα από κάθε τόπο που τελειώνεις",
+      "Τοίχος με φωτογραφίες στα Έπαθλα: όλη η οικογένεια μπροστά στο μαγαζί σου, μία από κάθε τόπο",
+      "Στέλνεις την εφημερίδα και τις φωτογραφίες σε φίλους σαν εικόνα",
+      "Το «Πώς παίζεται» εξηγεί πια και τις κριτικές, το στόλισμα, την εφημερίδα, τις φωτογραφίες και την παρέα"
+    ]
+  },
+  {
     "version": "1.1.11",
     "date": "2026-12-25",
     "changes": [
