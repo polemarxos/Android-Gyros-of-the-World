@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.1.10",
+    "date": "2026-12-25",
+    "changes": [
+      "Fixed: the Hats window got stuck when opened from the relatives’ page",
+      "Fixed: the card with a new review no longer hides messages and speech",
+      "Corrected mistakes in the text of about twenty-five reviews"
+    ],
+    "changes_el": [
+      "Διόρθωση: τα Καπέλα κολλούσαν όταν τα άνοιγες από τη σελίδα των συγγενών",
+      "Διόρθωση: η κάρτα με την καινούργια κριτική δεν κρύβει πια τα μηνύματα και τις ατάκες",
+      "Διορθώθηκαν λάθη στα κείμενα από περίπου είκοσι πέντε κριτικές"
+    ]
+  },
+  {
     "version": "1.1.9",
     "date": "2026-12-25",
     "changes": [

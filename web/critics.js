@@ -3,7 +3,7 @@
    G.rv: l = what came, oldest first, each one number (see `box`), d the day of the last one, n how many came that day, w new ones not looked at yet. */
 'use strict';
 {
-const {modal,shut,mbtn,on,toast,TL,esc,pn,eur}=GAME.ui,$=q=>document.querySelector(q),pick=a=>a[Math.floor(Math.random()*a.length)];
+const {modal,shut,mbtn,on,TL,esc,pn,eur}=GAME.ui,$=q=>document.querySelector(q),pick=a=>a[Math.floor(Math.random()*a.length)];
 const DAILY=7,PLACE=100,GENERAL=AREAS_N*PLACE,LINES_=RVT.split('\n');
 /* review id, shop (place*8+number), stars now, answer: 0 none, 1 kind, 2 cheeky and it went well, 3 cheeky and it did not */
 const box=(id,k,s,a)=>((id*192+k)*6+s)*4+a,open=v=>({id:Math.floor(v/4608),k:Math.floor(v/24)%192,s:Math.floor(v/4)%6,a:v%4});
@@ -51,8 +51,8 @@ const B=$('#rvbtn');B.innerHTML=PAD+'<b></b><i class="dot" hidden>!</i>';
 function btn(){const n=G.rv.l.length;B.hidden=!n;$('#hud').classList.toggle('rvs',!!n);if(!n)return;const s=dec(RVA),b=B.querySelector('b');if(b.textContent!=s)b.textContent=s;B.querySelector('.dot').hidden=!G.rv.w;B.setAttribute('aria-label',TL('Κριτικές πελατών','Customer reviews')+': '+s)}
 /* ---- one has just come: a card at the bottom of the street for a few seconds ---- */
 let pop=null;
-function card(v){hide();const e=pop=document.createElement('button');e.className='rvp';e.innerHTML=view(v);e.onclick=()=>{hide();G.rv.w=Math.max(0,G.rv.w-1);ask(v,shut)};$('#app').append(e);GAME.SND.bell();GAME.talk(x=>x.talkT=Math.max(x.talkT,10));setTimeout(()=>{if(pop==e)hide()},8000)}
-function hide(){if(pop){pop.remove();pop=null}}
+function card(v){hide();const e=pop=document.createElement('button');e.className='rvp';e.innerHTML=view(v);e.onclick=()=>{hide();G.rv.w=Math.max(0,G.rv.w-1);ask(v,shut)};$('#app').append(e);$('#app').style.setProperty('--rvp',82+e.offsetHeight+'px');$('#app').classList.add('rvon');GAME.SND.bell();GAME.talk(x=>x.talkT=Math.max(x.talkT,10));setTimeout(()=>{if(pop==e)hide()},8000)}
+function hide(){if(pop){pop.remove();pop=null;$('#app').classList.remove('rvon')}}
 setInterval(()=>{if(pop&&(!$('#modal').hidden||GAME.st().tab!='hill'))hide()},300);
 /* ---- the list ---- */
 let shown=20,only=0;
