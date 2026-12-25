@@ -314,3 +314,7 @@ d_gi2:['Ήμουν σε αγώνα!','I was in a match!'],
 d_ef5:['Στο σπίτι μου τα φώτα δεν τρεμοπαίζουν.','In my house the lights don’t flicker.'],
 d_il6:['Τα δικά μας χορεύουν, κυρία Ευτέρπη.','Ours are dancing, Mrs Efterpi.']});
 /* hello:end */
+
+/* What a friend says on my street: g1 a man's voice, g2 a woman's. [when, Greek, English]; hi fits always. */
+const PALSAY=[['hi','Γεια σου, αφεντικό!','Hello, boss!'],['hi','Μύρισα γύρο και ήρθα!','I smelled gyros and here I am!'],['hi','Καλές δουλειές!','May business be good!'],['hi','Εδώ με ξέρουν όλοι!','Everyone knows me here!'],['thanks','Ευχαριστώ για το κέρασμα!','Thanks for the treat!'],['ahead','Σε πέρασα, το είδες;','I overtook you, did you notice?'],['feast','Χρόνια πολλά!','Happy holidays!']];
+PALSAY.forEach((l,i)=>{LINES['g1_'+i]=LINES['g2_'+i]=[l[1],l[2]]});

@@ -24,7 +24,7 @@ function read(txt){const o=JSON.parse(txt),f=fresh();if(!o||o.v!==1||!Array.isAr
  f.lv=SHOPS.map((_,i)=>Math.min(LVMAX,Math.floor(nn((o.lv||[])[i],0))));f.ach=(Array.isArray(o.ach)?o.ach:[]).filter((a,i,l)=>AWARDS.some(x=>x.id===a)&&l.indexOf(a)==i);
  f.seen=(Array.isArray(o.seen)?o.seen:[]).filter((a,i,l)=>EVENTS.some(x=>x.id===a)&&l.indexOf(a)==i);f.nx=(Array.isArray(o.nx)?o.nx:[]).filter(x=>x&&EVENTS.some(e=>e.id===x.id)).map(x=>({id:x.id,at:nn(x.at,0)}));f.rc=(Array.isArray(o.rc)?o.rc:[]).filter(x=>typeof x=='string').slice(-6);
  for(const k of['up','party','cat','hide','bad','night','away','rec','gift',...SEASONS.map(s=>'g_'+s.id)])if(o.st&&nn(o.st[k],0))f.st[k]=o.st[k];if(!o.st)f.st.rec=f.rec;f.area=Math.min(AREAS_N-1,Math.floor(nn(o.area,0)));if(o.alife===undefined){f.alife=f.life;f.arec=f.st.rec||0}
- if(o.pal&&/^[A-Z2-9]{12}$/.test(o.pal.c)&&/^[A-Z2-9]{8}$/.test(o.pal.i)&&typeof o.pal.n=='string'&&o.pal.n.trim())f.pal={c:o.pal.c,i:o.pal.i,n:o.pal.n.slice(0,14),h:o.pal.h?1:0,f:FIG.ok(o.pal.f)?o.pal.f:FIG.of(o.pal.i),s:palGifts(o.pal.s),gd:nn(o.pal.gd,0),gn:nn(o.pal.gn,0),got:(Array.isArray(o.pal.got)?o.pal.got:[]).filter(x=>typeof x=='string'&&/^[A-Z2-9]{8}\d{1,16}$/.test(x)).slice(-80)};
+ if(o.pal&&/^[A-Z2-9]{12}$/.test(o.pal.c)&&/^[A-Z2-9]{8}$/.test(o.pal.i)&&typeof o.pal.n=='string'&&o.pal.n.trim())f.pal={c:o.pal.c,i:o.pal.i,n:o.pal.n.slice(0,14),h:o.pal.h?1:0,f:FIG.ok(o.pal.f)?o.pal.f:FIG.of(o.pal.i),v:o.pal.v==1||o.pal.v==2?o.pal.v:0,s:palGifts(o.pal.s),gd:nn(o.pal.gd,0),gn:nn(o.pal.gn,0),got:(Array.isArray(o.pal.got)?o.pal.got:[]).filter(x=>typeof x=='string'&&/^[A-Z2-9]{8}\d{1,16}$/.test(x)).slice(-80)};
  if(!o.rk&&f.area)f.rec+=300+110*f.area;     // before 0.9.8 recipes were lost on the way; places now count on them
  if(o.rs&&typeof o.rs=='object')for(const k of['c','w','f','k','p','v'])if(nn(o.rs[k],0))f.rs[k]=o.rs[k];if(o.rs&&typeof o.rs.day=='string')f.rs.day=o.rs.day.slice(0,20);f.sto=Math.min(25,Math.floor(nn(o.sto,0)));for(const k of['day','sun','gift'])if(typeof o[k]=='string')f[k]=o[k].slice(0,20);
  f.lx=[0,1].map(i=>Math.min(LVMAX,Math.floor(nn((o.lx||[])[i],0))));f.ab=o.ab===0?0:1;f.met=o.met?1:0;f.hi=(Array.isArray(o.hi)?o.hi:[]).filter(x=>/^(\d_\d+|f_[a-z]+_[a-z]{2}\d)$/.test(x)).slice(-160);f.sa=nn(o.sa,0);
@@ -205,13 +205,13 @@ const SK=['#eeb58a','#d99a6c','#f3c6a0','#b97a50'],SHC=['#4fb865','#ff8a2a','#5b
 const roadSeen=()=>side.offsetHeight-wrap.scrollTop-ROAD+150<wrap.clientHeight;
 /* Where to stop: somewhere in front of the shop, from its outer edge to the middle of the screen, away from who is already there. */
 const spotAt=(i,f)=>{const L=i%2==0,busy=[...document.querySelectorAll('.walk')].filter(e=>e.at&&e.at[0]==i).map(e=>e.at[1]),a=f?55:30,b=f?150:200;let x,n=0;do{const d=a+Math.random()*(b-a);x=L?d:412-d}while(busy.some(y=>Math.abs(y-x)<34)&&++n<12);return x};
-function walker(f){const pal=!f&&walkers<6&&tab=='hill'&&!document.hidden&&!reduce&&window.PALS&&PALS.pass();if(reduce||!f&&walkers>5||tab!='hill'||document.hidden)return;const y0=side.offsetHeight-wrap.scrollTop-ROAD,vis=[-1];G.s.forEach((s,i)=>{const y=y0-STEP*i;if(s.n&&y>110&&y<wrap.clientHeight+60)vis.push(i,i)});
- if(f){const a=app.getBoundingClientRect(),k=412/a.width;for(let j=vis.length;j--;)if(vis[j]<0?!roadSeen():(els[vis[j]].el.getBoundingClientRect().top-a.top)*k+143<262)vis.splice(j,1)}if(!vis.length)return;const i=pick(vis),host=i<0?$('#goal').parentElement:els[i].el,e=document.createElement('div');e.className='walk';e.style.top=(i<0?34:143)+'px';const o={k:pick(['','','long','cap','bald','bun','curl']),skin:pick(SK),shirt:pick(SHC),hair:pick(HR),capc:pick(SHC),mou:Math.random()<.2,hat:SEA&&Math.random()<.7?SEA.hat:''};if(o.k)o.mou=o.k=='bald';if(f){const h=o.hat;for(const k in o)delete o[k];Object.assign(o,{skin:SK[0]},f.o,f.o.own?{}:{hat:h})}
+function walker(f){const pal=f&&f.pal;if(reduce||!f&&walkers>5||tab!='hill'||document.hidden)return;const y0=side.offsetHeight-wrap.scrollTop-ROAD,vis=[-1];G.s.forEach((s,i)=>{const y=y0-STEP*i;if(s.n&&y>110&&y<wrap.clientHeight+60)vis.push(i,i)});
+ if(f){const a=app.getBoundingClientRect(),k=412/a.width;for(let j=vis.length;j--;)if(vis[j]<0?!roadSeen():(els[vis[j]].el.getBoundingClientRect().top-a.top)*k+143<262)vis.splice(j,1)}if(!vis.length)return;const i=pick(vis),host=i<0?$('#goal').parentElement:els[i].el,e=document.createElement('div');e.className='walk';e.style.top=(i<0?34:143)+'px';const o={k:pick(['','','long','cap','bald','bun','curl']),skin:pick(SK),shirt:pick(SHC),hair:pick(HR),capc:pick(SHC),mou:Math.random()<.2,hat:SEA&&Math.random()<.7?SEA.hat:''};if(o.k)o.mou=o.k=='bald';if(f&&!pal){const h=o.hat;for(const k in o)delete o[k];Object.assign(o,{skin:SK[0]},f.o,f.o.own?{}:{hat:h})}
  if(pal){for(const k in o)if(k!='hat')delete o[k];Object.assign(o,FIG.look(pal.f));if(o.hd||o.k=='cap')o.hat=''}
  const draw=a=>{N=isN?1:0;e.innerHTML=`<svg viewBox="-26 -62 52 64"><g class="b"${f&&f.s?` transform="scale(${f.s})"`:''}>${man(0,0,{...o,arm:a||o.arm})}</g></svg>${pal?`<b class="nm">${esc(pal.n)}</b>`:''}`;N=0};draw(0);host.append(e);walkers++;
  const L=i<0?null:i%2==0,from=i<0?(Math.random()<.5?-30:442):L?-30:442,to=i<0?412-from:spotAt(i,f),sp=1000/(f&&i>=0?58:42),flip=(a,b)=>b<a?' scaleX(-1)':'';
  const mv=(a,b,cb)=>{e.classList.toggle('fl',b<a);e.style.transform=`translateX(${b}px)`;e.animate([{transform:`translateX(${a}px)${flip(a,b)}`},{transform:`translateX(${b}px)${flip(a,b)}`}],{duration:Math.abs(b-a)*sp}).onfinish=()=>{e.classList.remove('fl');cb()}},end=()=>{e.remove();walkers--};
- if(i<0){draw(!f&&Math.random()<.5?carry(G.area,pick(G.s.map((s,j)=>s.n?j:-1).filter(j=>j>=0))):0);mv(from,to,end)}else mv(from,to,()=>setTimeout(()=>{if(!e.isConnected)return walkers--;e.at=null;draw(carry(G.area,i));mv(to,from,end)},f?f.stay:900));e.at=i<0?null:[i,to];if(f)e.wait=i<0?2.6:Math.max(1.5,Math.abs(to-from)*sp/1000+.15);return e}
+ if(i<0){draw(pal?'wave':!f&&Math.random()<.5?carry(G.area,pick(G.s.map((s,j)=>s.n?j:-1).filter(j=>j>=0))):0);mv(from,to,end)}else mv(from,to,()=>{if(pal)draw('wave');setTimeout(()=>{if(!e.isConnected)return walkers--;e.at=null;draw(carry(G.area,i));mv(to,from,end)},f?f.stay:900)});e.at=i<0?null:[i,to];if(f)e.wait=i<0?2.6:Math.max(1.5,Math.abs(to-from)*sp/1000+.15);return e}
 function taxiGo(ms){const e=$('#taxi');if(!e||reduce)return;e.animate([{transform:'translateX(-80px)'},{transform:'translateX(500px)'}],{duration:ms>0?ms:5200})}
 
 /* ---- repaint ---- */
@@ -231,7 +231,7 @@ function paint(){const n=night();if(n!==isN){if(isN===false&&n)stat('night');daw
   const T=time(i),fast=s.m&&T<.4;set(e.q,'×'+s.n);set(e.k,'×'+k);set(e.inc,fog?'? ? ?':fast?eur(pay(i)*avg(i)/T)+'/'+t('s'):'+'+eur(pay(i)));e.bar.classList.toggle('full',!!fast);
   const nm=mileList().find(m=>m>s.n),w=SHOPS[i].when,now=w&&w==(night()?'night':'day');
   set(e.sub,!s.m&&!s.on?t('tap'):T>5&&(s.m||s.on)&&Math.floor(G.play/4)%2?t('in')+dur(Math.max(1,(1-s.p)*T)):now&&Math.floor(G.play/4)%3==0?t(w=='day'?'day':'nig'):nm?t('nextx')+nm:t('every')+dur(T))});
- const dots={kin:SHOPS.some((d,i)=>G.s[i].n&&!G.s[i].m&&G.cash>=mgOf(i))||fairLv(),ups:upgrades().some(u=>u.c<=G.cash),aw:awNew&&tab!='aw',world:canMove()};
+ const dots={kin:SHOPS.some((d,i)=>G.s[i].n&&!G.s[i].m&&G.cash>=mgOf(i)),ups:upgrades().some(u=>u.c<=G.cash),aw:awNew&&tab!='aw',world:canMove()};
  $('#recbtn .dot').hidden=!(steps()>=Math.max(20,G.arec*.6)||(G.arec<AREA&&G.arec+steps()>=AREA));
  document.querySelectorAll('#nav button').forEach(b=>b.querySelector('.dot').hidden=!dots[b.dataset.t]);
  if(tab=='kin')document.querySelectorAll('[data-h]').forEach(b=>{const i=+b.dataset.h,o=G.s[i].n;set(b,o?eur(mgOf(i)):t('need')+sn(i));b.classList.toggle('off',!o||G.cash<mgOf(i))});if(tab=='kin')document.querySelectorAll('[data-l]').forEach(b=>{const c=lvPrice(+b.dataset.l),y=G.rec>=c;b.classList.toggle('off',!y);b.querySelector('.fair').hidden=!y||lossOf(c)>FAIR});
@@ -254,7 +254,7 @@ function frame(now){requestAnimationFrame(frame);let dt=(now-last)/1000;last=now
  if(tripping)return;if(dt>0){tick(dt,onPay,onFam);RULE.tick(dt);slow+=dt;wk+=dt;svT+=dt;if(!talking)tx-=dt;talkTick(dt);
   if($('#modal').hidden){if(ev){if((evLeft-=dt)<0)drop()}else if(G.s[1].n&&(evAt-=dt)<0)offer()}
   els.forEach((e,i)=>{if(e.fill)e.fill.style.transform=`scaleX(${Math.min(1,G.s[i].p)})`});
-  talkFrame();if(slow>.1){slow=0;paint();if((amT+=1)>6){amT=0;ambTick()}}if((awT+=dt)>1&&$('#modal').hidden){awT=0;if((seasonNow()||{}).id!=(SEA||{}).id&&$('#modal').hidden){const y=wrap.scrollTop;build();wrap.scrollTop=y}daily();award();if(fam()&&!G.met&&tab=='hill'&&G.sto>G.area&&$('#modal').hidden)meet();storyDue();if((tipT-=1)<=0||ev&&!G.tip.includes('ev'))tipDue()}if(wk>1.3){wk=0;walker()}if(svT>5){svT=0;save()}if(tx<0){tx=14+Math.random()*12;if(car())taxiGo()}}
+  talkFrame();if(slow>.1){slow=0;paint();if((amT+=1)>6){amT=0;ambTick()}}if((awT+=dt)>1&&$('#modal').hidden){awT=0;if((seasonNow()||{}).id!=(SEA||{}).id&&$('#modal').hidden){const y=wrap.scrollTop;build();wrap.scrollTop=y}daily();award();if(fam()&&!G.met&&tab=='hill'&&G.sto>G.area&&$('#modal').hidden)meet();storyDue();if((tipT-=1)<=0||ev&&!G.tip.includes('ev'))tipDue()}if(wk>1.3){wk=0;const q=!talking&&!queue.length&&free()&&tab=='hill'&&walkers<6&&!reduce&&window.PALS&&PALS.pass();if(q)hold(()=>friend(q));else walker()}if(svT>5){svT=0;save()}if(tx<0){tx=14+Math.random()*12;if(car())taxiGo()}}
 }
 
 /* Street sound and voices. The words are in lines.js, the recordings in snd_*.js, loaded only when needed.
@@ -282,12 +282,12 @@ async function stoSay(id){stoHush();const n=stoN,c=await clip(id);if(!c||n!=stoN
 const whoN=c=>c.kin!=null?CAST(c.kin).n:c.n[G.lang=='el'?0:1],whoF=c=>{const k=c.kin!=null?CAST(c.kin):c;return face(k.o,k.bg,AREAS[G.area].look)};
 let bub=null,srcs=[];
 const hush=()=>{srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[]};
-function bubble(id,e){const f=id.split('+')[0],c=WHO[chOf(f)],two=id.includes('+'),x=document.createElement('div');x.className=e?'bub':'say3 '+(bubble.side=1-(bubble.side||0)?'r':'');
- x.innerHTML=(e?'':`<div class="f">${whoF(c)}</div>`)+`<p><b>${esc(two?id.split('+').map(i=>whoN(WHO[chOf(i)])).join(' + '):whoN(c))}</b>${esc(LINES[f][G.lang=='el'?0:1])}</p>`;$('#fx').append(x);lift();bub={x,e};talkFrame();return x}
+function bubble(id,e,n){const f=id.split('+')[0],c=n||WHO[chOf(f)],two=id.includes('+'),x=document.createElement('div');x.className=e?'bub':'say3 '+(bubble.side=1-(bubble.side||0)?'r':'');
+ x.innerHTML=(e?'':`<div class="f">${whoF(c)}</div>`)+`<p><b>${esc(two?id.split('+').map(i=>whoN(WHO[chOf(i)])).join(' + '):n||whoN(c))}</b>${esc(LINES[f][G.lang=='el'?0:1])}</p>`;$('#fx').append(x);lift();bub={x,e};talkFrame();return x}
 function talkFrame(){if(!bub||!bub.e)return;bub.x.style.visibility=tab=='hill'?'':'hidden';const e=bub.e.firstChild||bub.e,a=app.getBoundingClientRect(),r=e.getBoundingClientRect(),k=412/a.width,w=bub.x.offsetWidth/2||90,h=bub.x.offsetHeight||40;if(!bub.e.isConnected||!r.width){bub.x.style.opacity=0;return}
  const px=(r.left+r.width/2-a.left)*k,py=(r.top-a.top)*k,x=Math.max(w+8,Math.min(404-w,px)),y=Math.max(104+h,py+2);bub.x.style.left=x-w+'px';bub.x.style.top=y-h-9+'px';bub.x.style.setProperty('--t',Math.max(14,Math.min(2*w-14,px-x+w))+'px')}
 const nap=s=>new Promise(f=>setTimeout(f,s*1000));
-async function say(id,e){const cs=await Promise.all(id.split('+').map(clip)),txt=LINES[id.split('+')[0]][G.lang=='el'?0:1];let d=1.1+txt.length*.058;const got=cs.filter(Boolean),x=bubble(id,e);
+async function say(id,e,n,quiet){const cs=quiet?[]:await Promise.all(id.split('+').map(clip)),txt=LINES[id.split('+')[0]][G.lang=='el'?0:1];let d=1.1+txt.length*.058;const got=cs.filter(Boolean),x=bubble(id,e,n);
  if(got.length){d=Math.max(...got.map(c=>c.d));got.forEach(c=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=c.b;g.gain.value=.95/got.length**.5;s.connect(g).connect(ac.destination);s.start(ac.currentTime+.05,c.s,c.d);srcs.push(s)})}
  await nap(d+.12);if(G.lang!='el'&&got.length)await nap(.5);srcs=[];if(bub&&bub.x==x)bub=null;x.classList.add('out');setTimeout(()=>x.remove(),220)}
 /* ---- who talks, and when ---- */
@@ -311,6 +311,8 @@ const spot=id=>{if(id.includes('+')||tab!='hill'||!roadSeen())return null;const 
 async function passer(c,id){const w=WHO[c];if(w.kin!=null||reduce){albMeet(id);return say(id,spot(id))}clip(id);
  if(w.taxi){if(!roadSeen())return say(id);taxiGo(9500);await nap(1.3);return say(id,$('#taxi'))}
  const c0=VCLIP[id],e=walker({o:w.o,s:w.s,stay:((G.vo&&c0?c0[1]:1.1+LINES[id][0].length*.058)+.6)*1000});if(!e){albMeet(id);return say(id)}await nap(e.wait);albMeet(id);return say(id,e)}
+/* A friend from the crew comes to the shop, waves and says hello. Without a chosen voice only the words show. */
+async function friend(q){const id=`g${q.v||1}_${q.say}`,quiet=!q.v;if(!quiet)clip(id);const c0=!quiet&&VCLIP[id],e=walker({pal:q,stay:((G.vo&&c0?c0[1]:1.1+LINES[id][0].length*.058)+.7)*1000});if(!e)return PALS.missed(q);await nap(e.wait);talkT=Math.max(talkT,8);return say(id,e,q.n,quiet)}
 /* The driver who asks the way: the taxi stops in front of us, talks and drives off. */
 async function taxiAsk(l){const e=$('#taxi');const go=(a,b,ms,ez)=>e.animate([{transform:`translateX(${a}px)`},{transform:`translateX(${b}px)`}],{duration:ms,easing:ez,fill:'forwards'});const m=go(-80,200,1700,'ease-out');clip(l[0]);await nap(1.8);
  try{for(const id of l){if(!free())return;mark(id);await say(id,chOf(id)=='tx'?e:null);await nap(.12)}}finally{m.cancel();if(e.isConnected){const n=go(200,500,1500,'ease-in');n.onfinish=()=>n.cancel()}}}

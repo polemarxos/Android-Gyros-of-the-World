@@ -42,4 +42,12 @@ const AWARDS=[
  {id:'xmas',ic:'star',n:5,v:()=>G.st.gift||0,el:['Καλά Χριστούγεννα','Άνοιξε 5 δώρα κάτω από το δέντρο (10/12 ως 7/1)'],en:['Merry Christmas','Open 5 presents under the tree (Dec 10 to Jan 7)']},
  {id:'play',ic:'star',n:36000,h:1,v:()=>G.play,el:['Υπάλληλος του μήνα','Παίξε 10 ώρες'],en:['Employee of the month','Play for 10 hours']}];
 SEASONS.slice(1).forEach(s=>AWARDS.splice(AWARDS.length-1,0,{id:'s_'+s.id,ic:'star',n:3,v:()=>G.st['g_'+s.id]||0,el:[s.el,'Πάρε το δώρο της ημέρας 3 φορές ('+s.when[0]+')'],en:[s.en,'Take the daily present 3 times ('+s.when[1]+')']}));
+/* with friends (pals.js counts them) */
+AWARDS.splice(AWARDS.length-1,0,
+ {id:'p_in',ic:'man',n:2,v:()=>G.st.crew||0,el:['Δεν τρώω μόνος','Μπες σε παρέα με έναν φίλο'],en:['I don’t eat alone','Be in a crew with a friend']},
+ {id:'p_five',ic:'man',n:5,v:()=>G.st.crew||0,el:['Ενώστε τα τραπέζια','Γίνετε 5 στην παρέα'],en:['Push the tables together','Be 5 in the crew']},
+ {id:'p_t1',ic:'pita',n:1,v:()=>G.st.tr||0,el:['Άσε, πληρώνω εγώ','Κέρασε έναν φίλο'],en:['No, it’s on me','Treat a friend']},
+ {id:'p_t10',ic:'pita',n:10,v:()=>G.st.tr||0,el:['Ανοιχτή καρδιά, άδεια τσέπη','Κέρασε 10 φορές'],en:['Open heart, empty pocket','Treat friends 10 times']},
+ {id:'p_g10',ic:'coin',n:10,v:()=>G.st.tg||0,el:['Ξέχασα το πορτοφόλι μου','Πάρε 10 κεράσματα'],en:['I forgot my wallet','Get 10 treats']},
+ {id:'p_v5',ic:'map',n:5,v:()=>G.st.vis||0,el:['Απλώς κοιτάω','Κάνε 5 επισκέψεις σε μαγαζιά φίλων'],en:['Just looking','Visit friends’ shops 5 times']});
 const newAwards=()=>AWARDS.filter(a=>!G.ach.includes(a.id)&&a.v()>=a.n).map(a=>(G.ach.push(a.id),news('w',a.id),a));

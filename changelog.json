@@ -1,5 +1,23 @@
 [
   {
+    "version": "1.1.7",
+    "date": "2026-12-25",
+    "changes": [
+      "Friends stop at your shop, wave and say hello out loud. Pick a man's or a woman's voice for yours.",
+      "News of the crew: who got where, who won an award, who treated whom.",
+      "Six new awards for playing with friends.",
+      "After a treat the gift button turns green with a tick.",
+      "The red mark on Family shows only when you can hire the next relative."
+    ],
+    "changes_el": [
+      "Οι φίλοι σταματάνε στο μαγαζί σου, κουνάνε το χέρι και σε χαιρετάνε με φωνή. Διάλεξε αντρική ή γυναικεία για τον δικό σου χαιρετισμό.",
+      "Τα νέα της παρέας: ποιος έφτασε πού, ποιος πήρε έπαθλο, ποιος κέρασε ποιον.",
+      "Έξι καινούργια έπαθλα παρέας.",
+      "Μετά το κέρασμα το κουμπί με το δώρο γίνεται πράσινο με τικ.",
+      "Το θαυμαστικό στους Συγγενείς βγαίνει μόνο όταν μπορείς να πάρεις τον επόμενο."
+    ]
+  },
+  {
     "version": "1.1.6",
     "date": "2026-12-25",
     "changes": [
