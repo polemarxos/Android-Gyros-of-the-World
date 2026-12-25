@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.1.8",
+    "date": "2026-12-25",
+    "changes": [
+      "Your own card stays on top of the crew window, with your place among your friends.",
+      "Tap the pencil on it to change your figure and your voice.",
+      "A blinking mark shows when something in your profile is new or missing, like the voice.",
+      "Only the list of friends scrolls; the buttons are always in view."
+    ],
+    "changes_el": [
+      "Η δική σου κάρτα μένει πάντα πάνω πάνω στην παρέα, με τη θέση σου ανάμεσα στους φίλους.",
+      "Πάτα το μολύβι της για να αλλάξεις τη φιγούρα και τη φωνή σου.",
+      "Ένα σημάδι αναβοσβήνει όταν κάτι στο προφίλ σου είναι καινούργιο ή λείπει, όπως η φωνή.",
+      "Κυλάει μόνο η λίστα με τους φίλους, και τα κουμπιά φαίνονται πάντα."
+    ]
+  },
+  {
     "version": "1.1.7",
     "date": "2026-12-25",
     "changes": [

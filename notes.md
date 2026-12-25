@@ -1,5 +1,5 @@
-**Ελληνικά:** Οι φίλοι σου σταματάνε στο μαγαζί σου, κουνάνε το χέρι και σε χαιρετάνε με φωνή. Δες και τα νέα της παρέας, και κέρδισε έξι καινούργια έπαθλα.
+**Ελληνικά:** Η δική σου κάρτα είναι πια πάνω πάνω στην παρέα, με τη θέση σου και ένα μολύβι για να αλλάζεις φιγούρα και φωνή. Ό,τι καινούργιο χρειάζεται τη ματιά σου αναβοσβήνει.
 
-**English:** Your friends now stop at your shop, wave and say hello out loud. There is also a page with the news of the crew, and six new awards to win.
+**English:** Your own card now stays on top of the crew window, with your place and a pencil to change your figure and voice. Anything new that needs a look blinks.
 
 The game updates itself from 0.9.2 on; older versions install this one by hand (or from Agora) once. Android 8 or newer.

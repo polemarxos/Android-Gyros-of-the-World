@@ -18,4 +18,6 @@ const look=f=>{const v=PARTS.map((p,i)=>p.v[+f[i]]),o={k:v[0],hair:v[1],skin:v[4
 const step=(f,i,d)=>{const n=PARTS[i].v.length;return f.slice(0,i)+(+f[i]+d+n)%n+f.slice(i+1)};
 /* head in a circle of radius r, around 0,0 */
 const head=(f,r,bg,id)=>`<clipPath id="${id}"><circle r="${r}"/></clipPath><circle r="${r}" fill="${bg}"/><g clip-path="url(#${id})">${G2(0,r*1.72,man(0,0,look(f)),r/18)}</g>`;
-return{PARTS,ok,of,rnd,look,step,head}})();
+/* Something new in the figure window: raise VER and give the new part (or {id:'voice'}) that number as `nw`. It blinks for whoever has not opened the window since. */
+const VER=1,isNew=(p,seen)=>(p.nw||0)>1&&p.nw>seen;
+return{VER,isNew,PARTS,ok,of,rnd,look,step,head}})();

@@ -27,3 +27,6 @@ const carry=(a,i)=>{const s=a?AREAS[a].shops[i]:null;return s?CARRY[s.g]||'g:'+s
 
 /* a gyros pita wrapped as a present: the picture on the treat button of the friends list (pals.js) */
 const TREAT=()=>`<svg viewBox="-19 -22 38 46" aria-hidden="true">${G_(0,-2,P('M-13 -9 q13-13 26 0 L4 22 q-4 4-8 0z','#f0c077',2.4)+P('M-11 -8 q3-9 9-4 q3-8 8-2 q6-2 5 5 q-11 5-22 1z','#9a4a22',1.8)+C(-6,-10,3,'#e04334',1.2)+C(7,-10,2.6,'#6fae3d',1.2)+L('M-1 -13l2 -5M2 -12l4 -4','#ffd34d',2.6)+P('M-12.400 -4 L12.400 -4 4 22 q-4 4-8 0z','#e8443a',2.2)+P('M-2.300 -4h4.600L1.600 24h-3.200z','#ffd34d',0)+P('M-9.800 4.500L9.800 4.500 8.500 8.500-8.500 8.500z','#ffd34d',0)+P('M0 6 q-11 -9 -11 -1 q0 6 11 1z','#ffe27a',1.7)+P('M0 6 q11 -9 11 -1 q0 6 -11 1z','#ffe27a',1.7)+C(0,6,2.600,'#ffd34d',1.7),1)}</svg>`;
+
+/* my own figure and a pencil: the button on my row of the friends list */
+const PENCIL=()=>`<svg viewBox="-19 -22 38 46" aria-hidden="true">${G_(-3,18,man(0,0,FIG.look(G.pal.f)),.66)}<g transform="translate(8 8) rotate(40)">${P('M-3.800 -13h7.600v18l-3.800 7-3.800-7z','#ffd34d',2)+P('M-3.800 -13h7.600v4.500h-7.600z','#ff8fa8',2)+P('M-1.500 9L0 12 1.500 9z','#2b1a2e',1)}</g></svg>`;
