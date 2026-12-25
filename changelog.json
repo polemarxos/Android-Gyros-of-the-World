@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.1.9",
+    "date": "2026-12-25",
+    "changes": [
+      "Customer reviews: 2,500 different ones, about seven a day. The clipboard next to the recipes shows your stars. Answer and earn more",
+      "Decorate your shop: your own name on the sign, a colour for the awning, lights, flags or flower pots. Friends see it when they visit",
+      "28 hats for your figure: one from every place you finish and four for great deeds",
+      "Fixed: the counters of the crew awards are no longer lost when the game closes"
+    ],
+    "changes_el": [
+      "Κριτικές πελατών: 2.500 διαφορετικές, περίπου επτά τη μέρα. Το μπλοκάκι δίπλα στις συνταγές δείχνει τα αστέρια σου. Απάντησε και κέρδισε περισσότερα",
+      "Στόλισε το μαγαζί σου: δικό σου όνομα στην ταμπέλα, χρώμα στην τέντα, λαμπάκια, σημαιάκια ή γλάστρες. Οι φίλοι το βλέπουν όταν σε επισκέπτονται",
+      "28 καπέλα για τη φιγούρα σου: ένα από κάθε τόπο που τελειώνεις και τέσσερα από κατορθώματα",
+      "Διόρθωση: οι μετρητές για τα έπαθλα της παρέας δεν χάνονται πια όταν κλείνει το παιχνίδι"
+    ]
+  },
+  {
     "version": "1.1.8",
     "date": "2026-12-25",
     "changes": [

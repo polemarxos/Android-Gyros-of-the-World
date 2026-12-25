@@ -41,7 +41,7 @@ en:{title:'Gyros of the World',hill:'Place',kin:'Family',ups:'Upgrades',aw:'Awar
  amt:'Buy',max:'all I can',nxt:'to next ×2',mile:'Double speed!',party:'Party! ×',left:'left',
  goals:['Tap the first shop to start cooking!','Buy another of the first shop','Rent the second shop','Put your first relative to work'],
  u:['M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc','Ud','Dd','aa','bb','cc','dd','ee','ff','gg','hh','ii','jj','kk','ll'],s:'s',m:'m',h:'h'}};
-const t=k=>TX[G.lang][k], sign=k=>TX[G.lang].sign[k];
+const t=k=>TX[G.lang][k], sign=k=>DCO&&DCO[0]&&!NOSIGN.has(k)?dcOut():TX[G.lang].sign[k];
 const num=(x,plain)=>{const el=G.lang=='el';x=Math.floor(x*100+1e-6)/100;const loc=(v,d)=>{let[a,b]=v.toFixed(d).split('.');a=a.replace(/\B(?=(\d{3})+$)/g,el?'.':',');return a+(b?(el?',':'.')+b:'')};
  if(x<1e6)return loc(x,x<100&&x%1&&!plain?(x<10?2:1):0);
  let e=Math.floor(Math.log10(x)+1e-9),g=Math.floor(e/3)-2;const v=x/10**(6+3*g);if(g<t('u').length)return loc(v,v<10?2:v<100?1:0)+' '+t('u')[g];return loc(x/10**e,2)+'e'+e};

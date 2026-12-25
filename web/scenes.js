@@ -38,7 +38,7 @@ mykonos:()=>sea(-90,'#2fa3cf')+P('M-4 0v-66q120 -46 270 -34q90 4 150 -20v120z','
 };
 /* house styles for the shops: body(w,h) */
 const STY={stone:['#b9b3a8','#8a8c94'],timber:['#efe0c4','#b5493a'],brick:['#c98a63','#a8503c'],neo:['#f3c15e','#b5493a'],flat:['#f0dcc0','#d9cbb8'],pelion:['#ffffff','#8a8c94'],venet:['#f2b37a','#b5493a'],medieval:['#d6b27c','#a8503c'],cyc:['#ffffff','#ffffff'],cave:['#ffe9e0','#ffffff'],grey:['#c4bdb0','#b5493a']};
-function house(st,s,x=7){const name=s[G.lang],front=s.f,sig=s.c,gl=GLYPH[s.g],col=null;const[wa,ro]=STY[st],w=170,h=112;const c=col||wa;let o='';
+function house(st,s,x=7){const name=DCO&&DCO[0]||s[G.lang],front=s.f,sig=s.c,gl=GLYPH[s.g],col=null;const[wa,ro]=STY[st],w=170,h=112;const c=col||wa;let o='';
  if(st=='cave')o+=P(`M0 0v-70q0-46 85-46t85 46v70z`,c)+P('M108 -108a26 26 0 0 1 52 0z','#2f74c9');
  else if(st=='cyc')o+=R(0,-h,w,h,c,7)+R(110,-h-26,52,28,c,5)+L('M116 -86h40','#e4e8ee',3);
  else{o+=R(0,-h,w,h,c);
@@ -60,7 +60,7 @@ function house(st,s,x=7){const name=s[G.lang],front=s.f,sig=s.c,gl=GLYPH[s.g],co
   goods:()=>R(12,-60,96,46,'#ffe9c4',3)+[0,1,2].map(i=>G_(29+i*31,-34,gl(),.92)).join('')+R(8,-14,104,14,'#a5703f',2)}[front];
  o+=F()+R(120,-58,36,58,mix(sig,'#2b1a2e',.35),2)+R(126,-50,24,18,'#ffe09a',1,1.6)+(front=='club'||front=='room'?'':awn(8,-80,106,sig,'#fff6e2',8,16));
  const sw=Math.min(164,name.length*10.500+22);o+=L('M166 -96h16',INK,3)+L('M181 -96v6',INK,2)+C(181,-76,15,'#fff6e2',2.2)+G_(181,-76,gl(),.92);
- const sh=SHD;SHD=0;const sg=R(85-sw/2,-h-20,sw,27,N?'#ffe9a0':'#fff6e2',5);SHD=sh;return G_(x%2?17:3,0,glow(80,-40,120,70)+o+sg+T(85,-h,name,Math.min(20,(sw-12)/name.length*2.15),INK))}
+ const sh=SHD;SHD=0;const sg=R(85-sw/2,-h-20,sw,27,N?'#ffe9a0':'#fff6e2',5);SHD=sh;return G_(x%2?17:3,0,glow(80,-40,120,70)+o+sg+T(85,-h,DCO&&DCO[0]?dcOut():name,Math.min(20,(sw-12)/name.length*(DCO&&DCO[0]?1.72:2.15)),INK))}
 
 const LSC={meteora:.82,olympos:.86,patmos:.92,papigo:.94,thess:.94};
 /* A landscape as one picture file, so the phone draws it once. sky: 1 = with its own sky. */
