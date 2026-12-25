@@ -1,5 +1,5 @@
-**Ελληνικά:** Η παρέα ζωντάνεψε! Κέρνα έναν φίλο τη μέρα, δες τους να περνάνε από τον δρόμο σου, φτιάξε τη φιγούρα σου, κάνε επίσκεψη στα μαγαζιά τους και σύγκρινε ποιος προηγείται.
+**Ελληνικά:** Κέρνα τους φίλους σου με ένα πάτημα, από το πιτόγυρο-δώρο δίπλα στο όνομά τους. Και σε κάθε ενημέρωση βλέπεις τι νέο έχει.
 
-**English:** Your crew comes to life! Treat a friend every day, watch them walk down your street, make your own figure, visit their shops and compare who is ahead.
+**English:** Treat your friends with one tap on the gift-wrapped gyros next to their name. And every update now shows you what is new.
 
 The game updates itself from 0.9.2 on; older versions install this one by hand (or from Agora) once. Android 8 or newer.

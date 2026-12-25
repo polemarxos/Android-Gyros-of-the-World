@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.1.6",
+    "date": "2026-12-25",
+    "changes": [
+      "Treat a friend straight from the crew list: tap the gift-wrapped gyros next to their name.",
+      "The update window shows what is new in every version you missed, also while it downloads.",
+      "Your own line in the crew list now shows your earnings of this moment."
+    ],
+    "changes_el": [
+      "Κέρνα έναν φίλο κατευθείαν από την παρέα: πάτα το πιτόγυρο-δώρο δίπλα στο όνομά του.",
+      "Το παράθυρο της ενημέρωσης δείχνει τι νέο έχει κάθε έκδοση που έχασες, και όσο κατεβαίνει.",
+      "Η δική σου γραμμή στην παρέα δείχνει τα κέρδη που έχεις αυτή τη στιγμή."
+    ]
+  },
+  {
     "version": "1.1.5",
     "date": "2026-12-24",
     "changes": [
