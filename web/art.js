@@ -22,10 +22,15 @@ const dcName=s=>typeof s=='string'?s.replace(/[^\p{L}\p{N} &'’.\-!]/gu,'').rep
 const dcOk=l=>(Array.isArray(l)?l:[]).slice(0,8).map(d=>{if(!Array.isArray(d))return null;const n=dcName(d[0]),c=Number.isInteger(d[1])&&d[1]>0&&d[1]<DCOL.length?d[1]:0,o=Number.isInteger(d[2])&&d[2]>0&&d[2]<4?d[2]:0;return n||c||o?[n,c,o]:null});
 /* a name of any length in a sign w wide */
 const fit=(sz,w)=>DCO&&DCO[0]?Math.min(sz,w/DCO[0].length*1.7):sz,signW=(w,max)=>DCO&&DCO[0]?Math.max(w,Math.min(max,DCO[0].length*11+16)):w;
-const ORN=[,()=>`<path d="M6 -100Q106 -78 206 -100" fill="none" stroke="${INK}" stroke-width="1.8"/>`+[...Array(9)].map((_,i)=>{const t=(i+.5)/9,x=6+200*t,y=-96+44*t*(1-t);return glow(x,y,13,13)+C(x,y,3.6,['#ffd34d','#e8443a','#4fb865','#5b8bd0'][i%4],1.3)}).join(''),
- ()=>`<path d="M8 -96Q106 -80 204 -96" fill="none" stroke="${INK}" stroke-width="1.8"/>`+[...Array(8)].map((_,i)=>{const t=(i+.5)/8,x=8+196*t,y=-96+32*t*(1-t);return P(`M${x-6} ${y}h12l-6 11z`,S(i%2?'#3477c6':'#ffffff'),1.4)}).join(''),
- ()=>[14,198].map(x=>G_(x,0,P('M-8 0l-2-13h20l-2 13z',S('#c4553a'),1.6)+C(-5,-18,5,S('#4fa845'),1.3)+C(5,-18,5,S('#4fa845'),1.3)+C(0,-23,5.5,S('#67b556'),1.3)+C(-4,-21,2,S('#ff5fa2'),.8)+C(5,-20,2,S('#ff5fa2'),.8)+C(1,-26,2,S('#ff5fa2'),.8))).join('')];
-const shopArt=(a,i,d)=>{if(!d)return placeShop(a,i);DCO=d;try{const v=!a&&!i;return placeShop(a,i)+(d[2]?G_(v?26:0,v?6:0,ORN[d[2]](),v?.62:1):'')}finally{DCO=null}},hasAwn=(a,i)=>a?!['club','room'].includes(AREAS[a].shops[i].f):[0,1,6].includes(i);
+/* Where an ornament goes, for each shop of Papingo and for the houses: l = the points the string is tied to (on the wall, the eaves or the edge of the awning), s = how much it hangs, p = where pots stand, clear of people and doors. */
+const SPOT=[{l:[[27,-91],[149,-91]],s:3,p:[80,122]},{l:[[9,-89],[203,-89]],s:2,p:[139,196]},{l:[[8,-94],[106,-125],[204,-94]],s:0,p:[12,93]},{l:[[10,-106],[122,-106]],s:7,p:[28,60]},{l:[[72,-102],[203,-102]],s:4,p:[134,157]},{l:[[10,-105],[202,-105]],s:7,p:[12,197]},{l:[[18,-119],[194,-119]],s:3,p:[25,44]},{l:[[10,-102],[202,-102]],s:2,p:[143,199]}];
+const spotOf=(a,i)=>{if(!a)return SPOT[i];const A=AREAS[a],x=i%2?3:17,cave=A.st[i%A.st.length]=='cave',y=cave?-92:-101,m=cave?10:3;return{l:[[x+m,y],[x+170-m,y]],s:cave?3:6,p:{room:[x+60,x+164],club:[x+7,x+164],cafe:[x+6,x+164]}[A.shops[i].f]||[x+112,x+164]}};
+/* the string from point to point and what hangs on it, evenly spaced */
+const hang=(sp,step,put)=>{let o='',k=0;for(let j=1;j<sp.l.length;j++){const[x0,y0]=sp.l[j-1],[x1,y1]=sp.l[j],n=Math.max(2,Math.round((x1-x0)/step));o+=L(`M${x0} ${y0}Q${(x0+x1)/2} ${(y0+y1)/2+sp.s*2} ${x1} ${y1}`,INK,1.6);for(let i=0;i<n;i++){const t=(i+.5)/n;o+=put(x0+(x1-x0)*t,y0+(y1-y0)*t+sp.s*4*t*(1-t),k++)}}return o};
+const ORN=[,sp=>hang(sp,19,(x,y,i)=>glow(x,y+3,11,11)+C(x,y+3,3.1,['#ffd34d','#e8443a','#4fb865','#5b8bd0'][i%4],1.2)),
+ sp=>hang(sp,17,(x,y,i)=>P(`M${x-5.500} ${y}h11l-5.500 9.500z`,S(i%2?'#3477c6':'#ffffff'),1.3)),
+ sp=>sp.p.map(x=>G_(x,0,P('M-8 0l-2-13h20l-2 13z',S('#c4553a'),1.6)+C(-5,-18,5,S('#4fa845'),1.3)+C(5,-18,5,S('#4fa845'),1.3)+C(0,-23,5.5,S('#67b556'),1.3)+C(-4,-21,2,S('#ff5fa2'),.8)+C(5,-20,2,S('#ff5fa2'),.8)+C(1,-26,2,S('#ff5fa2'),.8),.85)).join('')];
+const shopArt=(a,i,d)=>{if(!d)return placeShop(a,i);DCO=d;try{return placeShop(a,i)+(d[2]?ORN[d[2]](spotOf(a,i)):'')}finally{DCO=null}},hasAwn=(a,i)=>a?!['club','room'].includes(AREAS[a].shops[i].f):[0,1,6].includes(i);
 const awn=(x,y,w,a,b,n=9,h=20)=>{if(DCO&&DCO[1]){a=DCOL[DCO[1]];b='#fff6e2'}let o='',s=w/n;for(let i=0;i<n;i++)o+=P(`M${x+i*s} ${y}h${s}v${h-6}a${s/2} 6 0 0 1 ${-s} 0z`,S(i%2?b:a),1.8);return o};
 // people --------------------------------------------------
 function man(x,y,o={}){const sv=SHD;SHD=0;try{return man_(x,y,o)}finally{SHD=sv}}
