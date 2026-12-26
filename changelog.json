@@ -1,5 +1,23 @@
 [
   {
+    "version": "1.6.0",
+    "date": "2026-12-26",
+    "changes": [
+      "The family group chat: a phone on the street, with a new conversation every day",
+      "Pick one of three answers, and the family reacts differently to each",
+      "More than 6,000 messages in 425 conversations, some with a photo, never the same one twice",
+      "A conversation waits for your answer, and the old ones stay to read again",
+      "The help now says that the archive keeps every issue of the paper"
+    ],
+    "changes_el": [
+      "Η ομαδική της οικογένειας: ένα κινητό στον δρόμο, με καινούρια κουβέντα κάθε μέρα",
+      "Διαλέγεις μία από τρεις απαντήσεις και η οικογένεια αντιδρά διαφορετικά στην καθεμία",
+      "Πάνω από 6.000 μηνύματα σε 425 κουβέντες, μερικές με φωτογραφία, ποτέ η ίδια δύο φορές",
+      "Η κουβέντα περιμένει την απάντησή σου και οι παλιές μένουν για να τις ξαναδιαβάσεις",
+      "Η βοήθεια λέει πια ότι το αρχείο κρατάει όλα τα φύλλα της εφημερίδας"
+    ]
+  },
+  {
     "version": "1.5.1",
     "date": "2026-12-26",
     "changes": [

@@ -25,6 +25,7 @@
 - **Το τετράδιο του παππού** με 24 αληθινές τοπικές συνταγές
 - **Στολίζεις τα μαγαζιά** με όνομα, τέντα και 31 στολίδια, τα 24 από τους τόπους που τελειώνεις
 - **Εφημερίδα κάθε Κυριακή** με αστείες ειδήσεις, τα δικά σου νέα και τα νέα της παρέας, και αρχείο με όλα τα φύλλα
+- **Η ομαδική της οικογένειας**: κάθε μέρα μια καινούρια κουβέντα στο κινητό, πάνω από 6.000 μηνύματα, και απαντάς κι εσύ
 - **Μια οικογενειακή φωτογραφία** από κάθε τόπο, που μπορείς να στείλεις σε φίλους
 - **Παρέα με φίλους**: δοκιμάζεις το τυλιχτό τους και τους λες τη γνώμη σου, τους κάνεις φάρσες, κάθονται στο τραπέζι σου και βγαίνετε όλοι μια φωτογραφία
 - Κατάταξη με φίλους, έπαθλα, αποθήκευση στο cloud και ειδοποιήσεις που δεν έρχονται ποτέ νύχτα
@@ -49,6 +50,7 @@ A funny idle tycoon for Android about souvlaki, in Greek and English. Start with
 - **Grandpa's notebook** with 24 real local recipes
 - **Decorate your shops** with a name, an awning and 31 ornaments, 24 of them from the places you finish
 - **A newspaper every Sunday** with silly news, your own and your crew's, and an archive of every issue
+- **The family group chat**: a new conversation on the phone every day, more than 6,000 messages, and you answer too
 - **A family photo** from every place, ready to send to friends
 - **A crew of friends**: taste their wraps and tell them what you think, play pranks, have them at your table and take a photo all together
 - A ranking with friends, awards, cloud save, and notifications that never come at night
