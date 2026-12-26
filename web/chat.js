@@ -55,6 +55,11 @@ function btn(){const go=!!G.ch&&G.ch.l.length>0;B.hidden=GAME.st().tab!='hill'||
 B.onclick=()=>{GAME.SND.tap();show()};
 /* one conversation a day, the next in line */
 function tick(){if(document.hidden)return;if(ready()){if(!G.ch)G.ch={l:[],s:0};const q=last();if(G.ch.l.length<all().length&&(!q||q[2]>=0&&day(q[1])!=day(now())&&now()>q[1])){G.ch.l.push([G.ch.l.length,now(),-1]);G.ch.s=0;GAME.keep()}}btn()}
-setInterval(tick,1000);tick();
-window.CHAT={all,show,tick,btn,PHOTO,title,get last(){return last()}};
+/* what the phone says about the chat when the game is closed: tomorrow evening (a holiday speaks at 11:30, and there are always six hours between two), the first words of the next conversation, or of the one still not read; or what they are waiting an answer to */
+const note=t=>{if(!G.ch||!G.ch.l.length)return null;const q=last(),i=q[2]>=0?G.ch.l.length:q[0],c=all()[i];if(!c)return null;
+ const d=new Date(t+864e5);d.setHours(18+i%3,i*17%60,0,0);const a=c.open.filter(x=>!x.n),x=q[2]<0&&G.ch.s?a[a.length-1]:a[0];return[d.getTime(),nm(x.w)+' · '+title(),(x.p?TL('Φωτογραφία. ','Photo. '):'')+x.t[L1()]]};
+/* a tap on that notification opens the chat, once nothing else is on the screen */
+let want=0;const asked=()=>{const D=window.Droid;if(D&&D.wants&&D.wants()=='chat')want=1;if(want&&G.ch&&G.ch.l.length&&$('#modal').hidden&&!document.hidden){want=0;show()}};
+setInterval(()=>{tick();asked()},1000);tick();
+window.CHAT={all,show,tick,btn,note,PHOTO,title,get last(){return last()}};
 })();

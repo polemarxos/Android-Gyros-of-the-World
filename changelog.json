@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.6.1",
+    "date": "2026-12-26",
+    "changes": [
+      "A phone notification when the family has a new conversation, with who writes and the first words",
+      "A tap on it opens the group chat",
+      "It comes between 18:00 and 21:00, and never close to another one",
+      "Its own switch in Settings, so you can turn off only this one"
+    ],
+    "changes_el": [
+      "Ειδοποίηση στο κινητό όταν η οικογένεια έχει καινούρια κουβέντα, με το ποιος γράφει και τα πρώτα του λόγια",
+      "Με ένα πάτημα πάνω της ανοίγει η ομαδική",
+      "Έρχεται από τις 18:00 ως τις 21:00 και ποτέ κοντά σε άλλη",
+      "Δικός της διακόπτης στις Ρυθμίσεις, για να κλείνεις μόνο αυτή"
+    ]
+  },
+  {
     "version": "1.6.0",
     "date": "2026-12-26",
     "changes": [

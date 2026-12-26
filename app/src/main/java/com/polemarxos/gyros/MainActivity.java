@@ -29,6 +29,7 @@ import java.util.Collections;
 public class MainActivity extends Activity {
     static final String HOST = "appassets.androidplatform.net", HOME = "https://" + HOST + "/index.html";
     static volatile boolean front;
+    private volatile String go = "";      // what the tapped notification asks the page to open
     private WebView web;
     private FrameLayout root;
 
@@ -60,10 +61,14 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
         else root.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
         if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0, this::back);
+        if (state == null) asked(getIntent());
         Notes.channel(this);
         new Thread(() -> Updater.tidy(getApplicationContext())).start();
         open();
     }
+
+    private void asked(android.content.Intent in) { String s = in == null ? null : in.getStringExtra("go"); if (s != null && !s.isEmpty()) go = s; }
+    @Override protected void onNewIntent(android.content.Intent in) { super.onNewIntent(in); asked(in); }
 
     private void open() {
         web = new WebView(this);
@@ -128,6 +133,7 @@ public class MainActivity extends Activity {
 
     class Droid {
         @JavascriptInterface public void plan(String json) { Notes.plan(getApplicationContext(), json); }
+        @JavascriptInterface public String wants() { String s = MainActivity.this.go; MainActivity.this.go = ""; return s; }     // told once
         @JavascriptInterface public void askNotify() {
             runOnUiThread(() -> {
                 if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
