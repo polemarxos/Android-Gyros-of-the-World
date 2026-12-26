@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.5.0",
+    "date": "2026-12-26",
+    "changes": [
+      "Answer your friends: pick one of three cheeky answers to what they said about your wrap, and they will see it",
+      "News of the crew in the Sunday paper: the pranks, opinions and trips that really happened",
+      "An archive with every issue of the paper, to read whenever you like",
+      "Pranks stand above the buttons and are a little bigger, so nothing covers them"
+    ],
+    "changes_el": [
+      "Απάντησε στους φίλους σου: διάλεξε μία από τρεις αστείες απαντήσεις σε ό,τι είπαν για το τυλιχτό σου και θα τη δουν",
+      "Τα νέα της παρέας στην κυριακάτικη εφημερίδα: οι φάρσες, οι γνώμες και τα ταξίδια που έγιναν στ’ αλήθεια",
+      "Αρχείο με όλα τα φύλλα της εφημερίδας, για να τα διαβάζεις όποτε θέλεις",
+      "Οι φάρσες στέκονται πάνω από τα κουμπιά και είναι λίγο μεγαλύτερες, οπότε δεν τις σκεπάζει τίποτα"
+    ]
+  },
+  {
     "version": "1.4.0",
     "date": "2026-12-26",
     "changes": [

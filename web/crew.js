@@ -1,6 +1,7 @@
 /* Fun with the crew, never any earnings: taste a friend's wrap (tastes.js), leave a prank outside a friend's shop, the table on my pavement and a photo of everybody.
-   My card on the server carries what I did: te = what I thought of each friend's wrap [friend, time, line], pk = my pranks [friend, time, kind]. Friends find it there.
-   G.pal.sn = keys of what I have already seen or sent away. G.tu = lines of tastes.js already shown, so none comes twice. */
+   My card on the server carries what I did: te = what I thought of each friend's wrap [friend, time, line], pk = my pranks [friend, time, kind],
+   re = my answers to their opinions [friend, time of the opinion, line of replies.js]. Friends find it there.
+   G.pal.sn = keys of what I have already seen or sent away. G.tu, G.ru = lines of tastes.js and replies.js already shown, so none comes twice. */
 'use strict';
 (()=>{
 const CR=PALS.crew;window.CREW={on:()=>false,tasted:()=>'',fresh:()=>false,street(){},seen(){}};if(!CR)return;
@@ -9,7 +10,7 @@ const others=()=>G.pal?CR.L.filter(x=>x.i!=G.pal.i):[],me=()=>G.pal?CR.me():null
 const fits=(l,o)=>!l.k||l.k.split(' ').some(k=>spHas(o,k)),fig=(f,o)=>man(0,0,{...FIG.look(f),...o});
 /* sends my card; if that fails, what I did is taken back */
 async function send(undo){for(let n=0;CR.busy()&&n<60;n++)await new Promise(f=>setTimeout(f,250));try{await CR.sync();GAME.keep();return 1}catch(e){undo();toast(CR.say(e));return 0}}
-const saw=k=>{const all=new Set(others().flatMap(x=>[...x.te,...x.pk].map(g=>x.i+g[1])));G.pal.sn=[...G.pal.sn.filter(z=>all.has(z)&&z!=k),k].slice(-160)};
+const saw=k=>{const all=new Set(others().flatMap(x=>[...x.te,...x.pk].map(g=>x.i+g[1]).concat(x.re.map(g=>x.i+'7'+g[1]))));G.pal.sn=[...G.pal.sn.filter(z=>all.has(z)&&z!=k),k].slice(-160)};
 /* ---- 1. tasting ---- */
 const mine=x=>G.pal.te.find(g=>g[0]==x.i&&today(g[1]));
 /* one good line and one bad: the same two all day for the same friend */
@@ -21,8 +22,30 @@ function taste(x,back){const p=pair(x);modal(`<h2>${esc(nm(x.sp))}</h2>${wrap(x.
 /* what friends said about mine, newest first; a line about something no longer in the wrap is left out */
 const got=()=>!G.pal||!G.sp?[]:others().flatMap(x=>x.te.filter(g=>g[0]==G.pal.i&&TX[g[2]]&&fits(TX[g[2]],G.sp)).map(g=>({x,g}))).sort((a,b)=>b.g[1]-a.g[1]);
 const fresh=()=>got().some(({x,g})=>!G.pal.sn.includes(x.i+g[1]));
-const tasted=()=>{const l=got();return l.length?`<h3>${TL('Τι είπαν οι φίλοι','What your friends said')}</h3>${l.slice(0,6).map(({x,g},k)=>`<div class="say9"><div class="face">${CR.pic(x,'op'+k)}</div><span><b>${esc(x.n)}<i class="op">${FACE(TX[g[2]].g)}</i></b>${esc(TX[g[2]].t[TL(0,1)])}</span></div>`).join('')}`:''};
-const seen=()=>{if(!fresh())return;got().forEach(({x,g})=>saw(x.i+g[1]));GAME.keep();window.SPEC&&SPEC.btn()};
+/* in quotation marks; those inside become the other kind */
+const quo=t=>TL('«'+t.replace(/«/g,'“').replace(/»/g,'”')+'»','“'+t.replace(/“/g,'‘').replace(/”/g,'’')+'”');
+/* ---- answers ---- */
+const RX=REPLIES.split('\n').map(l=>({g:l[0]=='+',t:l.slice(1).split('|')})),mineTo=(x,g)=>G.pal.re.find(r=>r[0]==x.i&&r[1]==g[1]&&RX[r[2]]);
+const said=(x,k,t,extra='',who=x.n)=>`<div class="say9"><div class="face">${CR.pic(x,k)}</div><span><b>${esc(who)}<i class="op">${FACE(TX[t].g)}</i></b>${esc(TX[t].t[TL(0,1)])}${extra}</span></div>`;
+/* three answers that fit, the same three until one is picked */
+function three(x,g){let h=11;for(const c of x.i+g[1])h=(h*31+c.charCodeAt(0))>>>0;const all=RX.map((_,i)=>i).filter(i=>RX[i].g==TX[g[2]].g),l=all.filter(i=>!G.ru.includes(i)),use=l.length>2?[...l]:all,out=[];while(out.length<3){h=(h*1103515245+12345)>>>0;out.push(use.splice((h>>>8)%use.length,1)[0])}return out}
+function answer(k){const o=got()[k];if(!o||mineTo(o.x,o.g))return;const {x,g}=o,p=three(x,g),back=()=>SPEC.look();modal(`<h2>${TL('Τι θα απαντήσεις;','What will you answer?')}</h2>${said(x,'an',g[2])}${p.map(n=>`<button class="opn re" data-o="${n}">${esc(RX[n].t[TL(0,1)])}</button>`).join('')}${mbtn('x',TL('Πίσω','Back'),'w')}`,b=>{on(b,{x:back});b.querySelectorAll('[data-o]').forEach(e=>e.onclick=async()=>{const was=G.pal.re;b.querySelectorAll('button').forEach(z=>z.disabled=true);GAME.SND.tap();G.pal.re=[...was.filter(r=>r[0]!=x.i),[x.i,g[1],+e.dataset.o]].slice(-19);if(await send(()=>{if(G.pal)G.pal.re=was})){for(const n of p)if(!G.ru.includes(n))G.ru.push(n);if(RX.filter((r,i)=>r.g==TX[g[2]].g&&!G.ru.includes(i)).length<3)G.ru=G.ru.filter(i=>RX[i].g!=TX[g[2]].g);GAME.keep();GAME.SND.hire();toast(TL('Το έστειλες: ','Sent to: ')+x.n)}if(b.isConnected&&!$('#modal').hidden)back()})})}
+/* an answer to something I said, shown once */
+const heard=()=>!G.pal?null:others().flatMap(x=>x.re.filter(r=>r[0]==G.pal.i&&RX[r[2]]&&!G.pal.sn.includes(x.i+'7'+r[1])).map(r=>({x,r,g:G.pal.te.find(g=>g[0]==x.i&&g[1]==r[1]&&TX[g[2]])}))).find(o=>o.g)||null;
+function reply(){const o=heard();if(!o)return 0;const {x,r,g}=o,m=me(),again=x.sp&&x.h&&!mine(x);saw(x.i+'7'+r[1]);GAME.keep();GAME.SND.bell();modal(`<h2>${TL('Σου απάντησαν!','You got an answer!')}</h2>${said(m,'rp',g[2],'',TL('Εσύ είπες','You said'))}<div class="spw rpl"><p>${esc(quo(RX[r[2]].t[TL(0,1)]))}</p><svg viewBox="-70 -78 140 82" aria-hidden="true">${fig(x.f,{arm:'wave'}).replace(/^/,'<g transform="translate(-24 0)">')}</g><g transform="translate(26 0) scale(-1 1)">${fig(m.f)}</g></svg></div><p>${TL('Από: ','From: ')}<b>${esc(x.n)}</b></p>${again?mbtn('v',TL('Πήγαινε να το ξαναδοκιμάσεις','Go and try it again')):''}${mbtn('x',TL('Κλείσιμο','Close'),again?'w':'')}`,b=>on(b,{x:shut,v:()=>CR.visit(x)}));return 1}
+/* ---- the crew in the Sunday paper: what really happened since the last one, [type, who, to whom, number, figure]; an empty name is me ---- */
+function week(since){const all=[...others(),me()].filter(Boolean),n=i=>i==G.pal.i?'':(all.find(x=>x.i==i)||{}).n,E=[];for(const x of all){for(const g of x.pk)if(g[1]>since&&PRK[g[2]]&&n(g[0])!=null)E.push([g[1],[0,n(x.i),n(g[0]),g[2],x.f]]);for(const g of x.te)if(g[1]>since&&TX[g[2]]&&n(g[0])!=null)E.push([g[1],[1,n(x.i),n(g[0]),g[2],x.f]]);if(x.i!=G.pal.i)for(const z of x.nw||[])if(z[0]=='a'&&z[2]>since)E.push([z[2],[2,x.n,'',z[1],x.f]])}
+ E.sort((a,b)=>b[0]-a[0]);const out=[];for(const e of E)if(out.length<2&&!out.some(o=>o[0]==e[1][0]))out.push(e[1]);for(const e of E)if(out.length<2&&!out.includes(e[1]))out.push(e[1]);return out.sort((a,b)=>a[0]-b[0])}
+const US=()=>TL('εμείς','us'),NOTE=[['Κανείς δεν ξέρει τίποτα. Η κατσίκα χόρτασε.','Nobody knows a thing. The goat is full.'],['Δύο τουρίστες ρώτησαν πού είναι η πισίνα.','Two tourists asked where the pool is.'],['Ακούστηκαν ήδη τρεις προσφορές.','Three offers are already in.'],['Σχηματίστηκε ουρά. Δεν το σχολιάζουμε.','A queue formed. We’re not commenting.'],['Τα περιστέρια το ενέκριναν ομόφωνα.','The pigeons approved it unanimously.'],['Βρέθηκαν τέσσερα αυγά και καμία εξήγηση.','Four eggs were found and no explanation.'],['Λείπει μία κάλτσα. Οι έρευνες συνεχίζονται.','One sock is missing. The search goes on.'],['Η μασκότ ζητάει ρεπό τις Κυριακές.','The mascot wants Sundays off.']],
+ GOOD=[['Ο μάγειρας ζήτησε να το δει γραπτώς.','The cook asked to see it in writing.'],['Η σχάρα έλαμψε από περηφάνια.','The grill glowed with pride.'],['Η τιμή ανέβηκε δέκα λεπτά. Τυχαίο.','The price went up ten cents. Pure chance.']],BAD=[['Ο μάγειρας κλειδώθηκε στο ψυγείο.','The cook locked himself in the fridge.'],['Το τυλιχτό δεν έκανε δηλώσεις.','The wrap declined to comment.'],['Ζητήθηκε νερό και λίγη ευγένεια.','Water was requested, and some manners.']],
+ GONE=[['Ήδη ρωτάει πού έχει καλό κρεμμύδι.','Already asking where to find good onions.'],['Οι ντόπιοι έκρυψαν το τζατζίκι.','The locals have hidden the tzatziki.'],['Ζητείται επειγόντως ψήστης.','A cook is urgently wanted.']];
+/* one item as [title, text] */
+const item=([k,a,b,v],i)=>{const L=TL(0,1),A=a||US(),B=b||US();return k==0?[TL('Φάρσα: ','Prank: ')+PRK[v].n[L].toLowerCase(),TL(`Θύμα: ${B}. Δράστης: ${A}. `,`Victim: ${B}. Culprit: ${A}. `)+NOTE[v][L]]:k==1?[quo(TX[v].t[L]),TL(`Το είπε: ${A}. Το μαγείρεψε: ${B}. `,`Said by: ${A}. Cooked by: ${B}. `)+(TX[v].g?GOOD:BAD)[(v+i)%3][L]]:[TL('Άφιξη: ','Arrival: ')+pn(v),`${A}. `+GONE[(v+i)%3][L]]};
+/* its little picture, 92 by 74 */
+const snap=([k,a,b,v,f])=>`<rect width="92" height="74" fill="#cfe3e0"/>`+(k==0?G_(30,72,PRK[v].d(f),.95)+G_(76,72,fig(f),.72):k==1?G_(32,52,pita(),1.35)+G_(70,72,fig(f,{arm:'wave'}),.95):G_(28,72,R(-14,-24,28,24,'#8a4fb0',3,2)+R(-6,-30,12,6,'none',2,2)+L('M-14 -12h28','#fff6e2',1.6),1)+G_(66,72,fig(f,{arm:'wave'}),.95));
+const itemsOk=l=>(Array.isArray(l)?l:[]).filter(z=>Array.isArray(z)&&[0,1,2].includes(z[0])&&typeof z[1]=='string'&&typeof z[2]=='string'&&Number.isInteger(z[3])&&z[3]>=0&&(z[0]==0?PRK[z[3]]:z[0]==1?TX[z[3]]:z[3]<AREAS_N)&&FIG.ok(z[4]));
+const tasted=()=>{const l=got();return l.length?`<h3>${TL('Τι είπαν οι φίλοι','What your friends said')}</h3>${l.slice(0,6).map(({x,g},k)=>{const r=mineTo(x,g);return said(x,'op'+k,g[2],r?`<em class="myr"><b>${TL('Εσύ: ','You: ')}</b>${esc(RX[r[2]].t[TL(0,1)])}</em>`:`<button class="rbt" data-re="${k}">${TL('Απάντησε','Answer')}</button>`)}).join('')}`:''};
+const seen=b=>{b&&b.querySelectorAll('[data-re]').forEach(e=>e.onclick=()=>{GAME.SND.tap();answer(+e.dataset.re)});if(!fresh())return;got().forEach(({x,g})=>saw(x.i+g[1]));GAME.keep();window.SPEC&&SPEC.btn()};
 /* ---- 2. pranks: each stands on 0,0, about 56 wide and 62 high ---- */
 const gold=f=>{const o=FIG.look(f.slice(0,2)+'0'+f.slice(3,7));return man(0,0,{...o,hair:'#c98f12',skin:'#ffd34d',shirt:'#eab526',capc:'#c98f12',pants:'#d9a21a',arm:'wave'})};
 const PRK=[
@@ -61,8 +84,8 @@ const btns=x=>`${x.sp?mbtn('ta',mine(x)?TL('Το δοκίμασες','You tried 
 const acts=(x,back)=>({ta:()=>mine(x)?toast(TL('Το δοκίμασες σήμερα. Αύριο πάλι!','You tried it today. Again tomorrow!')):taste(x,back),pr:()=>sent()?toast(TL('Μία φάρσα τη μέρα. Αύριο πάλι!','One prank a day. Again tomorrow!')):prank(x,back)});
 const left=x=>{const g=here(x);return g?G_(62,82,PRK[g[2]].d(G.pal.f),1.05):''};
 /* tells me once about each new thing */
-const told=new Set,high=t=>{toast(t);if(GAME.st().tab=='hill')$('#toast').style.bottom='330px'};function news(){if(!G.pal||!GAME.free())return;const need=isOn()?1:0;if(need!=($('#fam').parentElement.offsetHeight>300?1:0)){const w=$('#hillwrap'),y=w.scrollHeight-w.scrollTop;GAME.build();w.scrollTop=w.scrollHeight-y}street();
+const told=new Set,high=t=>{toast(t);if(GAME.st().tab=='hill')$('#toast').style.bottom='366px'};function news(){if(!G.pal||!GAME.free())return;const need=isOn()?1:0;if(need!=($('#fam').parentElement.offsetHeight>300?1:0)){const w=$('#hillwrap'),y=w.scrollHeight-w.scrollTop;GAME.build();w.scrollTop=w.scrollHeight-y}street();
  const m=mess();if(m&&!told.has(m.x.i+m.g[1])){told.add(m.x.i+m.g[1]);return high(TL('Κάποιος άφησε κάτι έξω από το μαγαζί σου!','Someone left something outside your shop!'))}
- const o=got().filter(({x,g})=>!G.pal.sn.includes(x.i+g[1])&&!told.has(x.i+g[1]));if(o.length){o.forEach(({x,g})=>told.add(x.i+g[1]));high(o.length>1?TL('Νέες γνώμες για τη σπεσιαλιτέ σου: ','New opinions of your speciality: ')+o.length:TL('Δοκίμασε τη σπεσιαλιτέ σου: ','Tried your speciality: ')+o[0].x.n);window.SPEC&&SPEC.btn()}}
-window.CREW={on:isOn,tasted,fresh,street,seen,btns,acts,left,photo,PRK,TX,table,pair,mess,got,news,sitting,found};setInterval(news,3000);setTimeout(news,300);
+ if(GAME.st().tab=='hill'&&reply())return;const o=got().filter(({x,g})=>!G.pal.sn.includes(x.i+g[1])&&!told.has(x.i+g[1]));if(o.length){o.forEach(({x,g})=>told.add(x.i+g[1]));high(o.length>1?TL('Νέες γνώμες για τη σπεσιαλιτέ σου: ','New opinions of your speciality: ')+o.length:TL('Δοκίμασε τη σπεσιαλιτέ σου: ','Tried your speciality: ')+o[0].x.n);window.SPEC&&SPEC.btn()}}
+window.CREW={week,item,snap,itemsOk,heard,reply,answer,RX,three,on:isOn,tasted,fresh,street,seen,btns,acts,left,photo,PRK,TX,table,pair,mess,got,news,sitting,found};setInterval(news,3000);setTimeout(news,300);
 })();

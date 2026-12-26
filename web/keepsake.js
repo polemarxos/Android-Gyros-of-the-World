@@ -1,7 +1,9 @@
 /* Reads the photographs and the newspapers of a save, and leaves out whatever is not right. */
 'use strict';
 const kInt=(x,m)=>Number.isInteger(x)&&x>=0&&x<=m?x:0,kNum=(x,m)=>typeof x=='number'&&isFinite(x)&&x>=0?Math.min(x,m):0;
+/* the most newspapers a save keeps: about four years */
+const PMAX=300;
 const photosOk=(l,n)=>(Array.isArray(l)?l:[]).slice(0,n).map(x=>x&&typeof x=='object'?{d:dcOk([x.d])[0],t:kNum(x.t,9e15),n:kInt(x.n,99999),e:kNum(x.e,BIG),m:kInt(x.m,10),r:kInt(x.r,9999),q:kInt(x.q,99999)}:null);
 const paperOk=o=>{if(!o||typeof o!='object'||!Array.isArray(o.l)||!Array.isArray(o.b))return null;const s=x=>typeof x=='string'?x.slice(0,14):'';
  return{n:kInt(o.n,99999),w:kInt(o.w,99999),a:kInt(o.a,AREAS_N-1),u:o.u?1:0,b:[0,1,2,3,4,5].map(i=>kNum(o.b[i],BIG)),
-  l:o.l.filter(x=>x&&typeof x=='object'&&x.t>0).slice(-8).map(x=>({n:kInt(x.n,99999),t:kNum(x.t,9e15),x:x.x?1:0,h:kInt(x.h,PAPER.st.length-1),a:kInt(x.a,AREAS_N-1),i:kInt(x.i,7),d:dcOk([x.d])[0],e:kNum(x.e,BIG),k:kInt(x.k,3),b:kInt(x.b,7),v:kNum(x.v,1e9),p:s(x.p),r:Number.isInteger(x.r)&&x.r>=0&&x.r<RVT.split('\n').length*4608&&Math.floor(x.r/4)%6?x.r:-1,w:kInt(x.w,PAPER.we.length-1),q:kInt(x.q,PAPER.ad.length-1),m:kInt(x.m,99)}))}};
+  l:o.l.filter(x=>x&&typeof x=='object'&&x.t>0).slice(-PMAX).map(x=>({n:kInt(x.n,99999),t:kNum(x.t,9e15),x:x.x?1:0,h:kInt(x.h,PAPER.st.length-1),a:kInt(x.a,AREAS_N-1),i:kInt(x.i,7),d:dcOk([x.d])[0],e:kNum(x.e,BIG),k:kInt(x.k,3),b:kInt(x.b,7),v:kNum(x.v,1e9),p:s(x.p),r:Number.isInteger(x.r)&&x.r>=0&&x.r<RVT.split('\n').length*4608&&Math.floor(x.r/4)%6?x.r:-1,w:kInt(x.w,PAPER.we.length-1),q:kInt(x.q,PAPER.ad.length-1),m:kInt(x.m,99),...(Array.isArray(x.c)&&x.c.length?{c:x.c.slice(0,2).filter(z=>Array.isArray(z)&&z.length==5).map(z=>[kInt(z[0],2),s(z[1]),s(z[2]),kInt(z[3],1e5),typeof z[4]=='string'?z[4].slice(0,10):''])}:{})})),c:kNum(o.c,9e15)}};
