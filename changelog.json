@@ -1,5 +1,17 @@
 [
   {
+    "version": "1.6.2",
+    "date": "2026-12-26",
+    "changes": [
+      "A choice in Settings: the bars of the shops show earnings per round or per second",
+      "Per second is the same amount you see in the window of Ilias"
+    ],
+    "changes_el": [
+      "Επιλογή στις Ρυθμίσεις: οι μπάρες των μαγαζιών δείχνουν τα κέρδη ανά γύρο ή ανά δευτερόλεπτο",
+      "Το ποσό ανά δευτερόλεπτο είναι το ίδιο που βλέπεις στο παράθυρο του Ηλία"
+    ]
+  },
+  {
     "version": "1.6.1",
     "date": "2026-12-26",
     "changes": [
