@@ -1,5 +1,5 @@
-/* The player's own wrap: what can go in, how it looks, what each place likes and what the family says. The windows are in menu.js.
-   G.sp: n name, p pita, m meat, s sauce, x up to three extras, c how often it was asked for, a the place where the board was last opened. */
+/* The player's own wrap: what can go in, how it looks and what the family says. The windows are in menu.js.
+   G.sp: n name, p pita, m meat, s sauce, x up to three extras, c how often it was asked for. It is only for show: friends see it when they visit, it earns nothing. */
 'use strict';
 const SPI={
 p:[['Απλή','Plain'],['Ολικής','Brown'],['Λαδόπιτα','Oily'],['Κυπριακή','Cypriot']],
@@ -22,35 +22,8 @@ const SPLIM={p:4,m:8,s:8,x:12};
 /* the wrap itself, the size of pita() in art.js */
 const spWrap=o=>{const X=[[-7,-12,.56],[6.5,-12.5,.56],[9.5,-6.5,.46]],c=SCOL[o.s];return P('M-13 -9 q13-13 26 0 L4 22 q-4 4-8 0z',PCOL[o.p],2)+(o.p==1?C(-7,-2,.8,'#7a4f28',0)+C(6,0,.8,'#7a4f28',0)+C(0,2,.8,'#7a4f28',0):'')+o.x.map((k,i)=>G_(X[i][0],X[i][1],SPD.x[k](),X[i][2])).join('')+G_(-.5,-8,SPD.m[o.m](),.66)+P('M-11 -5q4 2 7 1t6-1 9-2q1 2-1 3-2 0-2 3-1 3-2.500 0 0-2-2.500-2-2 0-2 1.500-1 2-2.200 0-1-1-2.800-.5l-.6 4.500q-1.200 2-2.300 0l-.6-4.500q-3 0-4.500-3z',c,1.5)+(o.s==0?L('M-7 -2.500l1.500 .8M0 -2.800l1.500 -.6M5 -4l1.500 .5','#4fa845',1.1):'')+P('M-9 3 L10 1 4 22 q-4 4-8 0z','#fff6e2',1.6)+L('M-5 9l10-1M-3 15l7-1','#3a7bd0',1.5)};
 GLYPH.spec=()=>G_(0,-3,G.sp?spWrap(G.sp):pita(),.62);
-const spOk=o=>{if(!o||typeof o!='object')return null;const i=k=>Number.isInteger(o[k])&&o[k]>=0&&o[k]<SPLIM[k]?o[k]:0;return{n:dcName(o.n),p:i('p'),m:i('m'),s:i('s'),x:[...new Set((Array.isArray(o.x)?o.x:[]).filter(k=>Number.isInteger(k)&&k>=0&&k<SPLIM.x))].slice(0,3),c:typeof o.c=='number'&&o.c>0&&isFinite(o.c)?Math.min(o.c,1e12):0,a:Number.isInteger(o.a)&&o.a>=0&&o.a<AREAS_N?o.a:0}};
-/* What each place likes: two are said, the third is a riddle. One of them brings +5% earnings, two +12%, all three +20%. */
-const TASTE=[
-['m0 x2 x0','Βουνό και κρύο: θέλουν χοιρινό και πολύ κρεμμύδι. Το τρίτο είναι κίτρινο, τραγανό και τελειώνει πρώτο.','Mountain and cold: they want pork and plenty of onion. The third is yellow, crisp and always the first to go.'],
-['x3 x5 s1','Φέτα και πιπεριά. Και αυτό που στραγγίζει όσο μια βόλτα στη λίμνη.','Feta and pepper. And the thing you strain for as long as a trip round the lake.'],
-['x9 m3 p1','Τυρί που τρίβεται και λουκάνικο. Η πίτα, σκούρα σαν ψωμί του βουνού.','Grated hard cheese and sausage. The pita, dark like mountain bread.'],
-['m3 x5 s2','Λουκάνικο και πιπεριά. Από πάνω κάτι κίτρινο που ανεβαίνει στη μύτη.','Sausage and pepper. On top, something yellow that goes up your nose.'],
-['m6 x2 x10','Μανιτάρια από το δάσος και κρεμμύδι. Και λίγο από αυτό που τρίβεις στα δάχτυλα.','Mushrooms from the forest and onion. And a little of what you rub between your fingers.'],
-['x6 x5 s0','Δροσερά πράγματα: αγγούρι και πιπεριά. Η σάλτσα έχει μέσα κι άλλο αγγούρι.','Cool things: cucumber and pepper. The sauce has more cucumber in it.'],
-['m2 x11 s4','Κεμπάπ και μελιτζάνα. Η σάλτσα, να βγαίνει καπνός από τα αυτιά.','Kebab and aubergine. The sauce should bring smoke out of your ears.'],
-['m7 x10 s7','Χταπόδι και ρίγανη. Από πάνω κάτι ξινό, με τον χρυσό του φίλο.','Octopus and oregano. On top, something sour with its golden friend.'],
-['m0 x0 s2','Χοιρινό και πατάτες, πολλές. Και κάτι κίτρινο που στην Αθήνα το συζητάνε.','Pork and fries, lots of them. And something yellow they argue about in Athens.'],
-['m4 x3 s5','Αρνί και φέτα, όπως στους θεούς. Από πάνω νέκταρ. Ρώτα τις μέλισσες.','Lamb and feta, as served to the gods. On top, nectar. Ask the bees.'],
-['m3 x5 s3','Λουκάνικο και πιπεριά, σαν σπετζοφάι. Το τρίτο λερώνει πουκάμισα.','Sausage and pepper, like spetzofai. The third one ruins shirts.'],
-['m4 x9 p2','Αρνί και τυρί που λιώνει. Η πίτα, να γυαλίζουν τα δάχτυλα.','Lamb and melting cheese. The pita should make your fingers shine.'],
-['m1 x0 s6','Κοτόπουλο και πατάτες, για αντοχή στον χορό. Η σάλτσα είναι τυρί που ντύθηκε σάλτσα.','Chicken and fries, to keep dancing. The sauce is cheese dressed up as a sauce.'],
-['m0 x7 p2','Χοιρινό και ελιές, τι άλλο. Και η πίτα να έχει κολυμπήσει.','Pork and olives, what else. And the pita should have been for a swim.'],
-['x3 x10 s7','Φέτα και ρίγανη, απλά πράγματα. Από πάνω δύο που κάνουν τη σαλάτα σαλάτα.','Feta and oregano, simple things. On top, the two that make a salad a salad.'],
-['m1 x4 s5','Κοτόπουλο και μαρούλι, ελαφριά για τα σκαλιά. Και λίγο γλυκό, για το κουράγιο.','Chicken and lettuce, light for the steps. And something sweet, for courage.'],
-['m2 x2 x1','Κεμπάπ και κρεμμύδι, όπως στο Μοναστηράκι. Το τρίτο είναι κόκκινο και υπάρχει σε κάθε χωριάτικη.','Kebab and onion, flea-market style. The third is red and lives in every Greek salad.'],
-['m7 x6 p3','Χταπόδι και αγγούρι. Η πίτα έρχεται από άλλο νησί, πολύ πιο μακριά.','Octopus and cucumber. The pita comes from another island, much further away.'],
-['m4 x9 s1','Αρνί και γραβιέρα. Και μην πεις τη λέξη τζατζίκι: εδώ το βάζουν άσπρο και σκέτο.','Lamb and graviera. And don’t say the word tzatziki: here they take it white and plain.'],
-['m5 x1 p3','Χαλούμι και ντομάτα. Η πίτα είναι αυτή που ανοίγει σαν τσέπη.','Halloumi and tomato. The pita is the one that opens like a pocket.'],
-['m6 x4 x3','Μανιτάρια και μαρούλι, ήσυχα πράγματα. Και κάτι άσπρο που δεν κάνει θόρυβο.','Mushrooms and lettuce, quiet things. And something white that makes no noise.'],
-['x1 x11 m5','Ντομάτα και μελιτζάνα από τη στάχτη του ηφαιστείου. Στη θέση του κρέατος, κάτι που τρίζει στα δόντια.','Tomato and aubergine from volcanic ash. In place of the meat, something that squeaks.'],
-['m7 x7 s4','Χταπόδι και ελιές. Και κάτι που καίει, να μην το πάρει ο αέρας.','Octopus and olives. And something that burns, so the wind won’t take it.'],
-['m1 x8 s6','Κοτόπουλο και αυγό, για μετά το πάρτι. Η σάλτσα, τυρί που έμεινε ξύπνιο ως το πρωί.','Chicken and egg, for after the party. The sauce is cheese that stayed up all night.']];
-const spHas=(o,k)=>k[0]=='x'?o.x.includes(+k.slice(1)):o[k[0]]==+k.slice(1),spHits=(o,a=G.area)=>TASTE[a][0].split(' ').filter(k=>spHas(o,k)).length;
-const spSum=()=>{SPB=G.sp?[0,.05,.12,.2][spHits(G.sp)]:0};
+const spOk=o=>{if(!o||typeof o!='object')return null;const i=k=>Number.isInteger(o[k])&&o[k]>=0&&o[k]<SPLIM[k]?o[k]:0;return{n:dcName(o.n),p:i('p'),m:i('m'),s:i('s'),x:[...new Set((Array.isArray(o.x)?o.x:[]).filter(k=>Number.isInteger(k)&&k>=0&&k<SPLIM.x))].slice(0,3),c:typeof o.c=='number'&&o.c>0&&isFinite(o.c)?Math.min(o.c,1e12):0}};
+const spHas=(o,k)=>k[0]=='x'?o.x.includes(+k.slice(1)):o[k[0]]==+k.slice(1);
 /* What they say: [who, when it has one of these (nothing = any time), Greek, English]. 8 = Hara, 9 = Ilias. */
 const SPSAY=[
 [0,'','Το έφαγα. Πρέπει να το ξαναδοκιμάσω, για την επιστήμη.','I ate it. I must try it again, for science.'],[0,'x0','Έχει πατάτες. Δεν έχω άλλη ερώτηση.','It has fries. No further questions.'],[0,'m6 x4','Έχει πράσινα μέσα. Είναι ασφαλές;','There’s green stuff in it. Is it safe?'],[0,'','Τρώγεται με ένα χέρι. Το άλλο το χρειάζομαι.','You can eat it with one hand. I need the other one.'],[0,'s4','Έκαιγε και έπαιζα πιο γρήγορα. Πέρασα πίστα.','It was so hot I played faster. I beat the level.'],
