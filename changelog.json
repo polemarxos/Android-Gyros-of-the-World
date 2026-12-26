@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.5.1",
+    "date": "2026-12-26",
+    "changes": [
+      "Friends on the map sit on the name board of the place they are in, so you can tell at once where they are",
+      "The whole of Greece: one pin for each place, with a number when more friends are there",
+      "A prank you sent away no longer comes back after a lost connection",
+      "An answer always goes to the opinion you tapped"
+    ],
+    "changes_el": [
+      "Οι φίλοι στον χάρτη κάθονται πάνω στην ταμπέλα του τόπου τους, για να φαίνεται αμέσως πού είναι",
+      "Όλη η Ελλάδα: μία πινέζα για κάθε τόπο, με αριθμό όταν είναι εκεί περισσότεροι φίλοι",
+      "Μια φάρσα που έδιωξες δεν ξαναγυρίζει όταν χαθεί η σύνδεση",
+      "Η απάντηση πάει πάντα στη γνώμη που πάτησες"
+    ]
+  },
+  {
     "version": "1.5.0",
     "date": "2026-12-26",
     "changes": [
