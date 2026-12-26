@@ -1,5 +1,5 @@
-**Ελληνικά:** Αντίστροφη μέτρηση και πυροτεχνήματα για την αλλαγή του χρόνου, εφημερίδα κάθε Κυριακή, 28 καινούργια στολίδια για τα μαγαζιά και ένας τοίχος με οικογενειακές φωτογραφίες από κάθε τόπο.
+**Ελληνικά:** Πιο ομαλό σκρολάρισμα στον δρόμο και σε όλες τις σελίδες, και ο τοίχος με τις φωτογραφίες ανοίγει χωρίς να κολλάει.
 
-**English:** A countdown and fireworks for the New Year, a newspaper every Sunday, 28 new ornaments for the shops, and a wall of family photos from every place.
+**English:** Smoother scrolling on the street and on every page, and the wall of photos opens without getting stuck.
 
 The game updates itself from 0.9.2 on; older versions install this one by hand (or from Agora) once. Android 8 or newer.

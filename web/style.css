@@ -33,11 +33,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 .btn.w{background:#fff;color:var(--ink);-webkit-text-stroke:0;box-shadow:inset 0 -4px #d9c9b0}.btn.red{background:var(--red);box-shadow:inset 0 -4px #96211a}
 .lock{text-align:center;top:32px}.lock .sub{margin:2px 0 7px}
 #goal{position:absolute;left:14px;width:178px;background:var(--cream);border:2.2px solid var(--ink);border-radius:12px;text-align:center;font:900 18px/1.12 Num,sans-serif;padding:8px 10px;color:var(--red);min-height:44px;display:grid;place-content:center}
-.walk{position:absolute;width:0;height:0;pointer-events:none}.walk svg{position:absolute;left:-26px;top:-62px;width:52px;height:64px;overflow:visible}.walk svg g.b{animation:bob .36s ease-in-out infinite alternate}
+.walk{position:absolute;width:0;height:0;pointer-events:none}.walk svg{position:absolute;left:-26px;top:-62px;width:52px;height:64px;overflow:visible}.walk svg{animation:bob .36s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translateY(-2.6px)}}
 /* every floor, bar and walker has its own layer; otherwise each frame of a filling bar paints the whole street again and phones crawl */
 .ter,.bar i,.walk{will-change:transform}
-/* the moving parts of a drawing step together, 10 times a second: each step paints the whole floor again */
+/* Anything animated inside a drawing makes the phone lay out the page again on every frame. So on the street game.js moves these parts by itself (life), five times a second, only on floors in view and never while scrolling;
+   walkers bob as a whole, which costs nothing. Behind another page the street is not drawn at all. */
+#hillside .spit,#hillside .smk,#hillside .fire{animation:none}#app:not([data-tab=hill]) #hillside{content-visibility:hidden}#app:not([data-tab=hill]) #sky,#app:not([data-tab=hill]) #weather{display:none}
 .spit{animation:tw 1.2s steps(12) infinite alternate;transform-box:fill-box;transform-origin:50% 50%}@keyframes tw{from{transform:scaleX(1)}to{transform:scaleX(.9)}}
 .smk{animation:smk 2.4s steps(24) infinite}@keyframes smk{from{transform:translateY(8px)}to{transform:translateY(-14px);opacity:0}}
 .fire{animation:fire .4s steps(4) infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes fire{to{transform:scale(.92,1.12)}}
@@ -111,7 +113,7 @@ input,textarea{width:100%;border:2.2px solid var(--ink);border-radius:10px;backg
 #app[data-fx=flake] #weather i{width:6px;height:6px;opacity:.9}
 
 /* drawings nobody sees stand still: the other half of day and night, and floors off the screen */
-#app.night .d *,#app:not(.night) .n *,.off svg *,.off .bar i{animation:none!important}
+#app.night .d,#app:not(.night) .n,.off .bar i,.off .walk svg{animation:none!important}
 .box .pic.wide{width:150px;height:128px;background:#fff}
 
 /* people talking */
@@ -134,7 +136,7 @@ input,textarea{width:100%;border:2.2px solid var(--ink);border-radius:10px;backg
 /* Hara at the till and Ilias the electrician */
 #fam{position:absolute;left:0;top:96px;width:200px;height:120px}#till{position:absolute;left:8px;top:0;width:124px;height:104px}#ilias{position:absolute;left:134px;top:8px;width:62px;height:96px}#fam svg,.fixer svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
 #ilias>b{position:absolute;left:38px;top:0;width:22px;height:22px;border-radius:50%;background:var(--red);border:2.2px solid var(--ink);color:#fff;font:900 16px/18px Num,sans-serif;text-align:center}
-.fixer{position:absolute;top:50px;width:60px;height:94px;margin-left:-30px;pointer-events:none}.fixer .b{animation:bob .36s ease-in-out infinite alternate}
+.fixer{position:absolute;top:50px;width:60px;height:94px;margin-left:-30px;pointer-events:none}.fixer svg{animation:bob .36s ease-in-out infinite alternate}
 .volt{position:absolute;right:8px;top:-20px;background:var(--yel);border:2px solid var(--ink);border-radius:9px;font:900 14px/19px Num,sans-serif;padding:0 8px;white-space:pre}.volt.w{background:#cfe3f5}
 .els{grid-column:1/-1;margin-top:8px;font:800 15px/1.25 Num,sans-serif;color:#2c5f96}.btn.elb{justify-content:space-between}.box .meet{text-align:left}
 
@@ -194,7 +196,7 @@ input,textarea{width:100%;border:2.2px solid var(--ink);border-radius:10px;backg
 
 /* the wall of photographs */
 .seg.tabs{flex-wrap:nowrap;gap:5px}.seg.tabs button{flex:1 1 0;padding:4px 2px;font-size:15px;min-width:0}
-.wall{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;padding:18px 12px 22px;margin:10px 0;border:2.4px solid var(--ink);border-radius:14px;background:repeating-linear-gradient(90deg,#d9a878 0 38px,#d2a070 38px 40px)}.wall button{position:relative;display:block;padding:0;aspect-ratio:360/318;background:#fffdf6;box-shadow:2px 4px 0 #0003}.fot{display:block;width:100%}.fot *,.npg *{animation:none!important}.pin{position:absolute;top:-7px;left:50%;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:#e8443a;border:2px solid var(--ink)}
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;padding:18px 12px 22px;margin:10px 0;border:2.4px solid var(--ink);border-radius:14px;background:repeating-linear-gradient(90deg,#d9a878 0 38px,#d2a070 38px 40px)}.wall button{position:relative;display:block;padding:0;aspect-ratio:360/318;background:#fffdf6;box-shadow:2px 4px 0 #0003}.wall button>div{height:100%;content-visibility:auto;contain-intrinsic-size:170px 150px}.fot{display:block;width:100%}.fot *,.npg *{animation:none!important}.pin{position:absolute;top:-7px;left:50%;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:#e8443a;border:2px solid var(--ink)}
 .wall .no{display:grid;place-items:center;text-align:center;border:2px dashed #7a5230;min-height:128px;font:900 16px/1.2 Num,sans-serif;color:#5b3a22}.box .fot{margin:0 0 10px;filter:none}.box .cap{font-style:italic}.snap::after{content:"";position:absolute;inset:0;background:#fff;border-radius:18px;pointer-events:none;animation:flash .7s ease-out forwards}@keyframes flash{from{opacity:.95}to{opacity:0}}
 /* the change of the year */
 #nyo{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}#nyo svg{position:absolute;left:0;top:96px;width:100%;z-index:-1}.nyc{position:absolute;top:186px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:#fff;border-radius:12px;padding:4px 13px;font:800 16px/26px Num,sans-serif}.nyc b{color:var(--yel);font-weight:900}

@@ -20,7 +20,9 @@ function open(a){const p=of(a),dec=n=>TL(n.toFixed(1).replace('.',','),n.toFixed
  const s=photo(a,p);modal(`${s}${L.length?`<p>${L.join(' ')}</p>`:`<p>${TL('Από τότε που δεν κρατούσαμε σημειώσεις.','From before we kept notes.')}</p>`}${mbtn('sh',TL('Μοιράσου το','Share it'))}${mbtn('x',TL('Κλείσιμο','Close'),'w')}`,b=>on(b,{x:shut,sh:()=>SHARE.send(s.replace(' class="fot"',''),W,318,'gyros-'+AREAS[a].id,TL('Η οικογένεια: ','The family: ')+pn(a)+'. '+TL('Ο Γύρος του Κόσμου','Gyros of the World'))}))}
 /* The wall. Pictures are drawn only when they come near the screen. */
 function draw(e){const l=done(),nx=G.area<AREAS_N&&!sv(G.area);e.innerHTML=`<p>${TL('Μία φωτογραφία από κάθε τόπο, με το μαγαζί όπως το είχες στολίσει όταν έφυγες.','One photo from each place, with the shop as you had decorated it on the day you left.')}</p><div class="wall">${l.map(a=>`<button data-w="${a}" aria-label="${esc(pn(a))}" style="transform:rotate(${[-2,1.5,1.2,-1.6,-1,1.8][a%6]}deg)"></button>`).join('')}${nx?`<div class="no">${esc(pn(G.area))}<br>${TL('όταν φύγεις','when you leave')}</div>`:''}</div>`;
- const io=window.IntersectionObserver?new IntersectionObserver(q=>q.forEach(x=>{if(x.isIntersecting&&!x.target.firstChild){x.target.innerHTML=photo(+x.target.dataset.w,of(+x.target.dataset.w))+'<i class="pin"></i>';io.unobserve(x.target)}}),{rootMargin:'500px'}):0;
- e.querySelectorAll('[data-w]').forEach(b=>{io?io.observe(b):b.innerHTML=photo(+b.dataset.w,of(+b.dataset.w));b.onclick=()=>{GAME.SND.tap();open(+b.dataset.w)}})}
+ /* one at a time, those in view first, so the wall never stops the finger */
+ const L=[...e.querySelectorAll('[data-w]')],paint=b=>{if(!b.firstChild)b.innerHTML=`<div>${photo(+b.dataset.w,of(+b.dataset.w))}</div><i class="pin"></i>`};L.slice(0,4).forEach(paint);
+ const next=()=>{if(!e.isConnected)return;const h=innerHeight,l=L.filter(b=>!b.firstChild).map(b=>[b,b.getBoundingClientRect()]).sort((x,y)=>Math.abs(x[1].top-h/2)-Math.abs(y[1].top-h/2));if(!l.length)return;paint(l[0][0]);setTimeout(next,60)};setTimeout(next,120);
+ L.forEach(b=>{b.onclick=()=>{GAME.SND.tap();open(+b.dataset.w)}})}
 window.WALL={draw,open,smile,photo,pic,SMILE};
 })();

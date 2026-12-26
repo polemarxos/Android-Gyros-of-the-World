@@ -56,7 +56,7 @@ const on=(box,o)=>{for(const k in o){const b=box.querySelector(`[data-b="${k}"]`
 
 /* ---- the hill ---- */
 const thumb=i=>`<svg viewBox="0 -150 214 156" aria-hidden="true">${i<0?G2(107,-64,pita(),2.4):shopArt(G.area,i,G.dc[i])}</svg>`;
-function drawTer(i){const d=SHOPS[i],s=G.s[i],e=els[i],left=i%2==0,own=s.n>0;e.own=own;
+function drawTer(i){const d=SHOPS[i],s=G.s[i],e=els[i],left=i%2==0,own=s.n>0;e.own=own;e.mv=null;
  e.el.innerHTML=[0,1].map(n=>`<svg class="${n?'n':'d'}" viewBox="0 -144 412 190" aria-hidden="true">${terrace(i,left,own,n,AREAS[G.area].gr,()=>shopArt(G.area,i,G.dc[i]))}</svg>`).join('')
   +(own?`<button class="hit" style="left:${left?4:194}px" aria-label="${esc(sn(i))}"></button>`+(G.el.some(x=>x.i==i&&x.w>0)?`<div class="fixer" style="left:${left?196:388}px">${fixer(1)}</div>`:''):'')
   +`<div class="board ${own?'':'lock'}" style="left:${left?234:28}px">${own?`<div class="h ${sn(i).length>13?'ll':sn(i).length>10?'l':''}"><span>${esc(sn(i))}</span><span class="q"></span></div><div class="bar"><i></i><b></b></div><div class="sub"></div><b class="volt" hidden></b>`:`<div>${esc(sn(i))}</div><div class="sub"></div>`}<button class="btn ${own?'':'c'}"><span class="k"></span><span class="c"></span></button></div>`;
@@ -75,7 +75,7 @@ function build(){document.documentElement.lang=G.lang;document.title=t('title');
  [['.d',0],['.n',1]].forEach(([c,n])=>{const e=$('#sky '+c);e.style.background=n?`linear-gradient(${mix(A.sky[0],'#0d0f38',.84)},${mix(A.sky[1],'#3a2a68',.74)} 62%,${mix(A.gr,'#1f2464',.7)} 62.2%)`:`linear-gradient(${A.sky[0]},${A.sky[1]} 62%,${mix(A.gr,A.sky[1],.55)} 62.2%)`;e.innerHTML=`<img alt="" src="${landImg(G.area,n,0)}">`});
  const H=TOP+SHOPS.length*STEP+ROAD;side.style.height=H+'px';side.innerHTML='';els=[];eye&&eye.disconnect();
  const st=document.createElement('div');st.className='ter';st.style.cssText=`bottom:0;height:${ROAD}px`;st.innerHTML=[0,1].map(n=>`<svg class="${n?'n':'d'}" style="height:${ROAD}px" viewBox="0 0 412 ${ROAD}" aria-hidden="true">${street(n)}</svg>`).join('')+(SEA?`<button id="tree" aria-label="${esc(SEA[G.lang])}">${[0,1].map(n=>{N=n;const o=`<svg class="${n?'n':'d'}" viewBox="-46 -112 178 116" aria-hidden="true">${SEA.obj()+G_(92,0,SEA.side())}</svg>`;N=0;return o}).join('')}<b>!</b></button>`:'')+`<div id="goal" style="top:124px"></div><div id="fam" hidden></div>`;
- for(let i=SHOPS.length-1;i>=0;i--){const el=document.createElement('div');el.className='ter';el.style.bottom=ROAD+i*STEP-2+'px';side.append(el);els[i]={el};drawTer(i);eye&&eye.observe(el)}side.append(st);
+ for(let i=SHOPS.length-1;i>=0;i--){const el=document.createElement('div');el.className='ter';el.style.bottom=ROAD+i*STEP-2+'px';side.append(el);els[i]={el};drawTer(i);eye&&eye.observe(el)}side.append(st);street_={el:st};eye&&eye.observe(st);
  const tp=document.createElement('div');tp.className='vista';tp.innerHTML=[0,1].map(n=>`<img alt="" class="${n?'n':'d'}" src="${landImg(G.area,n)}">`).join('')+`<b>${G.area+1}. ${pn(G.area)}</b>`;side.append(tp);
  const tx=document.createElement('div');tx.className='walk';tx.id='taxi';tx.style.top='101px';tx.style.transform='translateX(-90px)';tx.innerHTML=[0,1].map(n=>{N=n;const o=`<svg class="${n?'n':'d'}" viewBox="-26 -62 52 64">${taxi()}</svg>`;N=0;return o}).join('');st.append(tx);
  if(SEA)$('#tree').onclick=present;drawFam();
@@ -83,7 +83,7 @@ function build(){document.documentElement.lang=G.lang;document.title=t('title');
  $('#recbtn').innerHTML=`<svg viewBox="-13 -13 26 26">${P('M-10 -11h17q4 0 4 4v18h-17q-4 0-4-4z','#8a4fb0',2)+L('M-5 -4h10M-5 1h10','#fff',2)}</svg><b></b><i class="dot" hidden>!</i>`;$('#recbtn').setAttribute('aria-label',t('recs'));
  $('#nav').innerHTML=[['hill','hill'],['man','kin'],['up','ups'],['cup','aw'],['map','world']].map(([ic,k])=>`<button data-t="${k}"><svg viewBox="-16 -14 32 28" aria-hidden="true">${ic=='cup'?trophy:icons[ic]}</svg>${t(k)}<span class="dot" hidden>!</span></button>`).join('');
  document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));isN=null;go(tab,1)}
-function go(k,keep){tab=k;if(k=='aw')awNew=0;document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.t==k);b.setAttribute('aria-current',b.dataset.t==k?'page':'false')});const p=$('#page');p.hidden=k=='hill';p.className=k=='world'?'map':'';$('#amt').hidden=k!='hill';window.DECO&&DECO.btn();window.PAPERS&&PAPERS.btn();
+function go(k,keep){tab=k;app.dataset.tab=k;if(k=='aw')awNew=0;document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.t==k);b.setAttribute('aria-current',b.dataset.t==k?'page':'false')});const p=$('#page');p.hidden=k=='hill';p.className=k=='world'?'map':'';$('#amt').hidden=k!='hill';window.DECO&&DECO.btn();window.PAPERS&&PAPERS.btn();
  if(k=='hill')p.innerHTML='';else{({kin:pKin,ups:pUps,aw:pAw,world:pWorld})[k](p);if(!keep)p.scrollTop=0}if(!keep)$('#toast').textContent='';paint()}
 
 /* ---- pages ---- */
@@ -244,6 +244,12 @@ function paint(){const n=night();if(n!==isN){if(isN===false&&n)stat('night');daw
  if(tab=='world'){const mu=RMUL(G.area),ar=Math.min(AREA,G.arec),nxt=G.area<AREAS_N-1;set($('#art'),nxt?pn(G.area)+' → '+pn(G.area+1):ar<AREA?pn(G.area):t('allG'));set($('#kb'),t('keyb')+'×'+num(KEY5**G.area,1));$('#trv').hidden=!nxt;set($('#trv'),nxt?t('travel')+pn(G.area+1):'');$('#trv').classList.toggle('off',!canMove());$('#arf').style.transform=`scaleX(${ar/AREA})`;set($('#arc'),num(Math.round(ar*mu),1)+t('of')+num(AREA*mu,1)+' '+t('recs'));}
  recLive();pointer()}
 
+/* ---- grills, smoke and fire: moved here, five times a second, because each step paints the floor again; they rest while a finger scrolls (see style.css) ---- */
+let street_=null,scrollT=0,lifeT=0,barT=0,lifeN=0;for(const k of['scroll','touchstart','touchmove','wheel'])wrap.addEventListener(k,()=>scrollT=performance.now(),{passive:true});
+const scrolling=(ms=160)=>performance.now()-scrollT<ms,tri=x=>{x%=2;return x>1?2-x:x};
+function life(){lifeN+=.2;for(const e of[...els,street_]){if(!e||e.el.classList.contains('off'))continue;const k=isN?'n':'d';if(!e.mv||e.mvN!=k){e.mvN=k;e.mv=[...e.el.querySelectorAll(`svg.${k} .spit,svg.${k} .smk,svg.${k} .fire`)].map((x,j)=>[x,x.classList[0],j])}
+  for(const[x,c,j]of e.mv){if(c=='spit')x.style.transform=`scaleX(${(1-.1*tri(lifeN/1.2)).toFixed(3)})`;else if(c=='fire'){const q=tri(lifeN/.4+j*.5);x.style.transform=`scale(${(1-.08*q).toFixed(3)},${(1+.12*q).toFixed(3)})`}else{const q=(lifeN/2.4+j/3)%1;x.style.transform=`translateY(${(8-22*q).toFixed(1)}px)`;x.style.opacity=(+x.getAttribute('opacity')*(1-q)).toFixed(2)}}}}
+
 /* ---- clock ---- */
 let awT=0;const daily=()=>{const d=new Date().toDateString();if(!sv(7)||G.day==d)return;G.day=d;const x=rate(true)*1800;if(x>0){earn(x);toast(t('gift')+eur(x));SND.hire()}};
 const award=()=>{const l=newAwards();if(!l.length)return;awNew=1;SND.mile();toast(l.length>2?t('gotN').replace('#',l.length):t('got')+l.map(a=>a[G.lang][0]).join(', '));save();if(tab=='aw')go('aw',1)};
@@ -257,8 +263,8 @@ function back(sec){if(sec<60)return;const x=away(sec);if(x>0){stat('away');save(
 function frame(now){requestAnimationFrame(frame);let dt=(now-last)/1000;last=now;if(dt>60){back(dt);dt=0}
  if(tripping)return;if(dt>0){tick(dt,onPay,onFam);RULE.tick(dt);slow+=dt;wk+=dt;svT+=dt;if(!talking)tx-=dt;talkTick(dt);
   if($('#modal').hidden){if(ev){if((evLeft-=dt)<0)drop()}else if(G.s[1].n&&(evAt-=dt)<0)offer()}
-  els.forEach((e,i)=>{if(e.fill)e.fill.style.transform=`scaleX(${Math.min(1,G.s[i].p)})`});
-  talkFrame();if(slow>.1){slow=0;paint();if((amT+=1)>6){amT=0;ambTick()}}if((awT+=dt)>1&&$('#modal').hidden){awT=0;if((seasonNow()||{}).id!=(SEA||{}).id&&$('#modal').hidden){const y=wrap.scrollTop;build();wrap.scrollTop=y}daily();award();if(fam()&&!G.met&&tab=='hill'&&G.sto>G.area&&$('#modal').hidden)meet();storyDue();if((tipT-=1)<=0||ev&&!G.tip.includes('ev'))tipDue()}if(wk>1.3){wk=0;const q=!talking&&!queue.length&&free()&&tab=='hill'&&walkers<6&&!reduce&&window.PALS&&PALS.pass();if(q)hold(()=>friend(q));else walker()}if(svT>5){svT=0;save()}if(tx<0){tx=14+Math.random()*12;if(car())taxiGo()}}
+  if(tab=='hill'){const sc=scrolling();if(now-barT>(sc?90:30)){barT=now;els.forEach((e,i)=>{if(e.fill&&!e.el.classList.contains('off')){const v=Math.min(1,G.s[i].p).toFixed(3);if(v!==e.was){e.was=v;e.fill.style.transform=`scaleX(${v})`}}})}if(!reduce&&now-lifeT>200&&!scrolling(700)){lifeT=now;life()}}
+  talkFrame();if(slow>(tab=='hill'&&scrolling()?.25:.1)){slow=0;paint();if((amT+=1)>6){amT=0;ambTick()}}if((awT+=dt)>1&&$('#modal').hidden){awT=0;if((seasonNow()||{}).id!=(SEA||{}).id&&$('#modal').hidden){const y=wrap.scrollTop;build();wrap.scrollTop=y}daily();award();if(fam()&&!G.met&&tab=='hill'&&G.sto>G.area&&$('#modal').hidden)meet();storyDue();if((tipT-=1)<=0||ev&&!G.tip.includes('ev'))tipDue()}if(wk>1.3){wk=0;const q=!talking&&!queue.length&&free()&&tab=='hill'&&walkers<6&&!reduce&&window.PALS&&PALS.pass();if(q)hold(()=>friend(q));else walker()}if(svT>5){svT=0;save()}if(tx<0){tx=14+Math.random()*12;if(car())taxiGo()}}
 }
 
 /* Street sound and voices. The words are in lines.js, the recordings in snd_*.js, loaded only when needed.

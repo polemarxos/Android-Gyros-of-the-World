@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.2.1",
+    "date": "2026-12-26",
+    "changes": [
+      "Smoother scrolling on the street and on every page",
+      "The wall of photos opens without getting stuck",
+      "Snow falls only on the street, no longer over the other pages"
+    ],
+    "changes_el": [
+      "Πιο ομαλό σκρολάρισμα στον δρόμο και σε όλες τις σελίδες",
+      "Ο τοίχος με τις φωτογραφίες ανοίγει χωρίς να κολλάει",
+      "Το χιόνι πέφτει μόνο στον δρόμο, όχι πια πάνω στις άλλες σελίδες"
+    ]
+  },
+  {
     "version": "1.2.0",
     "date": "2026-12-26",
     "changes": [
