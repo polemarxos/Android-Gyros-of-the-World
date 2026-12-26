@@ -32,7 +32,7 @@ function come(quiet){const v=next();if(v==null)return 0;const R=G.rv;R.l.push(v)
 let left=25;
 function days(){const R=G.rv,d=today();if(R.d==d)return;if(!ready())return;
  /* the ones that did not come while the game was closed, three days at most */
- if(R.d){const gone=Math.min(3,Math.round((new Date(d)-new Date(R.d))/864e5));let k=gone>0?Math.max(0,DAILY-R.n)+DAILY*(gone-1):0;while(k-->0&&come(1));}
+ if(R.d){const gone=Math.min(3,Math.round((new Date(d)-new Date(R.d))/864e5));let k=gone>0?Math.max(0,DAILY-R.n)+DAILY*(gone-1):0,c=0;while(k-->0&&come(1))c++;if(c)GAME.also(c==1?TL('Ήρθε και μία κριτική.','One review came in too.'):TL(`Ήρθαν και ${c} κριτικές.`,`${c} reviews came in too.`))}
  R.d=d;R.n=0;btn()}
 let last=Date.now();
 setInterval(()=>{const n=Date.now(),dt=Math.min(3,(n-last)/1000);last=n;if(document.hidden)return;days();btn();if(G.rv.d!=today()||G.rv.n>=DAILY||!ready())return;if((left-=dt)>0)return;

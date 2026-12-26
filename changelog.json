@@ -1,5 +1,23 @@
 [
   {
+    "version": "1.3.0",
+    "date": "2026-12-26",
+    "changes": [
+      "Grandpa's notebook: 24 real local recipes, one for every place you reach. Find it on the Map and send a page to friends",
+      "Your speciality: tap the blackboard on the pavement and make your own wrap. The right ingredients for each place give up to 20% more earnings",
+      "Your relatives say what they think of your wrap, passers-by carry it, and friends see it when they visit",
+      "What happened while you were away: who earned the most, new reviews and which friend passed you",
+      "2,400 mishaps, 100 for every place, never the same one twice"
+    ],
+    "changes_el": [
+      "Το τετράδιο του παππού: 24 αληθινές τοπικές συνταγές, μία για κάθε τόπο που φτάνεις. Το βρίσκεις στον Χάρτη και στέλνεις σελίδες σε φίλους",
+      "Η σπεσιαλιτέ σου: πάτα τον μαυροπίνακα στο πεζοδρόμιο και φτιάξε το δικό σου τυλιχτό. Τα σωστά υλικά για κάθε τόπο δίνουν ως 20% περισσότερα κέρδη",
+      "Οι συγγενείς λένε τη γνώμη τους για το τυλιχτό σου, οι περαστικοί το κρατάνε και οι φίλοι το βλέπουν όταν σε επισκέπτονται",
+      "Τι έγινε όσο έλειπες: ποιος έβγαλε τα περισσότερα, νέες κριτικές και ποιος φίλος σε πέρασε",
+      "2.400 ευτράπελα, 100 για κάθε τόπο, ποτέ το ίδιο δύο φορές"
+    ]
+  },
+  {
     "version": "1.2.1",
     "date": "2026-12-26",
     "changes": [

@@ -20,6 +20,9 @@
 - **240 ντόπιοι** για να μαζέψεις στο άλμπουμ
 - **11 γιορτές** στις αληθινές ημερομηνίες τους, με στολισμό, δώρα και δικούς τους περαστικούς, και αντίστροφη μέτρηση για την αλλαγή του χρόνου
 - **2.500 κριτικές πελατών**, ποτέ η ίδια δύο φορές, και απαντάς εσύ
+- **2.400 ευτράπελα** που έγιναν όσο έλειπες, ποτέ το ίδιο δύο φορές
+- **Η δική σου σπεσιαλιτέ**: φτιάχνεις τυλιχτό με τα υλικά που αρέσουν σε κάθε τόπο
+- **Το τετράδιο του παππού** με 24 αληθινές τοπικές συνταγές
 - **Στολίζεις τα μαγαζιά** με όνομα, τέντα και 31 στολίδια, τα 24 από τους τόπους που τελειώνεις
 - **Εφημερίδα κάθε Κυριακή** με αστείες ειδήσεις και τα δικά σου νέα
 - **Μια οικογενειακή φωτογραφία** από κάθε τόπο, που μπορείς να στείλεις σε φίλους
@@ -40,6 +43,9 @@ A funny idle tycoon for Android about souvlaki, in Greek and English. Start with
 - **240 locals** to collect in an album
 - **11 holidays** on their real dates, with decorations, presents and passers-by of their own, and a countdown to the New Year
 - **2,500 customer reviews**, never the same one twice, and you write back
+- **2,400 mishaps** that happened while you were away, never the same one twice
+- **Your own speciality**: make a wrap with what each place likes
+- **Grandpa's notebook** with 24 real local recipes
 - **Decorate your shops** with a name, an awning and 31 ornaments, 24 of them from the places you finish
 - **A newspaper every Sunday** with silly news and your own
 - **A family photo** from every place, ready to send to friends
