@@ -26,6 +26,7 @@
 - **Στολίζεις τα μαγαζιά** με όνομα, τέντα και 31 στολίδια, τα 24 από τους τόπους που τελειώνεις
 - **Εφημερίδα κάθε Κυριακή** με αστείες ειδήσεις και τα δικά σου νέα
 - **Μια οικογενειακή φωτογραφία** από κάθε τόπο, που μπορείς να στείλεις σε φίλους
+- **Παρέα με φίλους**: δοκιμάζεις το τυλιχτό τους και τους λες τη γνώμη σου, τους κάνεις φάρσες, κάθονται στο τραπέζι σου και βγαίνετε όλοι μια φωτογραφία
 - Κατάταξη με φίλους, έπαθλα, αποθήκευση στο cloud και ειδοποιήσεις που δεν έρχονται ποτέ νύχτα
 
 Όλο το ταξίδι κρατάει περίπου έναν χρόνο, με λίγα λεπτά τη μέρα.
@@ -49,6 +50,7 @@ A funny idle tycoon for Android about souvlaki, in Greek and English. Start with
 - **Decorate your shops** with a name, an awning and 31 ornaments, 24 of them from the places you finish
 - **A newspaper every Sunday** with silly news and your own
 - **A family photo** from every place, ready to send to friends
+- **A crew of friends**: taste their wraps and tell them what you think, play pranks, have them at your table and take a photo all together
 - A ranking with friends, awards, cloud save, and notifications that never come at night
 
 The whole trip lasts about a year, a few minutes a day.

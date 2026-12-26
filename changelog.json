@@ -1,5 +1,23 @@
 [
   {
+    "version": "1.4.0",
+    "date": "2026-12-26",
+    "changes": [
+      "Taste a friend's wrap when you visit: pick a good or a bad opinion, out of 2,500, and they will read it",
+      "Pranks: once a day leave a goat, a flamingo or your own gold statue outside a friend's shop",
+      "The crew's table: friends who played today sit on your pavement and eat their own speciality",
+      "A photo of the whole crew at your landmark, ready to share",
+      "Ilias: you see where he is together with the earnings, and one tap there renews the ×2"
+    ],
+    "changes_el": [
+      "Δοκίμασε το τυλιχτό ενός φίλου όταν τον επισκέπτεσαι: διάλεξε μια καλή ή μια κακή γνώμη, από 2.500, και θα τη διαβάσει",
+      "Φάρσες: μία τη μέρα, άφησε μια κατσίκα, ένα φλαμίνγκο ή το χρυσό σου άγαλμα έξω από το μαγαζί ενός φίλου",
+      "Το τραπέζι της παρέας: όσοι φίλοι έπαιξαν σήμερα κάθονται στο πεζοδρόμιό σου και τρώνε τη σπεσιαλιτέ τους",
+      "Φωτογραφία όλης της παρέας μπροστά στο αξιοθέατο του τόπου σου, για να τη στείλεις",
+      "Ο Ηλίας: βλέπεις πού είναι μαζί με το ποσό, και με ένα πάτημα εκεί ανανεώνεις το ×2"
+    ]
+  },
+  {
     "version": "1.3.1",
     "date": "2026-12-26",
     "changes": [

@@ -132,7 +132,7 @@ const taxi=()=>C(-32,0,11,S('#444'))+C(32,0,11,S('#444'))+P('M-54 -4q0-16 16-18l
 const street=n=>{N=n;const hyd=G.area==17;let o=P('M-4 0h420v130h-420z',S(hyd?'#a99f93':'#6d6b7d'))+R(-4,-2,420,8,S('#efe2cd'),0,1.8);        // no cars on Hydra: stones instead of a road
  if(hyd)for(let y=16,k=0;y<112;y+=19,k++)for(let x=(k%2?-14:0);x<420;x+=34)o+=R(x+((k*7+x)%5),y,27,13,S(['#bdb3a5','#b3a899','#c6bcae'][(k+x/34|0)%3]||'#bdb3a5'),5,0);
  else o+=L('M10 52h50M95 52h50M180 52h50M265 52h50M350 52h50',S('#fff6e2'),5);
- o+=P('M-4 118h420v500h-420z',S('#dccbb0'),2.2)+R(-4,114,420,10,S('#f3e8d2'),0,2.2);const c=S('#c4b093');for(let y=148,k=0;y<290;y+=30,k++){o+=L('M-4 '+y+'h420',c,1.8);for(let x=k%2?-10:20;x<420;x+=60)o+=L('M'+x+' '+(y-(k?30:24))+'v'+(k?30:24),c,1.8)}
+ o+=P('M-4 118h420v500h-420z',S('#dccbb0'),2.2)+R(-4,114,420,10,S('#f3e8d2'),0,2.2);const c=S('#c4b093');for(let y=148,k=0;y<360;y+=30,k++){o+=L('M-4 '+y+'h420',c,1.8);for(let x=k%2?-10:20;x<420;x+=60)o+=L('M'+x+' '+(y-(k?30:24))+'v'+(k?30:24),c,1.8)}
  N=0;return o};
 /* small pictures for the awards and the goat */
 const goat=()=>P('M-16 0v-12q-3-14 8-15h14q8 1 8 12v15h-5v-9h-20v9z',S('#eef0f2'),1.8)+P('M10 -24q-2-14 8-15q9 0 9 9q1 8-6 9h-5z',S('#eef0f2'),1.8)+P('M14 -38q-6-3-7-10q7 2 10 9z',S('#b9a58c'),1.5)+P('M20 -39q-1-6 3-11q4 6 1 12z',S('#b9a58c'),1.5)+C(20,-31,1.4,INK,0)+P('M22 -21l2 8 3-8z',S('#cfd3d6'),1.3)+L('M-15 -24l-5-4',INK,3);
