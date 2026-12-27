@@ -1,5 +1,23 @@
 [
   {
+    "version": "1.9.0",
+    "date": "2026-12-27",
+    "changes": [
+      "The street cat is yours: give her a name and a collar",
+      "Stroke her once a day and she brings you something. 100 different finds, each one +1% earnings for good; one you already have is sold for an hour of earnings",
+      "Read what she thinks of you: 400 thoughts, none of them polite",
+      "A shelf with her finds, a diary of her thoughts, and pictures of her to share",
+      "Two new awards"
+    ],
+    "changes_el": [
+      "Η γάτα του δρόμου γίνεται δική σου: δώσε της όνομα και κολάρο",
+      "Χάιδεψέ την μία φορά τη μέρα και σου φέρνει κάτι. 100 διαφορετικά αντικείμενα, το καθένα +1% κέρδη για πάντα. Ό,τι έχεις ήδη πουλιέται για μία ώρα κέρδη",
+      "Διάβασε τι σκέφτεται για σένα: 400 σκέψεις, καμία ευγενική",
+      "Ράφι με τα ευρήματά της, ημερολόγιο με τις σκέψεις της και εικόνες της για κοινοποίηση",
+      "Δύο νέα έπαθλα"
+    ]
+  },
+  {
     "version": "1.8.1",
     "date": "2026-12-27",
     "changes": [
