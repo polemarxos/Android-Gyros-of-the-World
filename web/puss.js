@@ -6,7 +6,8 @@
 const {modal,shut,mbtn,on,toast,TL,esc,eur}=GAME.ui,$=q=>document.querySelector(q),two=s=>s.split('|')[TL(0,1)],any=a=>a[Math.floor(Math.random()*a.length)];
 const COL=['#e8443a','#3477c6','#4fb865','#8a5fc0','#ff8a2a','#ff8cc3','#ffd34d','#2b1a2e'],DAYS=[2,7,25,75,200],KEEP=400,FLOOR=.1;
 const MOOD=[['Σε αγνοεί.','She ignores you.'],['Σε έχει προσέξει. Δυστυχώς.','She has noticed you. Unfortunately.'],['Σε ανέχεται.','She puts up with you.'],['Σε θεωρεί έπιπλο. Χρήσιμο.','She sees you as furniture. Useful furniture.'],['Σε συμπαθεί. Θα το αρνηθεί.','She likes you. She will deny it.'],['Της ανήκεις.','You belong to her.']];
-const hearts=()=>DAYS.filter(d=>G.ct.p>=d).length,nm=()=>G.ct.n||TL('Η γάτα του δρόμου','The street cat'),no=()=>dayNo(new Date(window.GDATE||Date.now())),due=()=>G.st.cd!=no();
+const hearts=()=>DAYS.filter(d=>G.ct.p>=d).length,nm=()=>G.ct.n||TL('Η γάτα του δρόμου','The street cat'),no=()=>dayNo(new Date(window.GDATE||Date.now())),due=()=>G.st.cd!=no()||!G.ct.p;   // stroked in 1.8 on the day of the update: she still brings the first find
+const strokedToday=()=>G.st.cd==no();
 const when=t=>new Date(t).toLocaleDateString(TL('el-GR','en-GB'),{day:'numeric',month:'short',year:'numeric'}),pic=(i,s='')=>`<svg viewBox="-18 -16 36 32" ${s} aria-hidden="true">${FINDS[i][4]()}</svg>`;
 /* ---- the drawing: the cat, her collar and the cloud over her head ---- */
 const collar=(k,f=1)=>L('M-5.200 -6.600q6.500 2.800 13.600 .4',INK,3.8)+L('M-5.200 -6.600q6.500 2.800 13.600 .4',COL[k]||COL[0],2.1)+C(2.5,-3.900,1.7,k==6?'#fff':'#ffd34d',.9);
@@ -24,7 +25,7 @@ function share(txt,find){const[d,h]=scene(txt,find),H=h+112,t=(s,y,z,c,f='Num')=
 /* ---- a new day: a thought she has not had yet (or the oldest one again), and a find ---- */
 function thought(){const s=new Set(G.ct.l.map(x=>x[0])),l=CATT.map((_,i)=>i).filter(i=>!s.has(i));return l.length?any(l):G.ct.l[0][0]}
 function find(){const have=new Set(G.ct.i),l=FINDS.map((_,i)=>i).filter(i=>!have.has(i));return l.length&&(!have.size||Math.random()<Math.max(FLOOR,l.length/FINDS.length))?any(l):any(G.ct.i)}
-function stroke(){const T=G.ct,q=thought(),f=find(),dbl=T.i.includes(f)?1:0;let won=0;G.st.cd=no();T.p++;stat('cat');if(dbl)won=GAME.paySec(3600);else T.i.push(f);T.l.push([q,Date.now(),f,dbl]);T.l=T.l.slice(-KEEP);GAME.SND[dbl?'buy':'hire']();GAME.award();GAME.keep();return{q,f,dbl,won}}
+function stroke(){const T=G.ct,q=thought(),f=find(),dbl=T.i.includes(f)?1:0;let won=0;if(!strokedToday())stat('cat');G.st.cd=no();T.p++;if(dbl)won=GAME.paySec(3600);else T.i.push(f);T.l.push([q,Date.now(),f,dbl]);T.l=T.l.slice(-KEEP);GAME.SND[dbl?'buy':'hire']();GAME.award();GAME.keep();return{q,f,dbl,won}}
 const last=()=>G.ct.l[G.ct.l.length-1];
 /* ---- her window ---- */
 let said='';

@@ -1,5 +1,5 @@
 /* Customer reviews on the screen: the clipboard next to the recipes, the card that pops up on the street, the list and the answers. Texts in reviews.js.
-   About seven come every day, so the 2,500 last a year, and none comes twice.
+   About seven come every day, so the 2,500 last a year. After that the oldest ones come again, as new.
    G.rv: l = what came, oldest first, each one number (see `box`), d the day of the last one, n how many came that day, w new ones not looked at yet. */
 'use strict';
 {
@@ -25,7 +25,9 @@ function from(a,b,own){const S=seen(),l=[];for(let id=a;id<b;id++)if(!S.has(id))
  for(let n=l.length;n;n--){const j=Math.floor(Math.random()*n),id=l[j],x=line(id);let k;if(own){k=shopFor(id,x,own);if(k>=0)return box(id,G.area*8+k,x.s,0)}else return box(id,Math.floor(id/PLACE)*8+(x.w=='*'?0:+x.w),x.s,0);l[j]=l[n-1]}return null}
 /* First those of this place, with an old customer or a passer-by now and then. When they run out: the old ones, then the general ones. */
 function next(){const own=mine();if(!own.length)return null;const A=G.area*PLACE,here=()=>from(A,A+PLACE,own),old=()=>G.area?from(0,A):null,any=()=>from(GENERAL,LINES_.length,own),u=Math.random();
- return(u<.12?old():u<.2?any():null)??here()??old()??any()}
+ return(u<.12?old():u<.2?any():null)??here()??old()??any()??again(A,own)}
+/* All told: the oldest one that fits leaves the list and comes again without an answer. Never one of the last 50. */
+function again(A,own){const l=G.rv.l;for(let i=0;i<l.length-50;i++){const o=open(l[i]),x=line(o.id),here=o.id>=GENERAL||o.id>=A&&o.id<A+PLACE,k=here?shopFor(o.id,x,own):0;if(here&&k<0)continue;l.splice(i,1);had&&had.delete(o.id);return box(o.id,here?G.area*8+k:o.k,x.s,0)}return null}
 const today=()=>new Date().toDateString(),ready=()=>G.area>0||G.sold>0||G.s[1].n>0;
 function come(quiet){const v=next();if(v==null)return 0;const R=G.rv;R.l.push(v);had&&had.add(open(v).id);R.n++;R.w++;rvSum();if(!quiet)card(v);btn();GAME.keep();return 1}
 /* ---- time: the first of a session after half a minute, then further and further apart ---- */

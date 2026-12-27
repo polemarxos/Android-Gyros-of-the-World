@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.9.1",
+    "date": "2026-12-27",
+    "changes": [
+      "Fixed: if you had stroked the cat before the update, she brought nothing that day and her diary was empty",
+      "Fixed: the cat vanished behind the window when you changed her name or collar",
+      "Her name now stands above her, where nothing hides it",
+      "When you have seen all the reviews, stories or family conversations, the oldest ones come again"
+    ],
+    "changes_el": [
+      "Διόρθωση: αν είχες χαϊδέψει τη γάτα πριν από την ενημέρωση, δεν έφερνε τίποτα εκείνη τη μέρα και το ημερολόγιό της ήταν άδειο",
+      "Διόρθωση: η γάτα χανόταν πίσω από το παράθυρο όταν άλλαζες όνομα ή κολάρο",
+      "Το όνομά της γράφεται πια από πάνω της, για να μην το κρύβει τίποτα",
+      "Όταν τελειώσουν οι κριτικές, τα ευτράπελα ή οι κουβέντες της οικογένειας, ξαναέρχονται οι πιο παλιές"
+    ]
+  },
+  {
     "version": "1.9.0",
     "date": "2026-12-27",
     "changes": [
