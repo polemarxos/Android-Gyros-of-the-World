@@ -64,6 +64,7 @@ public class MainActivity extends Activity {
         if (state == null) asked(getIntent());
         Notes.channel(this);
         new Thread(() -> Updater.tidy(getApplicationContext())).start();
+        Kept.snap(this);     // before the WebView opens its storage
         open();
     }
 
@@ -133,6 +134,8 @@ public class MainActivity extends Activity {
 
     class Droid {
         @JavascriptInterface public void hold(String k, String s) { Kept.put(getApplicationContext(), k, s); }
+        @JavascriptInterface public String lost() { return Kept.lost(getApplicationContext()); }
+        @JavascriptInterface public void lostDone() { Kept.lostDone(getApplicationContext()); }
         @JavascriptInterface public String held(String k) { return Kept.all(getApplicationContext(), k); }
         @JavascriptInterface public void plan(String json) { Notes.plan(getApplicationContext(), json); }
         @JavascriptInterface public String wants() { String s = MainActivity.this.go; MainActivity.this.go = ""; return s; }     // told once

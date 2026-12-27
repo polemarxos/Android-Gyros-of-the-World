@@ -51,4 +51,44 @@ class Kept {
         }
         return l.toString();
     }
+
+    /* ---- once: the files of the page's storage as an older version left them; rescue.js looks in them for lost progress ---- */
+    private static File room(Context c) { return new File(new File(c.getFilesDir(), "kept"), "ls"); }
+    private static File mark(Context c) { return new File(new File(c.getFilesDir(), "kept"), "ls.done"); }
+
+    static void snap(Context c) {
+        try {
+            if (mark(c).exists() || room(c).exists()) return;
+            File tmp = new File(room(c).getPath() + ".tmp");
+            clear(tmp);
+            tmp.mkdirs();
+            long[] left = {40L << 20};
+            walk(c.getDir("webview", Context.MODE_PRIVATE), tmp, left, 0);
+            String[] l = tmp.list();
+            if (l == null || l.length == 0 || !tmp.renameTo(room(c))) { clear(tmp); mark(c).createNewFile(); }
+        } catch (Exception e) { Log.w("gyros", "snap", e); }
+    }
+    private static void walk(File d, File to, long[] left, int deep) throws IOException {
+        File[] l = d.listFiles();
+        if (l == null || deep > 5) return;
+        for (File f : l) {
+            if (f.isDirectory()) walk(f, to, left, deep + 1);
+            else if ("leveldb".equals(d.getName()) && d.getParentFile() != null && "Local Storage".equals(d.getParentFile().getName())
+                    && f.getName().matches("\\d+\\.(log|ldb|sst)") && f.length() <= left[0]) {
+                left[0] -= f.length();
+                Files.copy(f.toPath(), new File(to, deep + "_" + f.getName()).toPath(), StandardCopyOption.REPLACE_EXISTING);
+            }
+        }
+    }
+    private static void clear(File d) { File[] l = d.listFiles(); if (l != null) for (File f : l) f.delete(); d.delete(); }
+
+    static String lost(Context c) {
+        JSONArray l = new JSONArray();
+        File[] fs = room(c).listFiles();
+        if (fs != null) for (File f : fs) try {
+            l.put(new JSONArray().put(f.getName()).put(android.util.Base64.encodeToString(Files.readAllBytes(f.toPath()), android.util.Base64.NO_WRAP)));
+        } catch (Exception | OutOfMemoryError e) { Log.w("gyros", "lost", e); }
+        return l.toString();
+    }
+    static void lostDone(Context c) { try { mark(c).createNewFile(); clear(room(c)); } catch (Exception e) { Log.w("gyros", "lost", e); } }
 }

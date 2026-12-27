@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.6.4",
+    "date": "2026-12-27",
+    "changes": [
+      "If the bug of the newspaper emptied your game, 1.6.4 looks in the phone for the lost progress and offers it back"
+    ],
+    "changes_el": [
+      "Αν το σφάλμα της εφημερίδας άδειασε το παιχνίδι σου, η 1.6.4 ψάχνει στο κινητό τη χαμένη πρόοδο και σου τη δίνει πίσω"
+    ]
+  },
+  {
     "version": "1.6.3",
     "date": "2026-12-27",
     "changes": [
