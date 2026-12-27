@@ -531,3 +531,215 @@ const FINDS=(()=>{const r='#e8443a',b='#5b8bd0',y='#ffd34d',g='#4fb865',w='#fff'
 ['Πλαστικός δεινόσαυρος','Plastic dinosaur','Εξαφανίστηκε. Πάλι.','Extinct. Again.',()=>p('M-14 9q6-1 7-7 2-7 8-7v-5q0-4 6-3l6 2v4l-6 1q3 7 0 15h-4v-4h-5v4h-4v-5q-3 5-8 5z',g)+C(6,-10,1.2,INK,0)],
 ['Το κλειδί του μαγαζιού σου','The key to your shop','Σου το δίνω πίσω. Έβγαλα αντίγραφο.','I’m giving it back. I made a copy.',()=>l('M-2 2L11 11M6 7l-3 4M10 10l-3 4',r,2)+c(-6,-3,6.500,r)+C(-6,-3,2.2,w,1.2)+P('M2 -12l3 3 3-3v6h-6z',o,1.2)]
 ]})();
+/* What two cats think of each other (107), what she says in a costume (season|Greek|English), and her column in the Sunday paper (title~text, # is her name). An issue remembers the line number of the column: only add at the end. */
+const CATM=`Ήρθε χωρίς ραντεβού. Και χωρίς ψάρι.|She came without an appointment. And without fish.
+Μένει σε πεζοδρόμιο. Εγώ έχω μπαλκόνι.|She lives on a pavement. I have a balcony.
+Μυρίζει σαν να την αγαπάνε. Λυπηρό.|She smells like somebody loves her. Sad.
+Συμφωνήσαμε σε ένα πράγμα. Για τους ανθρώπους μας.|We agreed on one thing. Our humans.
+Αν κάτσει στη θέση μου, θα κάτσω πάνω της.|If she takes my spot, I will sit on her.
+Κοιτάει το ψυγείο. Μίλησα μαζί του. Δεν ανοίγει σε ξένες.|She is eyeing the fridge. I had a word with it. It won’t open for strangers.
+Την κέρδισα στο κοίταγμα. Δύο φορές. Η μία ήταν με κλειστά μάτια.|I won the staring contest. Twice. Once with my eyes shut.
+Έχει ωραίο κολάρο. Θα το πω στην κηδεία του.|Nice collar. I will say so at its funeral.
+Με ρώτησε πού είναι η τουαλέτα. Της έδειξα τη γλάστρα της Βάσως.|She asked where the toilet is. I showed her Vaso’s flowerpot.
+Λέει ότι πιάνει ποντίκια. Κι εγώ λέω ότι πληρώνω ενοίκιο.|She says she catches mice. I say I pay rent.
+Δεν τη μισώ. Απλώς ανασαίνει πολύ κοντά.|I don’t hate her. She just breathes too close.
+Της έδωσα τρία λεπτά. Τα δύο ήταν για το ταξί.|I gave her three minutes. Two were for the taxi.
+Έχει πιο μακριά ουρά. Τη χρειάζεται, για να ισορροπεί την άποψή της.|Her tail is longer. She needs it to balance her opinion of herself.
+Ήρθε για επίσκεψη. Κι εγώ ήρθα για να τη δω να φεύγει.|She came for a visit. I came to watch her leave.
+Μου χαμογέλασε. Τι θέλει;|She smiled at me. What does she want?
+Κάθισε στη σκιά μου. Η σκιά μου έχει ενοίκιο.|She sat in my shade. My shade has a rent.
+Λέει ότι κοιμάται σε μαξιλάρι. Εγώ κοιμάμαι σε πρόσωπο.|She says she sleeps on a pillow. I sleep on a face.
+Αυτή είναι από σόι. Εγώ είμαι από τον κάδο. Κέρδισα.|She comes from a good family. I come from a bin. I win.
+Γλείφεται λάθος. Δεν θα της το πω.|She is licking herself wrong. I won’t tell her.
+Μου είπε «γεια». Το κρατάω ως στοιχείο.|She said hello. I am keeping it as evidence.
+Ήπιε από το νερό μου. Αλλάζω πόλη.|She drank from my water. I’m changing towns.
+Έχει βραβείο ομορφιάς. Το έφαγα.|She has a beauty prize. I ate it.
+Ήρθε να μάθει από την καλύτερη. Δυστυχώς έχω ρεπό.|She came to learn from the best. Sadly it’s my day off.
+Φοβάται τη σκούπα. Εγώ φοβάμαι μόνο τη δίαιτα.|She is afraid of the broom. I only fear the diet.
+Τη ρώτησα πόσα κιλά είναι. Έγινε θέμα.|I asked how much she weighs. It became an issue.
+Τη λένε με υποκοριστικό. Θα κάνω πως δεν το άκουσα.|They call her by a cute name. I will pretend I didn’t hear.
+Μοιράστηκα μαζί της το πιάτο μου. Το άδειο.|I shared my plate with her. The empty one.
+Θα γινόμασταν φίλες, αν η μία από τις δύο ήταν καρέκλα.|We could be friends, if one of us were a chair.
+Έφερε δώρο. Ένα φύλλο. Το κοίταξα όπως κοιτάνε τα φύλλα.|She brought a gift. A leaf. I looked at it the way one looks at leaves.
+Κοιτάζει τους πελάτες με αγάπη. Ερασιτέχνιδα.|She looks at the customers with love. Amateur.
+Λέει πως ο άνθρωπός της μιλάει μαζί της. Ο δικός μου μιλάει μόνος του.|She says her human talks to her. Mine talks to nobody.
+Μου έκλεψε το φως του ήλιου. Κρατάω αριθμό.|She stole my sunlight. I’m keeping count.
+Την άφησα να περάσει πρώτη. Ήθελα να δω αν ο σκύλος είναι ξύπνιος.|I let her go first. I wanted to see if the dog was awake.
+Νιαουρίζει με προφορά.|She meows with an accent.
+Έχει νύχια κομμένα. Σαν να πας σε γάμο χωρίς παπούτσια.|Her claws are trimmed. Like going to a wedding barefoot.
+Μου πρότεινε συνεργασία. Εγώ κλέβω, αυτή τρώει. Της εξήγησα τον νόμο.|She offered a partnership. I steal, she eats. I explained the law.
+Ήθελε να δει το ράφι μου. Της έδειξα την πόρτα.|She wanted to see my shelf. I showed her the door.
+Την είδα να κυνηγάει την ουρά της. Καλή τύχη και στις δύο.|I saw her chase her tail. Good luck to them both.
+Κάθισε πρώτη στο κουτί. Το κουτί δεν θα ξαναείναι το ίδιο.|She sat in the box first. The box will never be the same.
+Μου είπε το μυστικό της. Το ξέρει ήδη η Βάσω.|She told me her secret. Vaso already knows.
+Τη λυπάμαι. Αλλά από ψηλά.|I pity her. But from high up.
+Έφερε τον εαυτό της. Δεν το είχαμε συμφωνήσει.|She brought herself. That was not the agreement.
+Δεν χαιρέτησε τον κάδο. Χωρίς τρόπους.|She didn’t greet the bin. No manners.
+Την έβαλα να διαλέξει: ή φεύγει ή τη διώχνω. Σκέφτεται.|I gave her a choice: she leaves or I throw her out. She’s thinking.
+Κοιμήθηκε εννιά ώρες. Ζεσταίνεται για το κυρίως.|She slept nine hours. Warming up for the main event.
+Μιλήσαμε για τη ζωή. Διήρκεσε όσο ένα σαρδελάκι.|We talked about life. It lasted as long as a sardine.
+Μου ζήτησε συγγνώμη. Δεν ξέρω για ποιο από όλα.|She said sorry. I don’t know for which one.
+Λέει ότι είναι φιλική. Η αστυνομία των γατών ενημερώθηκε.|She says she’s friendly. The cat police have been told.
+Η γούνα της αφήνει τρίχες. Η δική μου αφήνει αναμνήσεις.|Her fur leaves hairs. Mine leaves memories.
+Της έμαθα να ρίχνει ποτήρια. Τώρα είναι οικογένεια. Μακρινή.|I taught her to knock glasses over. Now she’s family. Distant family.
+Τη βρήκα στη γλάστρα μου. Τώρα ποτίζεται κι αυτή.|I found her in my flowerpot. Now she gets watered too.
+Χουρχουρίζει δυνατά. Μάλλον θέλει λάδωμα.|She purrs loudly. Probably needs oiling.
+Μου έκανε κομπλιμέντο για τα μάτια. Έλεγξα αν τα έχω ακόμα.|She complimented my eyes. I checked they were still there.
+Θέλει να μείνει το βράδυ. Κι εγώ θέλω γιοτ.|She wants to stay the night. I want a yacht.
+Πήγε να με μυρίσει. Μυρίζω απειλή με λίγη ρίγανη.|She tried to sniff me. I smell of threat with a little oregano.
+Έχει τρία παιχνίδια. Εγώ έχω έναν άνθρωπο. Σπάει πιο αργά.|She has three toys. I have one human. It breaks more slowly.
+Μου έφερε χαιρετίσματα από τον άνθρωπό της. Τα έθαψα.|She brought greetings from her human. I buried them.
+Τη μέτρησα με το μάτι. Χωράει στον κάδο.|I measured her by eye. She fits in the bin.
+Είναι πρώτη στο τρέξιμο. Εγώ είμαι πρώτη στο γιατί να τρέξω.|She is first at running. I am first at why bother.
+Μου είπε ότι έχω γλυκό πρόσωπο. Κάλεσα δικηγόρο.|She said I have a sweet face. I called a lawyer.
+Καθίσαμε μαζί στον τοίχο. Χωρίς λόγο. Μην το συζητήσεις.|We sat on the wall together. For no reason. Don’t bring it up.
+Ζήτησε το όνομα του κουρέα μου. Είναι ο καβγάς.|She asked who does my hair. It’s fighting.
+Τη ζήλεψα για ένα δευτερόλεπτο. Το πήρα πίσω στο επόμενο.|I envied her for one second. I took it back in the next.
+Ξέρει κόλπα. Δίνει πόδι. Εγώ δίνω διορίες.|She knows tricks. She gives a paw. I give deadlines.
+Κάθεται σαν ψωμί. Της λείπει η κόρα.|She sits like a loaf. She lacks the crust.
+Έφαγε το σαλάμι μου. Της κρατάω θέση στο ημερολόγιο.|She ate my salami. She has a page in the diary now.
+Λέει ότι δεν γρατζουνάει. Τότε τι κάνει τα Σάββατα;|She says she doesn’t scratch. So what does she do on Saturdays?
+Συμφωνήσαμε να μη μιλάμε. Είναι η καλύτερη κουβέντα της βδομάδας.|We agreed not to speak. Best conversation of the week.
+Μου χάρισε μια τρίχα. Έχω. Άλλες σαράντα χιλιάδες.|She gave me a hair. I have some. Forty thousand more.
+Είπε «τι ωραίο μαγαζί». Δεν πουλιέται. Εκτός αν έχει τόνο.|She said nice shop. It’s not for sale. Unless she has tuna.
+Κρύφτηκε πίσω μου όταν πέρασε ο σκύλος. Με πέρασε για τοίχο. Το δέχομαι.|She hid behind me when the dog passed. She took me for a wall. I accept.
+Ο άνθρωπός της τη φωτογραφίζει. Ο δικός μου μαζεύει γυαλιά.|Her human takes photos of her. Mine picks up broken glass.
+Έχει μέσο όρο ζημιάς ένα ποτήρι τον μήνα. Σαν συνταξιούχα.|Her average is one glass a month. Like a pensioner.
+Θέλει να γνωρίσει τη γιαγιά. Η παντόφλα δέχεται επισκέψεις.|She wants to meet Grandma. The slipper is receiving visitors.
+Κάνει πως δεν με βλέπει. Το εφηύρα εγώ αυτό.|She pretends not to see me. I invented that.
+Μου είπε «να τα ξαναπούμε». Δεν τα είπαμε ούτε τώρα.|She said let’s talk again. We haven’t talked this time.
+Ονειρεύεται πουλιά. Εγώ ονειρεύομαι ένα πουλί που έρχεται μόνο του.|She dreams of birds. I dream of a bird that comes by itself.
+Μύρισε τον γύρο και έκλαψε. Εντάξει, αυτό το καταλαβαίνω.|She smelled the gyros and cried. Fine, that I understand.
+Μου έδειξε την κοιλιά της. Παγίδα. Της έδειξα τη δική μου. Μεγαλύτερη παγίδα.|She showed me her belly. A trap. I showed her mine. A bigger trap.
+Τη ρώτησα αν ξέρει ποια είμαι. Τώρα ξέρει.|I asked if she knows who I am. She does now.
+Λέει πως είναι σε δίαιτα. Μιλούσε με γεμάτο στόμα.|She says she’s on a diet. Her mouth was full.
+Πήρε την καλή καρέκλα. Πήρα την ησυχία της.|She took the good chair. I took her peace.
+Θα την κρατούσα, αλλά δεν έχω άδεια για κατοικίδιο.|I would keep her, but I have no permit for a pet.
+Είναι πιο νέα. Θα της περάσει.|She is younger. It will pass.
+Έχει ακόμα ελπίδα στα μάτια. Θα της δείξω το πιάτο μετά το πλύσιμο.|There is still hope in her eyes. I’ll show her the plate after washing-up.
+Με φώναξε «κυρία». Το κολάρο της έμεινε στη θέση του. Αυτή τη φορά.|She called me ma’am. Her collar stayed on. This time.
+Χωρίσαμε τον δρόμο στα δύο. Το δικό μου κομμάτι και το δικό μου.|We split the street in two. My half and my half.
+Ήρθε με σχέδιο. Το έφαγα κι αυτό.|She came with a plan. I ate that too.
+Με μιμείται. Της βγαίνει σαν γάτα.|She copies me. It comes out like a cat.
+Είπε κάτι για τον άνθρωπό μου. Μόνο εγώ έχω αυτό το δικαίωμα.|She said something about my human. Only I have that right.
+Της είπα ότι εδώ δουλεύουμε. Γέλασε. Γέλασα κι εγώ.|I told her we work here. She laughed. So did I.
+Βλέπει τη δική μου μερίδα πιο μεγάλη. Είναι. Εγώ τη μοίρασα.|She thinks my portion is bigger. It is. I did the dividing.
+Έφτασε κουρασμένη. Της έδειξα ένα ωραίο σημείο. Στην πόλη της.|She arrived tired. I showed her a lovely spot. In her own town.
+Δεν ξέρει από γύρο. Ζήτησε κέτσαπ. Δεν θα γράψω άλλα.|She knows nothing about gyros. She asked for ketchup. I will write no more.
+Με κοίταξε στα μάτια και έριξε το μολύβι. Τη συμπαθώ. Αυτό μένει μεταξύ μας.|She looked me in the eye and dropped the pencil. I like her. This stays between us.
+Έχει κουδουνάκι. Την ακούει όλη η αγορά. Κι ο τόνος.|She has a bell. The whole market hears her. So does the tuna.
+Παλέψαμε. Κέρδισε το χαλί.|We wrestled. The rug won.
+Με αγκάλιασε. Ζητάω μάρτυρες.|She hugged me. I need witnesses.
+Θα μου λείψει. Σαν βροχή στη μπουγάδα.|I will miss her. Like rain on the laundry.
+Ανταλλάξαμε ανθρώπους για πέντε λεπτά. Ήρθε με παράπονα.|We swapped humans for five minutes. She came back with complaints.
+Μοιάζουμε λίγο. Θα κάνω κάτι γι’ αυτό.|We look a little alike. I will do something about it.
+Της υποσχέθηκα να την επισκεφτώ. Κλείδωσε τα παράθυρα. Έξυπνη.|I promised to visit her. She locked the windows. Smart.
+Στέκεται όρθια σαν άγαλμα. Τα περιστέρια έχουν γνώμη.|She stands like a statue. The pigeons have views.
+Άκουσε τη φωνή του ντελάλη και κρύφτηκε. Πρωτάρα.|She heard the town crier and hid. Beginner.
+Ρώτησε αν υπάρχει θέση εργασίας. Υπάρχει. Τη ζεσταίνω εγώ.|She asked if there’s a vacancy. There is. I am keeping it warm.
+Είπε ότι η σιωπή μου είναι σοφή. Απλώς μασούσα.|She said my silence is wise. I was just chewing.
+Της έδειξα πώς ανοίγει το ντουλάπι. Το μετάνιωσα στο δεύτερο μπισκότο.|I showed her how the cupboard opens. I regretted it at the second biscuit.`.split('\n'),CATH=`xmas|Το καπέλο φεύγει ή φεύγω εγώ.|The hat goes or I go.
+xmas|Στόλισαν ένα δέντρο με μπαλάκια και μου είπαν «όχι». Ποιος σχεδιάζει τέτοια βασανιστήρια;|They hung balls on a tree and told me no. Who designs such torture?
+xmas|Έγραψα στον Άγιο. Ζήτησα τη δική σου καρέκλα.|I wrote to Santa. I asked for your chair.
+xmas|Το αστέρι ήταν στην κορυφή. Τώρα είναι στην κορυφή του πατώματος.|The star was on top. Now it is on top of the floor.
+xmas|Μύρισα τη γαλοπούλα. Από μέσα.|I smelled the turkey. From the inside.
+love|Κόλλησαν μια καρδιά πάνω μου. Η δική μου δεν βρέθηκε.|They stuck a heart on me. Mine could not be found.
+love|Μέρα της αγάπης. Σήμερα θα γρατζουνάω πιο αργά.|Day of love. Today I will scratch more slowly.
+love|Μου έδωσαν τριαντάφυλλο. Ωραίο ορεκτικό.|They gave me a rose. Nice starter.
+love|Είμαι ερωτευμένη. Με αντανάκλαση στο τζάμι.|I’m in love. With a reflection in the window.
+carn|Ντύθηκα γάτα. Κανείς δεν το κατάλαβε.|I dressed up as a cat. Nobody noticed.
+carn|Με τη μάσκα κανείς δεν ξέρει ποια έκλεψε τα λουκάνικα.|With the mask nobody knows who stole the sausages.
+carn|Κομφετί στο νερό μου. Γράφω ονόματα.|Confetti in my water. I’m writing down names.
+carn|Χόρεψαν γύρω μου. Τους μέτρησα. Λείπει ένας.|They danced around me. I counted them. One is missing.
+mar|Βάλανε το φέσι στραβά. Η επανάσταση ξεκινάει από εμένα.|They put the fez on crooked. The revolution starts with me.
+mar|Μπακαλιάρος σκορδαλιά. Επιτέλους μια γιορτή με νόημα.|Fried cod with garlic. At last, a holiday that makes sense.
+mar|Στην παρέλαση περπάτησα πρώτη. Κανείς δεν με είχε καλέσει.|I walked first in the parade. Nobody had invited me.
+mar|Ελευθερία ή ψάρι. Διάλεξα.|Freedom or fish. I have chosen.
+easter|Αυτό το αυγό με κοιτάζει.|That egg is staring at me.
+easter|Με έντυσαν λαγό. Ο λαγός θα το μάθει.|They dressed me as a rabbit. The rabbit will hear of it.
+easter|Τσουγκρίσαμε αυγά. Κέρδισα. Χωρίς αυγό.|We cracked eggs. I won. Without an egg.
+easter|Μυρίζει αρνί σε όλη τη γειτονιά. Κάνω περιπολία.|The whole street smells of roast lamb. I’m on patrol.
+easter|Σαράντα μέρες νηστεία. Εσύ. Εγώ ρώτησα τον κάδο.|Forty days of fasting. For you. I asked the bin.
+may|Στεφάνι στο κεφάλι μου. Δεν είμαι πόρτα.|A wreath on my head. I am not a door.
+may|Μύρισα τα λουλούδια. Τα έφαγα. Τώρα τα βλέπεις στο χαλί.|I smelled the flowers. I ate them. Now see them on the rug.
+may|Εργατική Πρωτομαγιά. Απεργώ. Δηλαδή όπως πάντα.|Workers’ Day. I’m on strike. So, as usual.
+may|Μια μέλισσα με πέρασε για κήπο. Χωρίσαμε άσχημα.|A bee took me for a garden. We parted badly.
+fire|Πήδηξαν τη φωτιά. Εγώ πήδηξα το γεύμα τους.|They jumped over the fire. I jumped on their dinner.
+fire|Ζεστό σημείο επιτέλους. Κάποιος χορεύει μέσα στη θέση μου.|A warm spot at last. Someone is dancing in my place.
+fire|Έκαψαν το στεφάνι. Κρίμα που δεν κάηκε κι αυτό εδώ.|They burned the wreath. Pity they missed this one.
+fire|Τρεις ευχές, λένε. Τόνος, τόνος και ησυχία.|Three wishes, they say. Tuna, tuna and quiet.
+aug|Κάνει ζέστη. Κάποιος φταίει.|It’s hot. Somebody is to blame.
+aug|Με τα γυαλιά δεν βλέπεις πού κοιτάω. Στο πιάτο σου.|With the glasses on you can’t see where I look. At your plate.
+aug|Το κλαρίνο παίζει από χθες. Έκρυψα το κλαρίνο.|The clarinet has played since yesterday. I hid the clarinet.
+aug|Δεκαπενταύγουστος. Όλοι νησί. Επιτέλους μόνη μου με το ψυγείο.|Mid-August. Everyone’s on an island. Alone with the fridge at last.
+wine|Μου έβαλαν σταφύλια στο κεφάλι. Μοιάζω με φρουτιέρα που δαγκώνει.|They put grapes on my head. I look like a fruit bowl that bites.
+wine|Πατάνε σταφύλια με τα πόδια. Κι εμένα με διώχνουν από τον πάγκο.|They tread grapes with their feet. And they chase me off the counter.
+wine|Ο μούστος έκανε τον Μπάμπη να τραγουδήσει. Να απαγορευτεί.|The must made Babis sing. It should be banned.
+wine|Κοιμήθηκα στο βαρέλι. Ξύπνησα δύο μέρες μετά και με συμπαθούσα.|I slept in the barrel. I woke two days later and liked myself.
+oxi|Σήμερα λέτε όλοι «όχι». Το λέω από τη μέρα που γεννήθηκα.|Today you all say no. I have said it since the day I was born.
+oxi|Μου είπαν «έλα εδώ». ΟΧΙ. Χρόνια πολλά.|They said come here. NO. Happy holiday.
+oxi|Κρατάω σημαιάκι. Μόνο και μόνο για να το ρίξω.|I’m holding a little flag. Only so that I can drop it.
+oxi|Παρέλαση είδα. Εγώ περπατάω έτσι κάθε μέρα.|I saw the parade. I walk like that every day.
+hall|Το καπέλο της μάγισσας μού πάει. Μην το πεις σε κανέναν.|The witch’s hat suits me. Tell no one.
+hall|Με φοβήθηκε ένα φάντασμα. Ζήτησε συγγνώμη.|A ghost was scared of me. It apologised.
+hall|Φάρσα ή γύρος; Εγώ τα παίρνω και τα δύο.|Trick or gyros? I take both.
+hall|Η κολοκύθα χαμογελάει. Θα το διορθώσω.|The pumpkin is smiling. I will fix that.`.split('\n').map(l=>l.split('|')),CATP=`#: «Το βάζο πήδηξε μόνο του»~Αυτόπτης μάρτυρας είδε πόδι. Η γάτα δήλωσε ότι έχει τέσσερα και δεν ξέρει ποιο.|#: “The vase jumped by itself”~A witness saw a paw. The cat stated that she has four and can’t say which.
+Λείπουν έξι καλαμάκια. Χορτάτη: #~Η έρευνα σταμάτησε όταν η ύποπτη κοιμήθηκε πάνω στον φάκελο.|Six skewers missing. Full: #~The inquiry stopped when the suspect fell asleep on the file.
+#: πλημμύρα στην κουζίνα~Κάποιος άνοιξε τη βρύση με το πόδι. Μετά κάθισε και το παρακολούθησε ως το τέλος.|#: kitchen flooded~Someone opened the tap with a paw, then sat and watched it to the end.
+Έκλεισε ο δρόμος. Αιτία: #~Κάθισε στη μέση και πλύθηκε. Τα αυτοκίνητα περίμεναν δεκαοχτώ λεπτά.|Road closed. Reason: #~She sat in the middle and washed. The cars waited eighteen minutes.
+#: κατάληψη στην ταμειακή~Βγήκε απόδειξη για 88.888 κομμάτια γύρο. Ο πελάτης ζήτησε σακούλα.|#: till occupied~It printed a receipt for 88,888 gyros. The customer asked for a bag.
+Ντομάτες στον τοίχο. Ανακρίνεται: #~Ο Μπάμπης τα ονόμασε μοντέρνα τέχνη και έβαλε εισιτήριο.|Tomatoes on the wall. Questioned: #~Babis called it modern art and charges for entry.
+#: τρύπα στην τέντα~Η γάτα ήθελε να δει τον ουρανό. Τώρα τον βλέπουν και οι πελάτες.|#: hole in the awning~The cat wanted to see the sky. Now the customers see it too.
+Εξαφανίστηκε το τζατζίκι. Άσπρα μουστάκια: #~Η Τασούλα δεν θύμωσε. Ρώτησε αν ήθελε κι άλλο αλάτι.|Tzatziki vanished. White whiskers: #~Tasoula wasn’t angry. She asked if it needed more salt.
+#: ώρες ακρόασης στο σκαλί~Δεκατέσσερις περίμεναν στην ουρά για να τους αγνοήσει προσωπικά.|#: audience hours on the step~Fourteen people queued to be ignored in person.
+Χαλασμένη ζυγαριά. Πάνω της: #~Η ζυγαριά έγραψε «ένας τη φορά». Η γάτα το πήρε προσωπικά.|Broken scales. Sitting on them: #~The display said one at a time. The cat took it personally.
+#: τα έβαλε με το κλαρίνο~Το κλαρίνο έπαιξε τρεις νότες. Η τέταρτη ήταν δική της και κράτησε ως τα μεσάνυχτα.|#: at war with the clarinet~The clarinet played three notes. The fourth was hers and lasted till midnight.
+Απεργία στο κομπολόι του παππού. Χάντρες έχει: #~Βρέθηκαν δεκαεννιά κάτω από τον καναπέ. Οι άλλες είναι προς τα έξω.|Grandpa’s beads are gone. Holding them: #~Nineteen were found under the sofa. The rest are on their way out.
+#: νίκη επί της κουρτίνας~Ο αγώνας κράτησε δύο γύρους. Η κουρτίνα δεν ζήτησε ρεβάνς.|#: victory over the curtain~The match lasted two rounds. The curtain did not ask for a rematch.
+Τουρίστες φωτογράφισαν μνημείο. Ήταν: #~Δεν κουνήθηκε επί σαράντα λεπτά. Ο ξεναγός την έβαλε στην εποχή του χαλκού.|Tourists photographed a monument. It was: #~She did not move for forty minutes. The guide dated her to the Bronze Age.
+#: ανακάλυψη στο ψυγείο~Μπήκε στις εννιά και βγήκε στις έντεκα. Μέσα έμεινε ένα λεμόνι.|#: discovery in the fridge~She went in at nine and came out at eleven. One lemon was left.
+Κάλτσες χωρίς ζευγάρι. Συλλέκτρια: #~Η Βάσω αναγνώρισε τρεις δικές της. Τη μία την έψαχνε από το 1998.|Socks without a partner. Collector: #~Vaso recognised three of hers. She had been looking for one since 1998.
+#: νυχτερινή συναυλία~Το πρόγραμμα είχε ένα κομμάτι. Το κοινό πέταξε μία παντόφλα και ένα μπαγιάτικο ψωμί.|#: night concert~The programme had one piece. The audience threw a slipper and a stale loaf.
+Λερωμένη η νύφη. Πατουσάκια: #~Η νύφη Μαρίνα είπε ότι έτσι φαίνεται πιο ακριβό το φόρεμα.|Paw prints on a dress. They match: #~Marina says it makes the dress look more expensive.
+#: δίκη για ένα λουκάνικο~Η υπεράσπιση έφαγε το πειστήριο. Αθώα.|#: on trial for a sausage~The defence ate the evidence. Not guilty.
+Χάθηκε σκύλος. Τελευταία φορά τον είδε: #~Βρέθηκε πάνω σε δέντρο. Δεν ξέρει να ανεβαίνει σε δέντρα.|Lost dog. Last seen by: #~He was found up a tree. He can’t climb trees.
+#: ύπνος σε νωπό τσιμέντο~Ο δήμος σκέφτεται να το κρατήσει. Έχει σχήμα πίτας.|#: asleep in wet cement~The town may keep it. It has the shape of a pita.
+Σταμάτησε το ρολόι. Μέσα του: #~Επί δύο μέρες ήταν μεσημέρι. Κανείς δεν παραπονέθηκε.|The clock stopped. Inside it: #~It was noon for two days. Nobody complained.
+#: ληστεία στο ιχθυοπωλείο~Ο ψαράς θυμάται μόνο δύο μάτια. Και ότι του ζήτησε λεμόνι.|#: robbery at the fishmonger’s~The fishmonger remembers only two eyes, and being asked for lemon.
+Έπεσε το ίντερνετ. Στο καλώδιο: #~Η γειτονιά μίλησε μεταξύ της για πρώτη φορά. Τσακώθηκε αμέσως.|Internet down. On the cable: #~The neighbours talked for the first time. They argued at once.
+#: βουτιά στη μουστάρδα~Άφησε ίχνη ως το κρεβάτι του παππού. Ο παππούς ζήτησε και πατάτες.|#: a dive into the mustard~The trail led to Grandpa’s bed. Grandpa asked for chips as well.
+Πρωτιά σε διαγωνισμό σκύλων: #~Δεν είχε δηλώσει συμμετοχή. Απλώς οι άλλοι έφυγαν.|First prize at the dog show: #~She had not entered. The others simply left.
+#: αλεύρι παντού~Για μία ώρα είχαμε χιονισμένο τοπίο. Ο Μπάμπης πούλησε δύο σκι.|#: flour everywhere~For an hour we had a snowy landscape. Babis sold two pairs of skis.
+Ακυρώθηκε ο μεσημεριανός ύπνος. Υπεύθυνη: #~Ξύπνησε όλο τον δρόμο για να δείξει ότι κοιμάται.|Siesta cancelled. Responsible: #~She woke the whole street to show that she was sleeping.
+#: κήρυξε πόλεμο στην ηλεκτρική σκούπα~Η σκούπα κρύβεται στην αποθήκη. Οι διαπραγματεύσεις άρχισαν.|#: war on the vacuum cleaner~The vacuum is hiding in the storeroom. Talks have begun.
+Βρέθηκε το κλειδί του γείτονα. Το είχε: #~Ο γείτονας κοιμάται πια σπίτι του. Λέει ότι το μπαλκόνι είχε καλύτερη παρέα.|Neighbour’s key found. It was with: #~The neighbour sleeps indoors again. He says the balcony had better company.
+#: μόνη στη φωτογραφία του γάμου~Τριάντα καλεσμένοι, δύο ερωτευμένοι και μία ουρά μπροστά στον φακό.|#: alone in the wedding photo~Thirty guests, two in love, and one tail in front of the lens.
+Σκισμένη εφημερίδα. Αναγνώστρια: #~Δεν της άρεσε το άρθρο της περασμένης Κυριακής. Το κρατάμε υπόψη.|Torn newspaper. Reader: #~She did not like last Sunday’s article. We have taken note.
+#: παρέλυσε το ασανσέρ~Πατούσε όλα τα κουμπιά μία ώρα. Στον τρίτο κατέβηκε, δεν της άρεσε, ξαναμπήκε.|#: lift out of order~She pressed every button for an hour. She got off on the third floor, disliked it, and got back in.
+Έσπασε και το δεύτερο πιάτο. Το κοιτούσε: #~Οι πελάτες νόμιζαν ότι είναι γλέντι και άρχισαν να χορεύουν.|A second plate broke. Looking at it: #~The customers thought it was a party and started dancing.
+#: διοικητής για μία μέρα~Κάθισε στην καρέκλα του αστυνόμου. Τα παράπονα μειώθηκαν στο μηδέν.|#: chief for a day~She sat in the police chief’s chair. Complaints fell to zero.
+Χαμένες πίτες. Ζεστό κρεβάτι: #~Κοιμόταν πάνω σε δώδεκα. Η δέκατη τρίτη ήταν το μαξιλάρι.|Missing pitas. A warm bed: #~She was asleep on twelve of them. The thirteenth was the pillow.
+#: άγνωστη γλώσσα στον πίνακα του σχολείου~Ο δάσκαλος διάβασε «γρατζουνιά». Οι μαθητές ζήτησαν να διδάσκει αυτή.|#: unknown language on the school board~The teacher read it as scratches. The pupils asked for her to teach.
+Σάλτσα στην οροφή. Χωρίς σχόλια: #~Ο Στέλιος ορκίζεται ότι έλειπε τρία δευτερόλεπτα.|Sauce on the ceiling. No comment: #~Stelios swears he was away for three seconds.
+#: κατέβασε την μπουγάδα~Βρέθηκε να φοράει μια νυχτικιά. Της πάει, λένε οι γείτονες.|#: brought down the washing~She was found wearing a nightgown. It suits her, say the neighbours.
+Ο ταχυδρόμος παραιτήθηκε. Αιτία: #~Τον περίμενε κάθε πρωί. Χωρίς να κάνει τίποτα. Αυτό ήταν το χειρότερο.|The postman quit. Reason: #~She waited for him every morning, doing nothing. That was the worst part.
+#: βραβείο εργαζόμενης του μήνα~Δεν έχει δουλέψει ποτέ. Κανείς δεν τόλμησε να ψηφίσει άλλον.|#: employee of the month~She has never worked. Nobody dared vote for anyone else.
+Λάδι στο πάτωμα, τρεις στον ορθοπεδικό. Περνούσε από εκεί: #~Αυτή δεν γλίστρησε. Το τόνισε τρεις φορές.|Oil on the floor, three at the doctor’s. Passing by: #~She did not slip. She stressed this three times.
+#: άδειασε το ενυδρείο~Το ψάρι είναι καλά. Μένει πια στην γκαζόζα και ζητάει ησυχία.|#: aquarium emptied~The fish is fine. It now lives in the lemonade jug and wants peace.
+Σήμερα δεν έγινε τίποτα. Ανησυχία: #~Η γάτα ήταν ήσυχη όλη τη βδομάδα. Οι κάτοικοι κλειδώνουν.|Nothing happened today. Worrying: #~The cat was quiet all week. People are locking their doors.
+#: μπήκε στη χύτρα~Ευτυχώς ήταν άδεια. Βγήκε προσβεβλημένη και ζήτησε τον μάγειρα.|#: got into the pot~Luckily it was empty. She came out offended and asked for the cook.
+Μυστηριώδη πατουσάκια σε εβδομήντα αυτοκίνητα. Βόλτα έκανε: #~Το πλυντήριο της γειτονιάς της έστειλε λουλούδια.|Mysterious paw prints on seventy cars. Out for a walk: #~The local car wash sent her flowers.
+#: πήρε το τηλέφωνο~Κάλεσε τον δήμαρχο, νιαούρισε και έκλεισε. Το αίτημα εγκρίθηκε.|#: got hold of the phone~She rang the mayor, meowed and hung up. The request was approved.
+Τέλος οι πλαστικές καρέκλες. Νύχια έχει: #~Ήταν τέσσερις. Τώρα είναι τρεις και μία συγγνώμη.|No more plastic chairs. The claws belong to: #~There were four. Now there are three and an apology.
+#: προβλέπει τον καιρό~Όταν ξύνει το αυτί, βρέχει. Όταν ξύνει τον Τάκη, πάλι βρέχει.|#: weather forecaster~When she scratches her ear, it rains. When she scratches Takis, it also rains.
+Άδειο το μπουκάλι με το λάδι. Γυαλίζει: #~Δεν πιάνεται πια από πουθενά. Το δοκίμασαν πέντε.|Oil bottle empty. Shining: #~Nobody can get hold of her any more. Five people tried.
+#: μπήκε σε λεωφορείο για Αθήνα~Γύρισε το βράδυ. Λέει ότι έχει φασαρία και ακριβό ψάρι.|#: took a bus to Athens~She was back by night. She says it is noisy and the fish is expensive.
+Έσβησαν τα φώτα στο γλέντι. Στον διακόπτη: #~Χόρεψαν όλοι στα τυφλά. Δύο αρραβωνιάστηκαν κατά λάθος.|Lights out at the party. At the switch: #~Everyone danced in the dark. Two got engaged by mistake.
+#: έφαγε την απόδειξη~Η Χαρά ζήτησε απόδειξη για την απόδειξη. Τη φάγανε κι αυτή.|#: ate the receipt~Hara asked for a receipt for the receipt. That was eaten too.
+Κλειστό το περίπτερο. Μέσα κοιμάται: #~Ο περιπτεράς πουλάει από το παράθυρο και μιλάει ψιθυριστά.|Kiosk closed. Asleep inside: #~The owner sells through the window and whispers.
+#: έκοψε την κορδέλα στα εγκαίνια~Με τα δόντια, μία μέρα νωρίτερα. Ο δήμαρχος έκοψε τον αέρα.|#: cut the ribbon at the opening~With her teeth, a day early. The mayor cut the air.
+Διπλή χρέωση στο ταμείο. Στα πλήκτρα κάθεται: #~Κανείς δεν ζήτησε τα ρέστα του. Τους κοιτούσε.|Charged twice at the till. Sitting on the keys: #~Nobody asked for their change. She was watching them.
+#: έστησε παγίδα με σπάγκο~Πιάστηκαν δύο πελάτες, ένας θείος και μία σκάλα.|#: set a trap with string~It caught two customers, an uncle and a ladder.
+Μισή τούρτα στα γενέθλια του Γιαννάκη. Χόρτασε η: #~Έσβησε και τα κεράκια. Με την ουρά. Θα μεγαλώσει πάλι.|Half a cake at Yannakis’ birthday. The other half: #~She also put out the candles. With her tail. It will grow back.
+#: παράπονα για το άγαλμα της πλατείας~Κάθισε στο κεφάλι του. Ο ήρωας δείχνει πια πιο σοβαρός.|#: complaints about the statue in the square~She sat on its head. The hero now looks more serious.
+Συνέντευξη με τη γάτα της χρονιάς: #~Ερώτηση: «Μετανιώνετε για κάτι;» Απάντηση: έριξε το μικρόφωνο.|Interview with the cat of the year: #~Question: any regrets? Answer: she knocked over the microphone.`.split('\n');

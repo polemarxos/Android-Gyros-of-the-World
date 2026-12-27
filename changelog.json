@@ -1,5 +1,27 @@
 [
   {
+    "version": "1.10.0",
+    "date": "2026-12-27",
+    "changes": [
+      "Your friends’ cats come to visit, one a day, and you read what the two cats think of each other",
+      "Sooner or later they fight, in a proper cartoon ball of dust",
+      "Pick your cat’s fur: orange, grey, black, white or calico",
+      "She sits somewhere else every day",
+      "In every holiday she wears a costume, unwillingly, and has something to say about it",
+      "The Sunday paper has a column about what your cat broke this week",
+      "For a friend’s cat to come, your friend needs this version too and a name for the cat"
+    ],
+    "changes_el": [
+      "Οι γάτες των φίλων σου έρχονται επίσκεψη, μία τη μέρα, και διαβάζεις τι σκέφτεται η καθεμία για την άλλη",
+      "Αργά ή γρήγορα τσακώνονται, σε κανονικό συννεφάκι των καρτούν",
+      "Διάλεξε γούνα για τη γάτα σου: πορτοκαλί, γκρι, μαύρη, άσπρη ή τρίχρωμη",
+      "Κάθε μέρα κάθεται κάπου αλλού",
+      "Σε κάθε γιορτή φοράει στολή, με το ζόρι, και το σχολιάζει",
+      "Η εφημερίδα της Κυριακής έχει στήλη με τις ζημιές της γάτας σου",
+      "Για να έρθει η γάτα ενός φίλου, χρειάζεται κι εκείνος αυτή την έκδοση και όνομα στη γάτα του"
+    ]
+  },
+  {
     "version": "1.9.2",
     "date": "2026-12-27",
     "changes": [

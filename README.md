@@ -8,26 +8,31 @@
 <img src="art/shots/2.jpg" width="24%" alt="The relatives">
 <img src="art/shots/3.jpg" width="24%" alt="The map of Greece">
 <img src="art/shots/4.jpg" width="24%" alt="October 28th in Thessaloniki, with a big NO sign"></p>
+<p><img src="art/shots/5.jpg" width="24%" alt="A friend’s cat comes to visit">
+<img src="art/shots/6.jpg" width="24%" alt="The two cats fight in a ball of dust">
+<img src="art/shots/7.jpg" width="24%" alt="The shelf with everything the cat has brought">
+<img src="art/shots/8.jpg" width="24%" alt="Your cat gives you the evil eye"></p>
 
 ## Ελληνικά
 
 Ένα αστείο idle παιχνίδι για Android με θέμα το σουβλάκι, στα ελληνικά και στα αγγλικά. Ξεκινάς με μια καντίνα στο Πάπιγκο, βάζεις τους συγγενείς να δουλέψουν, πουλάς την αλυσίδα για τις συνταγές της γιαγιάς και ταξιδεύεις ως τη Μύκονο.
 
 - **24 αληθινά μέρη της Ελλάδας**, το καθένα με δικά του μαγαζιά, κανόνα, ήχο και σουβενίρ
-- **Ζωντανός δρόμος**: περαστικοί που περπατάνε, υπάλληλοι που δουλεύουν, σύννεφα, πουλιά και μια γάτα που θέλει χάδια
+- **Ζωντανός δρόμος**: περαστικοί που περπατάνε, υπάλληλοι που δουλεύουν, σύννεφα και πουλιά
 - **Οι συγγενείς δουλεύουν για σένα**, ακόμα και όταν το παιχνίδι είναι κλειστό
 - **Η σύζυγος Χαρά** κρατάει το ταμείο και **ο κουμπάρος Ηλίας** συντηρεί τα μαγαζιά
 - **Πάνω από 1.400 ατάκες με φωνή**, στα ελληνικά: συγγενείς, περαστικοί, διάλογοι και η οικογενειακή ιστορία
 - **240 ντόπιοι** για να μαζέψεις στο άλμπουμ
 - **11 γιορτές** στις αληθινές ημερομηνίες τους, με στολισμό, δώρα και δικούς τους περαστικούς, και αντίστροφη μέτρηση για την αλλαγή του χρόνου
-- **2.500 κριτικές πελατών**, ποτέ η ίδια δύο φορές, και απαντάς εσύ
-- **2.400 ευτράπελα** που έγιναν όσο έλειπες, ποτέ το ίδιο δύο φορές
+- **2.500 κριτικές πελατών**, αρκετές για έναν χρόνο, και απαντάς εσύ
+- **2.400 ευτράπελα** που έγιναν όσο έλειπες, 100 για κάθε τόπο
 - **Η δική σου σπεσιαλιτέ**: φτιάχνεις το δικό σου τυλιχτό και το βλέπουν οι φίλοι σου
 - **Το τετράδιο του παππού** με 24 αληθινές τοπικές συνταγές
 - **Στολίζεις τα μαγαζιά** με όνομα, τέντα και 31 στολίδια, τα 24 από τους τόπους που τελειώνεις
-- **Εφημερίδα κάθε Κυριακή** με αστείες ειδήσεις, τα δικά σου νέα και τα νέα της παρέας, και αρχείο με όλα τα φύλλα
+- **Εφημερίδα κάθε Κυριακή** με αστείες ειδήσεις, τα δικά σου νέα, τα νέα της παρέας και τις ζημιές της γάτας, και αρχείο με όλα τα φύλλα
 - **Η ομαδική της οικογένειας**: κάθε μέρα μια καινούρια κουβέντα στο κινητό, πάνω από 6.000 μηνύματα, και απαντάς κι εσύ
-- **Η γάτα σου**: έχει όνομα, κολάρο και γνώμη για σένα. Κάθε μέρα φέρνει κάτι για το ράφι της, που χωράει 100 αντικείμενα
+- **Η γάτα σου**: έχει όνομα, γούνα, κολάρο και γνώμη για σένα. Κάθε μέρα κάθεται αλλού και φέρνει κάτι για το ράφι της, που χωράει 100 αντικείμενα. Στις γιορτές φοράει στολή, με το ζόρι
+- **Οι γάτες των φίλων** έρχονται επίσκεψη, λένε τι σκέφτονται η μία για την άλλη και τσακώνονται σε συννεφάκι
 - **Μια οικογενειακή φωτογραφία** από κάθε τόπο, που μπορείς να στείλεις σε φίλους
 - **Παρέα με φίλους**: δοκιμάζεις το τυλιχτό τους και τους λες τη γνώμη σου, τους κάνεις φάρσες, κάθονται στο τραπέζι σου και βγαίνετε όλοι μια φωτογραφία
 - Κατάταξη με φίλους, έπαθλα, αποθήκευση στο cloud και ειδοποιήσεις που δεν έρχονται ποτέ νύχτα
@@ -41,20 +46,21 @@
 A funny idle tycoon for Android about souvlaki, in Greek and English. Start with a food truck in Papingo, put your relatives to work, sell the chain for Grandma's recipes and travel all the way to Mykonos.
 
 - **24 real Greek places**, each with its own shops, rule, street sound and souvenir
-- **A living street**: people walking by, others at work in the shops, clouds, birds and a cat that wants to be stroked
+- **A living street**: people walking by, others at work in the shops, clouds and birds
 - **Your relatives work for you**, even while the game is closed
 - **Your wife Hara** runs the till and **Ilias the electrician** looks after the shops
 - **More than 1,400 spoken lines**, in Greek with English text: relatives, passers-by, dialogues and the family story
 - **240 locals** to collect in an album
 - **11 holidays** on their real dates, with decorations, presents and passers-by of their own, and a countdown to the New Year
-- **2,500 customer reviews**, never the same one twice, and you write back
-- **2,400 mishaps** that happened while you were away, never the same one twice
+- **2,500 customer reviews**, enough for a year, and you write back
+- **2,400 mishaps** that happened while you were away, 100 for every place
 - **Your own speciality**: make your own wrap for your friends to see
 - **Grandpa's notebook** with 24 real local recipes
 - **Decorate your shops** with a name, an awning and 31 ornaments, 24 of them from the places you finish
-- **A newspaper every Sunday** with silly news, your own and your crew's, and an archive of every issue
+- **A newspaper every Sunday** with silly news, your own and your crew's, whatever the cat broke, and an archive of every issue
 - **The family group chat**: a new conversation on the phone every day, more than 6,000 messages, and you answer too
-- **Your cat**: she has a name, a collar and an opinion of you. Every day she brings something for her shelf, which holds 100 finds
+- **Your cat**: she has a name, a fur, a collar and an opinion of you. Every day she sits somewhere else and brings something for her shelf, which holds 100 finds. In the holidays she wears a costume, unwillingly
+- **Your friends’ cats** come to visit, say what they think of each other and fight in a ball of dust
 - **A family photo** from every place, ready to send to friends
 - **A crew of friends**: taste their wraps and tell them what you think, play pranks, have them at your table and take a photo all together
 - A ranking with friends, awards, cloud save, and notifications that never come at night
