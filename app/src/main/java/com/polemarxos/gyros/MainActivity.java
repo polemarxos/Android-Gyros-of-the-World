@@ -132,6 +132,8 @@ public class MainActivity extends Activity {
     }
 
     class Droid {
+        @JavascriptInterface public void hold(String k, String s) { Kept.put(getApplicationContext(), k, s); }
+        @JavascriptInterface public String held(String k) { return Kept.all(getApplicationContext(), k); }
         @JavascriptInterface public void plan(String json) { Notes.plan(getApplicationContext(), json); }
         @JavascriptInterface public String wants() { String s = MainActivity.this.go; MainActivity.this.go = ""; return s; }     // told once
         @JavascriptInterface public void askNotify() {

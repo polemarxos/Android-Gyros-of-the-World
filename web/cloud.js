@@ -5,8 +5,8 @@
 const D=window.Droid,ON=!!D||/[?&]cloud\b/.test(location.search);window.CLOUDROW=()=>'';window.CLOUDBIND=()=>{};if(!ON)return;
 const U=GAME.ui,{modal,shut,mbtn,on,toast,TL,esc}=U,URLB='wss://boardgamesagk.duckdns.org/mqtt',ROOT='bg/gyros/v1/',ITER=210000,AZ='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const te=new TextEncoder,td=new TextDecoder,b64=a=>{let s='';for(const x of new Uint8Array(a))s+=String.fromCharCode(x);return btoa(s)},un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
-let C={};try{C=JSON.parse(localStorage.gyros_cloud||'{}')||{}}catch(e){}if(!C.dev)C.dev=b64(rnd(6));
-const keep=()=>{try{localStorage.gyros_cloud=JSON.stringify(C)}catch(e){}};keep();
+let C=null;for(const f of[()=>localStorage.gyros_cloud,()=>GAME.heldF('cloud')[0]])if(!C||!C.dev)try{C=JSON.parse(f()||'null')}catch(e){}if(!C||typeof C!='object')C={};if(!C.dev)C.dev=b64(rnd(6));
+const keep=()=>{const s=JSON.stringify(C);try{localStorage.gyros_cloud=s}catch(e){}GAME.holdF('cloud',s)};keep();
 /* ---- a very small MQTT client: open, do the work, close ---- */
 const str=s=>{const b=te.encode(s);return[b.length>>8,b.length&255,...b]};
 const pkt=(h,b)=>{const o=[h];let l=b.length;do{const d=l%128;l=l>>7;o.push(d|(l?128:0))}while(l);return new Uint8Array([...o,...b])};
@@ -36,12 +36,14 @@ async function enter(user,secret,rec,npw){const id=await hash('gyros-user:'+user
 /* ---- the save itself ---- */
 let lastTxt='',busy=0;
 const core=s=>s.replace(/"at":\d+/,'');
-async function up(){if(!C.key||busy)return;busy=1;try{const s=GAME.pack(),t=Date.now(),d=await seal(await raw(un(C.key)),te.encode(s));await net(async n=>{const a=await n.get('acct/'+C.id);if(a)C.acct=a;else if(C.acct)await n.put('acct/'+C.id,C.acct);await n.put('save/'+C.id,{v:1,t,dev:C.dev,d})});lastTxt=core(s);C.t=t;keep()}finally{busy=0}}
+/* all the money ever made: it only grows, so a smaller number means that progress was lost, and then nothing is sent without asking */
+const made=s=>{try{return+JSON.parse(s).life||0}catch(e){return 0}},less=n=>(n||0)>made(GAME.pack())*1.0001+1;
+async function up(){if(!C.key||busy)return;busy=1;try{const s=GAME.pack(),t=Date.now(),d=await seal(await raw(un(C.key)),te.encode(s));await net(async n=>{const a=await n.get('acct/'+C.id);if(a)C.acct=a;else if(C.acct)await n.put('acct/'+C.id,C.acct);await n.put('save/'+C.id,{v:1,t,dev:C.dev,d})});lastTxt=core(s);C.t=t;C.l=made(s);keep()}finally{busy=0}}
 async function down(){const r=await net(n=>n.get('save/'+C.id));if(!r)return null;try{return{t:r.t,dev:r.dev,s:td.decode(await open(await raw(un(C.key)),r.d))}}catch(e){throw err('broken')}}
 const info=s=>{try{const o=JSON.parse(s);return`${o.area+1}. ${U.pn(o.area)} · ${U.eur(o.cash)}`}catch(e){return'?'}},when=t=>new Date(t).toLocaleString(TL('el-GR','en-GB'),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 let asking=0;
 function choose(r,after){asking=1;modal(`<h2>${TL('Ποια πρόοδο κρατάμε;','Which progress do we keep?')}</h2><p>${TL('Στο cloud υπάρχει διαφορετική πρόοδος από αυτή του κινητού.','The cloud has a different one from this phone.')}</p><div class="row"><b>${TL('Στο cloud','In the cloud')}</b>${esc(info(r.s))}<br><small>${when(r.t)}</small></div><div class="row"><b>${TL('Σε αυτό το κινητό','On this phone')}</b>${esc(info(GAME.pack()))}</div>${mbtn('c',TL('Κράτα αυτή του cloud','Keep the cloud’s'))}${mbtn('p',TL('Κράτα αυτή του κινητού','Keep the phone’s'),'w')}`,b=>on(b,{
- c:()=>{asking=0;shut();try{GAME.load(r.s);C.t=r.t;keep();lastTxt=core(r.s)}catch(e){toast(MSG.broken())}after&&after()},p:()=>{asking=0;shut();up().then(()=>toast(TL('Αποθηκεύτηκε στο cloud','Saved to the cloud')),fail);after&&after()}}))}
+ c:()=>{asking=0;shut();try{GAME.load(r.s);C.t=r.t;C.l=made(r.s);keep();lastTxt=core(r.s)}catch(e){toast(MSG.broken())}after&&after()},p:()=>{asking=0;shut();up().then(()=>toast(TL('Αποθηκεύτηκε στο cloud','Saved to the cloud')),fail);after&&after()}}))}
 const MSG={net:()=>TL('Δεν βρίσκω τον server. Έλεγξε το ίντερνετ.','Can’t reach the server. Check your internet.'),taken:()=>TL('Το όνομα υπάρχει ήδη. Διάλεξε άλλο.','That name is taken. Pick another.'),nouser:()=>TL('Δεν υπάρχει τέτοιο όνομα.','There is no such name.'),badp:()=>TL('Λάθος κωδικός.','Wrong password.'),badr:()=>TL('Λάθος κλειδί ανάκτησης.','Wrong recovery key.'),broken:()=>TL('Η αποθήκευση στο cloud δεν διαβάζεται. Η πρόοδος στο κινητό είναι εντάξει.','The cloud save can’t be read. Your phone’s progress is fine.'),
  u:()=>TL('Το όνομα θέλει 3 ως 16 λατινικά γράμματα ή αριθμούς.','The name needs 3 to 16 letters or digits.'),p:()=>TL('Ο κωδικός θέλει τουλάχιστον 8 χαρακτήρες.','The password needs at least 8 characters.'),same:()=>TL('Οι δύο κωδικοί δεν είναι ίδιοι.','The two passwords are not the same.')};
 const say=e=>(MSG[e.message]||MSG.net)(),fail=e=>toast(say(e));
@@ -53,8 +55,8 @@ function key(R){modal(`<h2>${TL('Κλειδί ανάκτησης','Recovery key'
 function panel(){if(!C.key)return modal(`<h2>Cloud save</h2><p>${TL('Κράτα την πρόοδό σου ασφαλή και συνέχισε σε άλλο κινητό. Κλειδώνεται με τον κωδικό σου πριν φύγει από το κινητό.','Keep your progress safe and go on with another phone. It is locked with your password before it leaves the phone.')}</p>${mbtn('n',TL('Νέος λογαριασμός','New account'))}${mbtn('i',TL('Έχω λογαριασμό','I have an account'),'w')}${mbtn('x',TL('Πίσω','Back'),'w')}`,b=>on(b,{n:()=>form('new'),i:()=>form('in'),x:U.settings}));
  modal(`<h2>Cloud save</h2><p>${TL('Συνδεδεμένος ως','Signed in as')} <b>${esc(C.user)}</b></p><p>${C.t?TL('Τελευταία αποθήκευση: ','Last saved: ')+when(C.t):''}</p>${mbtn('s',TL('Αποθήκευση τώρα','Save now'))}${mbtn('d',TL('Πάρε την πρόοδο του cloud','Get the cloud’s progress'),'w')}${mbtn('o',TL('Αποσύνδεση','Sign out'),'w')}${mbtn('x',TL('Πίσω','Back'),'w')}`,b=>on(b,{s:()=>up().then(()=>{toast(TL('Αποθηκεύτηκε στο cloud','Saved to the cloud'));b.isConnected&&panel()},fail),d:()=>down().then(r=>r?choose(r):toast(TL('Δεν υπάρχει κάτι στο cloud ακόμα.','Nothing in the cloud yet.')),fail),o:()=>{C={dev:C.dev};keep();panel()},x:U.settings}))}
 /* saves by itself: every 2 minutes if something changed, and when the game goes to the back */
-let ready=0;const auto=()=>{if(ready&&C.key&&!asking&&core(GAME.pack())!=lastTxt)up().catch(()=>{})};setInterval(auto,120000);
-async function first(){if(!C.key){ready=1;return}try{const r=await down();if(r&&r.dev!=C.dev&&r.t>(C.t||0)){const ask=()=>{if(document.querySelector('#modal').hidden)choose(r,()=>ready=1);else setTimeout(ask,1500)};return ask()}ready=1}catch(e){if(e.message=='net')setTimeout(first,60000);else ready=1}}
+let ready=0;const auto=()=>{if(!ready||!C.key||asking)return;if(less(C.l)){ready=0;return first()}if(core(GAME.pack())!=lastTxt)up().catch(()=>{})};setInterval(auto,120000);
+async function first(){if(!C.key){ready=1;return}try{const r=await down();if(r&&(r.dev!=C.dev&&r.t>(C.t||0)||less(made(r.s)))){const ask=()=>{if(document.querySelector('#modal').hidden)choose(r,()=>ready=1);else setTimeout(ask,1500)};return ask()}ready=1}catch(e){if(e.message=='net')setTimeout(first,60000);else if(!less(C.l)&&GAME.st().made>0)ready=1}}
 setTimeout(first,1500);
 /* ---- notifications of the phone ---- */
 let N;try{N=localStorage.gyros_note}catch(e){}

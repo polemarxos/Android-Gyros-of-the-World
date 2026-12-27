@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.6.3",
+    "date": "2026-12-27",
+    "changes": [
+      "Fixed: after the first newspaper the game started from the beginning every time it was opened",
+      "A second copy of your progress on the phone",
+      "The cloud save asks first if the phone has less progress than the cloud"
+    ],
+    "changes_el": [
+      "Διόρθωση: μετά την πρώτη εφημερίδα το παιχνίδι ξεκινούσε από την αρχή κάθε φορά που άνοιγε",
+      "Δεύτερο αντίγραφο της προόδου σου στο κινητό",
+      "Το cloud save ρωτάει πρώτα, αν το κινητό έχει λιγότερη πρόοδο από το cloud"
+    ]
+  },
+  {
     "version": "1.6.2",
     "date": "2026-12-26",
     "changes": [
