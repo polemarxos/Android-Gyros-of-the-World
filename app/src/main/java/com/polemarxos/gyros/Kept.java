@@ -18,7 +18,7 @@ class Kept {
     private static final ExecutorService LINE = Executors.newSingleThreadExecutor();
     private static final long[] AGE = {30 * 60000L, 24 * 3600000L};
 
-    static boolean ok(String k) { return "save".equals(k) || "cloud".equals(k); }
+    static boolean ok(String k) { return "save".equals(k) || "cloud".equals(k) || "undo".equals(k); }
     private static File file(Context c, String k, int i) { return new File(new File(c.getFilesDir(), "kept"), k + i + ".json"); }
 
     static void put(Context c, String k, String s) {

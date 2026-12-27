@@ -1,5 +1,25 @@
 [
   {
+    "version": "1.8.0",
+    "date": "2026-12-27",
+    "changes": [
+      "People really walk now, each at their own pace",
+      "The people in the shops work: they cut, sweep, serve, dance and play dice, in all 24 places",
+      "Clouds, birds and a cat in the street",
+      "Windows and pages open with a movement",
+      "Stroke the cat in the street: once a day it counts for its award",
+      "Settings: older copies of your progress on the phone, to go back when you want"
+    ],
+    "changes_el": [
+      "Οι άνθρωποι περπατάνε αληθινά, ο καθένας με τον ρυθμό του",
+      "Στα μαγαζιά δουλεύουν: κόβουν, σκουπίζουν, σερβίρουν, χορεύουν και παίζουν ζάρια, και στους 24 τόπους",
+      "Σύννεφα, πουλιά και μια γάτα στον δρόμο",
+      "Τα παράθυρα και οι σελίδες ανοίγουν με κίνηση",
+      "Χάιδεψε τη γάτα του δρόμου: μετράει μία φορά τη μέρα για το έπαθλό της",
+      "Ρυθμίσεις: παλιότερα αντίγραφα της προόδου σου στο κινητό, για να γυρίζεις όποτε θέλεις"
+    ]
+  },
+  {
     "version": "1.6.4",
     "date": "2026-12-27",
     "changes": [

@@ -14,6 +14,7 @@
 Ένα αστείο idle παιχνίδι για Android με θέμα το σουβλάκι, στα ελληνικά και στα αγγλικά. Ξεκινάς με μια καντίνα στο Πάπιγκο, βάζεις τους συγγενείς να δουλέψουν, πουλάς την αλυσίδα για τις συνταγές της γιαγιάς και ταξιδεύεις ως τη Μύκονο.
 
 - **24 αληθινά μέρη της Ελλάδας**, το καθένα με δικά του μαγαζιά, κανόνα, ήχο και σουβενίρ
+- **Ζωντανός δρόμος**: περαστικοί που περπατάνε, υπάλληλοι που δουλεύουν, σύννεφα, πουλιά και μια γάτα που θέλει χάδια
 - **Οι συγγενείς δουλεύουν για σένα**, ακόμα και όταν το παιχνίδι είναι κλειστό
 - **Η σύζυγος Χαρά** κρατάει το ταμείο και **ο κουμπάρος Ηλίας** συντηρεί τα μαγαζιά
 - **Πάνω από 1.400 ατάκες με φωνή**, στα ελληνικά: συγγενείς, περαστικοί, διάλογοι και η οικογενειακή ιστορία
@@ -39,6 +40,7 @@
 A funny idle tycoon for Android about souvlaki, in Greek and English. Start with a food truck in Papingo, put your relatives to work, sell the chain for Grandma's recipes and travel all the way to Mykonos.
 
 - **24 real Greek places**, each with its own shops, rule, street sound and souvenir
+- **A living street**: people walking by, others at work in the shops, clouds, birds and a cat that wants to be stroked
 - **Your relatives work for you**, even while the game is closed
 - **Your wife Hara** runs the till and **Ilias the electrician** looks after the shops
 - **More than 1,400 spoken lines**, in Greek with English text: relatives, passers-by, dialogues and the family story

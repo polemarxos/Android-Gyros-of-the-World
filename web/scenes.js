@@ -38,6 +38,9 @@ mykonos:()=>sea(-90,'#2fa3cf')+P('M-4 0v-66q120 -46 270 -34q90 4 150 -20v120z','
 };
 /* house styles for the shops: body(w,h) */
 const STY={stone:['#b9b3a8','#8a8c94'],timber:['#efe0c4','#b5493a'],brick:['#c98a63','#a8503c'],neo:['#f3c15e','#b5493a'],flat:['#f0dcc0','#d9cbb8'],pelion:['#ffffff','#8a8c94'],venet:['#f2b37a','#b5493a'],medieval:['#d6b27c','#a8503c'],cyc:['#ffffff','#ffffff'],cave:['#ffe9e0','#ffffff'],grey:['#c4bdb0','#b5493a']};
+/* who stands at the door of a shop that shows nobody in its window (only on the living street) */
+function helper(f,x,g,sig){if(!ACTS||f=='food'||f=='cafe'||f=='club')return'';const r=rng(x*13+5);r();const z=f=='room'?'sweep':f=='boat'?'wave':r()<.68?'show':'sweep',l=['','long','cap','bun','curl','bald'][r()*6|0];
+ return live(z,138,0,.86,{k:l,mou:l=='bald'||!l&&r()<.5?1:0,hair:l=='bald'||l=='bun'?'#8d8a96':['#3a2430','#7b3f22','#20151f','#e0b040'][r()*4|0],skin:['#eeb58a','#d99a6c','#f3c6a0'][r()*3|0],shirt:['#ffffff','#5b8bd0','#ffd34d','#4fb865','#ff8a2a','#c7566b'][r()*6|0],capc:sig,apron:f=='room'||f=='boat'?0:1,g})}
 function house(st,s,x=7){const name=DCO&&DCO[0]||s[G.lang],front=s.f,sig=s.c,gl=GLYPH[s.g],col=null;const[wa,ro]=STY[st],w=170,h=112;const c=col||wa;let o='';
  if(st=='cave')o+=P(`M0 0v-70q0-46 85-46t85 46v70z`,c)+P('M108 -108a26 26 0 0 1 52 0z','#2f74c9');
  else if(st=='cyc')o+=R(0,-h,w,h,c,7)+R(110,-h-26,52,28,c,5)+L('M116 -86h40','#e4e8ee',3);
@@ -50,17 +53,17 @@ function house(st,s,x=7){const name=DCO&&DCO[0]||s[G.lang],front=s.f,sig=s.c,gl=
   else o+=P(`M-10 ${-h}L18 ${-h-26}H${w-18}L${w+10} ${-h}z`,ro)+(st=='stone'||st=='pelion'?[8,16].map(k=>L(`M${4+k*.4} ${-h-k}H${w-4-k*.4}`,'#6d6f78',1.6)).join(''):L(`M6 ${-h-9}H${w-6}M12 ${-h-18}H${w-12}`,'#8d3a2e',1.6));
   if(st=='timber')o+=R(6,-h,158,8,'#7a4a30',0,1.6)+[10,60,110,156].map(X=>L(`M${X} ${-h+6}v26`,'#7a4a30',4)).join('');
   if(st=='venet')o+=[14,134].map(X=>R(X,-h+8,20,20,'#3f8f7a',1,1.6)).join('')}
- const F={food:()=>R(14,-64,92,50,'#ffdf94',3)+G_(38,-16,spit(34),.9)+man(74,-12,{shirt:'#fff',apron:1,k:'cap',capc:sig,z:.9})+R(10,-20,100,20,sig,2),oven:()=>P('M18 0v-34q0-26 32-26t32 26V0z','#a5553b')+P('M28 0v-28q0-20 22-20t22 20V0z','#ff8a2a')+P('M38 0q-2-14 6-20 2 8 6 10 2-10 8-14 10 14 4 24z','#ffe06a',0),
+ const F={food:()=>R(14,-64,92,50,'#ffdf94',3)+who('meat',38,-16,.9,34,-20)+who('grill',74,-12,.9,{shirt:'#fff',apron:1,k:'cap',capc:sig},-20)+R(10,-20,100,20,sig,2),oven:()=>P('M18 0v-34q0-26 32-26t32 26V0z','#a5553b')+P('M28 0v-28q0-20 22-20t22 20V0z','#ff8a2a')+(ACTS?live('fire',50,0,1):P('M38 0q-2-14 6-20 2 8 6 10 2-10 8-14 10 14 4 24z','#ffe06a',0)),
   sweet:()=>R(14,-62,92,48,'#ffe9c4',3)+[0,1].map(j=>L(`M16 ${-38+j*22}h88`,INK,1.6)+[0,1,2].map(i=>G_(30+i*30,-48+j*22,gl(),.7)).join('')).join('')+R(10,-14,100,14,sig,2),
   fish:()=>R(12,-60,96,60,'#ffdf94',3)+[0,1,2].map(i=>G_(32+i*28,-44,[-5,-2,2,5].map(k=>L(`M${k*.8} 4q${k*1.2} 8 ${k} 17`,INK,3.4)+L(`M${k*.8} 4q${k*1.2} 8 ${k} 17`,'#c7566b',1.8)).join('')+C(0,2,5,'#c7566b',1.4))).join('')+R(8,-18,104,18,'#dfeef4',2)+[0,1,2].map(i=>P(`M${18+i*30} -10q9-8 18 0l6-4v8l-6-4q-9 8-18 0z`,['#8fb0c4','#e98f6b','#8fb0c4'][i],1.3)).join(''),
-  cafe:()=>R(14,-62,58,46,'#ffe09a',2)+L('M43 -62v46',INK,1.8)+man(88,0,{k:'bald',mou:1,hair:'#ddd',shirt:sig,z:.9})+R(28,-22,34,5,'#c98a4d',1,1.6)+L('M45 -17V0',INK,3)+P('M36 -22v-8h12v8zM48 -29q6 1 0 5',"#fff",1.4),
-  club:()=>P('M16 0v-44q0-24 46-24t46 24V0z',sig)+C(62,-46,13,'#dfe6ff')+L('M62 -70v12M50 -46h24M62 -58v24',INK,1.2)+man(38,0,{hair:'#20151f',shirt:'#fff',z:.85})+man(88,0,{k:'long',hair:'#e0b040',shirt:'#ffd34d',z:.85}),
+  cafe:()=>R(14,-62,58,46,'#ffe09a',2)+L('M43 -62v46',INK,1.8)+who('think',88,0,.9,{k:'bald',mou:1,hair:'#ddd',shirt:sig,fl:1})+R(28,-22,34,5,'#c98a4d',1,1.6)+L('M45 -17V0',INK,3)+P('M36 -22v-8h12v8zM48 -29q6 1 0 5',"#fff",1.4),
+  club:()=>P('M16 0v-44q0-24 46-24t46 24V0z',sig)+C(62,-46,13,'#dfe6ff')+L('M62 -70v12M50 -46h24M62 -58v24',INK,1.2)+who('dance',38,0,.85,{hair:'#20151f',shirt:'#fff'})+who('dance',88,0,.85,{k:'long',hair:'#e0b040',shirt:'#ffd34d'}),
   boat:()=>P('M8 -30h100l-16 26H26z',sig)+P('M8 -30h100l-4 7H13z','#fff',1.6)+R(38,-52,36,22,'#fff',2)+C(48,-41,5,'#8fd0e0',1.6)+C(64,-41,5,'#8fd0e0',1.6)+L('M56 -52v-18',INK,2.4)+P('M56 -70h16l-4 5 4 5H56z','#3477c6',1.4),
   room:()=>[0,1].map(i=>R(16+i*46,-64,34,40,'#ffe09a',2)+L(`M${33+i*46} -64v40`,INK,1.6)+R(12+i*46,-30,42,10,'#fff',1,1.6)).join('')+pot(24,0)+pot(96,0),
   goods:()=>R(12,-60,96,46,'#ffe9c4',3)+[0,1,2].map(i=>G_(29+i*31,-34,gl(),.92)).join('')+R(8,-14,104,14,'#a5703f',2)}[front];
- o+=F()+R(120,-58,36,58,mix(sig,'#2b1a2e',.35),2)+R(126,-50,24,18,'#ffe09a',1,1.6)+(front=='club'||front=='room'?'':awn(8,-80,106,sig,'#fff6e2',8,16));
+ o+=F()+R(120,-58,36,58,mix(sig,'#2b1a2e',.35),2)+R(126,-50,24,18,'#ffe09a',1,1.6)+helper(front,x,s.g,sig)+(front=='club'||front=='room'?'':awn(8,-80,106,sig,'#fff6e2',8,16));
  const sw=Math.min(164,name.length*10.500+22);o+=L('M166 -96h16',INK,3)+L('M181 -96v6',INK,2)+C(181,-76,15,'#fff6e2',2.2)+G_(181,-76,gl(),.92);
- const sh=SHD;SHD=0;const sg=R(85-sw/2,-h-20,sw,27,N?'#ffe9a0':'#fff6e2',5);SHD=sh;return G_(x%2?17:3,0,glow(80,-40,120,70)+o+sg+T(85,-h,DCO&&DCO[0]?dcOut():name,Math.min(20,(sw-12)/name.length*(DCO&&DCO[0]?1.72:2.15)),INK))}
+ if(ACTS)for(const e of ACTS){e.x+=x%2?17:3;if(e.cut)e.cut=+e.cut}const sh=SHD;SHD=0;const sg=R(85-sw/2,-h-20,sw,27,N?'#ffe9a0':'#fff6e2',5);SHD=sh;return G_(x%2?17:3,0,glow(80,-40,120,70)+o+sg+T(85,-h,DCO&&DCO[0]?dcOut():name,Math.min(20,(sw-12)/name.length*(DCO&&DCO[0]?1.72:2.15)),INK))}
 
 const LSC={meteora:.82,olympos:.86,patmos:.92,papigo:.94,thess:.94};
 /* A landscape as one picture file, so the phone draws it once. sky: 1 = with its own sky. */

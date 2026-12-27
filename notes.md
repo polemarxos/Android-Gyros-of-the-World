@@ -1,5 +1,5 @@
-**Ελληνικά:** Αν το παιχνίδι σου άδειασε από το σφάλμα της εφημερίδας, η 1.6.4 ψάχνει στο κινητό τη χαμένη πρόοδο και, αν τη βρει, σε ρωτάει αν τη θέλεις πίσω. Βάλε την όσο πιο γρήγορα μπορείς, από πάνω, χωρίς απεγκατάσταση: όσο παίζεις ή ανοιγοκλείνεις την παλιά έκδοση, η χαμένη πρόοδος σβήνεται οριστικά.
+**Ελληνικά:** Ο δρόμος ζωντάνεψε. Οι περαστικοί περπατάνε αληθινά, στα μαγαζιά και των 24 τόπων δουλεύουν άνθρωποι, περνάνε σύννεφα και πουλιά, και στον δρόμο κάθεται μια γάτα που θέλει χάδια. Στις Ρυθμίσεις θα βρεις και παλιότερα αντίγραφα της προόδου σου, για να γυρίζεις πίσω όποτε θέλεις. Αν το σφάλμα της εφημερίδας άδειασε το παιχνίδι σου, η έκδοση αυτή ψάχνει ακόμα στο κινητό την παλιά πρόοδο.
 
-**English:** If the newspaper bug emptied your game, 1.6.4 looks in the phone for the lost progress and, if it finds it, asks whether you want it back. Install it as soon as you can, over the old one, without uninstalling: the more you play or reopen the old version, the more likely the lost progress is gone for good.
+**English:** The street has come alive. Passers-by really walk, people work in the shops of all 24 places, clouds and birds go by, and a cat in the street wants to be stroked. In Settings you will also find older copies of your progress, to go back whenever you want. If the newspaper bug emptied your game, this version still looks for the old progress in the phone.
 
 The game updates itself from 0.9.2 on; older versions install this one by hand (or from Agora) once. Android 8 or newer.
