@@ -242,4 +242,4 @@ input,textarea{width:100%;border:2.2px solid var(--ink);border-radius:10px;backg
 .mv{position:absolute;pointer-events:none;display:block;will-change:transform}#sky .mv{opacity:.5}
 .ghost{position:absolute;inset:0;display:grid;place-items:center;padding:20px;z-index:5;pointer-events:none}
 .heaven{position:absolute;inset:0;overflow:hidden;pointer-events:none}#app.night .heaven{opacity:.25}
-#puss{position:absolute;left:180px;top:64px;width:62px;height:56px;background:none;border:0;padding:0;z-index:1}
+#puss{position:absolute;left:182px;top:122px;width:54px;height:52px;background:none;border:0;padding:0;z-index:1}

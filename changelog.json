@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.8.1",
+    "date": "2026-12-27",
+    "changes": [
+      "Fixed: people looked as if they walked backwards",
+      "The taxi drives in the middle of the road, and passers-by have a pavement of their own",
+      "The cat sits on the pavement, away from the taxi"
+    ],
+    "changes_el": [
+      "Διόρθωση: οι άνθρωποι έμοιαζαν να περπατάνε προς τα πίσω",
+      "Το ταξί πάει στη μέση του δρόμου και οι περαστικοί έχουν δικό τους πεζοδρόμιο",
+      "Η γάτα κάθεται στο πεζοδρόμιο, μακριά από το ταξί"
+    ]
+  },
+  {
     "version": "1.8.0",
     "date": "2026-12-27",
     "changes": [

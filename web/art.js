@@ -41,13 +41,13 @@ function man_(x,y,o={}){const S=c=>N?mix(c,'#1f2464',.2):c;const sk=S(o.skin||'#
  if(!mv)g+=P('M-6 -14 l-1 14h5l2-10 2 10h5l-1-14z',pn,1.8);
  else{const z=o.gait||{leg:0,arm:0,lean:0,up:0},w=o.go||0,A=o.go!=null,p=o.pose;
   const leg=(x,a,lift,c)=>rt(x,-14-lift,a,P('M-3.300 -1h6.600l.4 12.500h-7.200z',c,1.7)+P('M-3.800 11h7q3.600 .4 3.600 3.200h-10.600z',S('#33232f'),1.4));
-  if(A)g+=leg(1.6,z.leg*sn(w+Math.PI),2.6*Math.max(0,-Math.cos(w)),mix(pn,'#000000',.2))+leg(-1.4,z.leg*sn(w),2.6*Math.max(0,Math.cos(w)),pn);
+  if(A)g+=leg(1.6,z.leg*sn(w+Math.PI),2.6*Math.max(0,Math.cos(w)),mix(pn,'#000000',.2))+leg(-1.4,z.leg*sn(w),2.6*Math.max(0,-Math.cos(w)),pn);
   else g+=leg(-3.300,0,0,pn)+leg(3,0,0,pn);
   const up=A?z.up*Math.abs(Math.cos(w)):p?p.up||0:.5+.5*sn(o.rest);tilt=p?p.tilt||0:0;hx_=A?1.6:p?p.x||0:0;
   g+=`<g transform="translate(0 ${(-up).toFixed(2)}) rotate(${A?z.lean:0})">`;
   const busy=o.arm&&o.arm!='tune'||o.it,ar=(s,a)=>{const r=a*Math.PI/180;return[s*7+13*Math.sin(r),-26+12.500*Math.cos(r)]};
   if(p){g+=limb(-7,-25,...p.l,p.hl);near=limb(7,-25,...p.r,p.hr)}
-  else if(A){const f=ar(1,z.arm*sn(w)+4),n=ar(-1,z.arm*sn(w+Math.PI)-2);if(!busy)g+=limb(6,-26,...f);if(!(o.arm&&o.it))near=limb(-6.500,-26,...n)}
+  else if(A){const f=ar(1,z.arm*sn(w+Math.PI)+4),n=ar(-1,z.arm*sn(w)-2);if(!busy)g+=limb(6,-26,...f);if(!(o.arm&&o.it))near=limb(-6.500,-26,...n)}
   else{if(!busy)g+=limb(7.500,-26,10.500,-14.500);if(!(o.arm&&o.it))near=limb(-7.500,-26,-10.500,-14.500)}}
  g+=P('M-9 -14 q-1-16 9-17 q10 1 9 17z',sh,1.8);
  if(o.apron)g+=P('M-6 -13v-9h12v9z',S('#fff6e2'),1.4);
@@ -146,9 +146,9 @@ const garland=s=>L('M-6 13q106 26 212 0t212 0',INK,1.6)+[...Array(17)].map((_,i)
 const xtree=()=>R(-6,-12,12,12,S('#8a5532'),1)+[[-38,-12,46],[-31,-38,38],[-22,-62,30]].map(([x,y,h])=>P(`M${x} ${y}L0 ${y-h}L${-x} ${y}q${x*-.5} 7 ${x} 3t${x} -3z`,S('#2f8a48'),2.2)).join('')+[[-20,-18],[2,-22],[22,-17],[-12,-44],[12,-42],[-5,-66],[8,-68],[0,-82]].map((p,i)=>glow(p[0],p[1],12,12)+C(p[0],p[1],4,['#e8443a','#ffd34d','#58bcd6','#ff8cc3'][i%4],1.4)).join('')+G_(0,-94,star(10))+[[-30,'#e8443a','#ffd34d',18],[14,'#3477c6','#fff',20],[-8,'#ffd34d','#e8443a',15]].map(([x,a,b,w])=>R(x,-w*.8,w,w*.8,a,1,1.8)+R(x+w/2-2,-w*.8,4,w*.8,b,0,0)+L(`M${x+w/2} ${-w*.8}q-6-7-1-1q7-6 1 1`,b,2)).join('');
 const xboat=()=>P('M-34 -14h68q-4 14-14 14h-40q-10 0-14-14z',S('#8a5532'))+L('M0 -14V-66',S('#8a5532'),4)+L('M-32 -15L0 -64L33 -15','#ffd34d',1.8)+[...Array(5)].map((_,i)=>[-1,1].map(s=>{const x=s*(6+i*6.200),y=-60+i*10;return glow(x,y,11,11)+C(x,y,3.2,['#ffd34d','#e8443a','#58bcd6'][(i+(s>0?1:0))%3],1.2)}).join('')).join('')+P('M0 -66h14l-4 4 4 5H0z','#3477c6',1.4);
 const taxi=()=>C(-32,0,11,S('#444'))+C(32,0,11,S('#444'))+P('M-54 -4q0-16 16-18l12-16h34l16 17q24 2 24 17z',S('#ffd34d'))+P('M-20 -23l8-10h12v10zM5 -33h11l10 10h-21z',N?'#ffe09a':'#bfe8ee',1.8)+R(-14,-46,24,9,'#fff6e2',3,1.8)+T(-2,-38.5,sign('taxi'),9,INK)+(N?C(54,-9,3.5,'#fff3b0',1.2)+glow(78,-8,34,14):'');
-const street=n=>{N=n;const hyd=G.area==17;let o=P('M-4 0h420v130h-420z',S(hyd?'#a99f93':'#6d6b7d'))+R(-4,-2,420,8,S('#efe2cd'),0,1.8);        // no cars on Hydra: stones instead of a road
- if(hyd)for(let y=16,k=0;y<112;y+=19,k++)for(let x=(k%2?-14:0);x<420;x+=34)o+=R(x+((k*7+x)%5),y,27,13,S(['#bdb3a5','#b3a899','#c6bcae'][(k+x/34|0)%3]||'#bdb3a5'),5,0);
- else o+=L('M10 52h50M95 52h50M180 52h50M265 52h50M350 52h50',S('#fff6e2'),5);
+const street=n=>{N=n;const hyd=G.area==17;let o=P('M-4 0h420v130h-420z',S(hyd?'#a99f93':'#6d6b7d'))+R(-4,-2,420,24,S('#dccbb0'),0,0)+L([...Array(8)].map((_,i)=>'M'+(24+i*56)+' 0v20').join(''),S('#c4b093'),1.8)+R(-4,20,420,7,S('#f3e8d2'),0,2);        // no cars on Hydra: stones instead of a road
+ if(hyd)for(let y=33,k=0;y<100;y+=19,k++)for(let x=(k%2?-14:0);x<420;x+=34)o+=R(x+((k*7+x)%5),y,27,13,S(['#bdb3a5','#b3a899','#c6bcae'][(k+x/34|0)%3]||'#bdb3a5'),5,0);
+ else o+=L('M10 71h50M95 71h50M180 71h50M265 71h50M350 71h50',S('#fff6e2'),5);
  o+=P('M-4 118h420v500h-420z',S('#dccbb0'),2.2)+R(-4,114,420,10,S('#f3e8d2'),0,2.2);const c=S('#c4b093');for(let y=148,k=0;y<400;y+=30,k++){o+=L('M-4 '+y+'h420',c,1.8);for(let x=k%2?-10:20;x<420;x+=60)o+=L('M'+x+' '+(y-(k?30:24))+'v'+(k?30:24),c,1.8)}
  N=0;return o};
 /* small pictures for the awards and the goat */
