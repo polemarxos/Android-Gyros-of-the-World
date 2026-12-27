@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.9.2",
+    "date": "2026-12-27",
+    "changes": [
+      "The cat moves in her window: she licks her paw, washes, yawns, thumps her tail and gives you the evil eye",
+      "She pushes a glass off the ledge, slowly, so you can see it",
+      "Tap her in there and she scratches"
+    ],
+    "changes_el": [
+      "Η γάτα κινείται στο παράθυρό της: γλείφεται, πλένεται, χασμουριέται, χτυπάει την ουρά και σε κοιτάει με κακία",
+      "Σπρώχνει ένα ποτήρι ώσπου να πέσει, αργά, για να το βλέπεις",
+      "Αν την πατήσεις εκεί μέσα, γρατζουνάει"
+    ]
+  },
+  {
     "version": "1.9.1",
     "date": "2026-12-27",
     "changes": [

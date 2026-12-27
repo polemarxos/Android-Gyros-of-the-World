@@ -13,12 +13,14 @@ const when=t=>new Date(t).toLocaleDateString(TL('el-GR','en-GB'),{day:'numeric',
 const collar=(k,f=1)=>L('M-5.200 -6.600q6.500 2.800 13.600 .4',INK,3.8)+L('M-5.200 -6.600q6.500 2.800 13.600 .4',COL[k]||COL[0],2.1)+C(2.5,-3.900,1.7,k==6?'#fff':'#ffd34d',.9);
 const big=(x,y,z,mad)=>G_(x,y,cat(0,0)+collar(G.ct.c)+L('M2.300 -10.300h2.600',INK,1.1)+(mad?L('M-1 -15.600l3.200 1.200M8.200 -15.600l-3.200 1.200',INK,1.1):''),z);
 /* gives [drawing, height] for a width of 330 */
-function scene(txt,find){const [lines,y]=SHARE.text(txt,165,34,268,{z:17,f:'Txt',b:700,a:'middle',lh:22}),h=y+20,W=330,H=h+112,n=9;let o='';
+function scene(txt,find,live){const [lines,y]=SHARE.text(txt,165,34,268,{z:17,f:'Txt',b:700,a:'middle',lh:22}),h=y+20,W=330,k=live&&innerHeight>=640?4:3,H=h+(k==4?138:112),n=9;let o='';
  const pts=[];for(let i=0;i<=n;i++)pts.push([20+i*(W-40)/n,12],[20+i*(W-40)/n,h]);for(let Y=26;Y<h;Y+=17)pts.push([14,Y],[W-14,Y]);
  for(const[r,c]of[[16,INK],[13.6,'#fff']]){o+=pts.map(([a,b])=>`<circle cx="${a.toFixed(1)}" cy="${b}" r="${r}" fill="${c}"/>`).join('');o+=`<rect x="14" y="10" width="${W-28}" height="${h-8}" rx="14" fill="${c}"/>`}
  o+=C(find!=null?112:176,h+27,7,'#fff',2.4)+C(find!=null?106:170,h+42,4.500,'#fff',2.2);
- const g=H-12;return[`<rect x="-200" y="${g-6}" width="800" height="60" fill="#dccbb0"/><path d="M-200 ${g-6}h800" stroke="${INK}" stroke-width="2.4"/>`+(find!=null?big(96,g+2,3,1)+G_(222,g-32,FINDS[find][4](),2.3):big(160,g+2,3,1))+o+lines,H]}
-const stage=(txt,find,id='')=>{const[d,h]=scene(txt,find);return`<div class="cwin"><svg viewBox="0 -8 330 ${h+8}" ${id} role="img" aria-label="${esc(txt)}">${d}</svg></div>`};
+ const g=H-12;return[`<rect x="-200" y="${g-6}" width="800" height="60" fill="#dccbb0"/><path d="M-200 ${g-6}h800" stroke="${INK}" stroke-width="2.4"/>`+(live?(find!=null?G_(222,g-32,FINDS[find][4](),2.3):'')+`<g class="lc" data-x="${find!=null?96:160}" data-y="${g+2}" data-k="${k}" data-g="${live==2?1:0}"></g>`:find!=null?big(96,g+2,3,1)+G_(222,g-32,FINDS[find][4](),2.3):big(160,g+2,3,1))+o+lines,H]}
+/* the same drawing with the cat alive (pussmove.js): she starts as soon as the window stands, and a tap on her is answered */
+let LIVE=null;const wake=()=>{const e=document.querySelector('#modal .cwin svg');if(!e)return;LIVE=CATMOVE.live(e,COL[G.ct.c]||COL[0],MOTION.still);if(LIVE)e.onclick=()=>{GAME.SND.no();LIVE.tap()}};
+const stage=(txt,find,id='')=>{const[d,h]=scene(txt,find,find!=null?1:2);queueMicrotask(wake);return`<div class="cwin"><svg viewBox="0 -8 330 ${h+8}" ${id} role="img" aria-label="${esc(txt)}">${d}</svg></div>`};
 /* ---- sharing ---- */
 function share(txt,find){const[d,h]=scene(txt,find),H=h+112,t=(s,y,z,c,f='Num')=>`<text x="165" y="${y}" font-family="${f}" font-weight="900" font-size="${z}" fill="${c}" text-anchor="middle">${esc(s)}</text>`;
  SHARE.send(`<svg viewBox="0 0 362 ${H}"><rect width="362" height="${H}" fill="#bfe3ee"/><g transform="translate(16 54)">${t(nm(),-16,25,'#e8443a')}${d}<rect x="-200" y="${h+2}" width="800" height="90" fill="#e8443a"/><path d="M-200 ${h+2}h800" stroke="${INK}" stroke-width="2.4"/>${t(TL('Ο Γύρος του Κόσμου','Gyros of the World'),h+36,20,'#fff')}</g></svg>`,362,H,TL('i-gata-mou','my-cat'),TL(`Τι σκέφτεται η γάτα μου για μένα: «${txt}»`,`What my cat thinks of me: “${txt}”`))}
@@ -46,6 +48,6 @@ function dress(){let c=G.ct.c;modal(`<h2>${TL('Όνομα και κολάρο','
  on(b,{x:home,y:()=>{G.ct.n=catName($('#ctn').value);G.ct.c=c;GAME.keep();GAME.rebuild();home()}})})}
 /* ---- on the street: her name, and a red dot when she has something today ---- */
 function sign(){const b=$('#puss');if(!b)return;const k=(due()?1:0)+G.ct.n+G.lang;if(b.dataset.k==k)return;b.dataset.k=k;b.innerHTML=(due()?'<b>!</b>':'')+(G.ct.n?`<i>${esc(G.ct.n)}</i>`:'');b.setAttribute('aria-label',nm())}
-window.CAT={open,sign,col:()=>COL[G.ct.c]||COL[0],state:()=>({due:due(),hearts:hearts()})};
+window.CAT={live:()=>LIVE,open,sign,col:()=>COL[G.ct.c]||COL[0],state:()=>({due:due(),hearts:hearts()})};
 sign();GAME.rebuild();setInterval(()=>{if(!document.hidden)sign()},3000);
 }
