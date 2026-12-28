@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.11.1",
+    "date": "2026-12-28",
+    "changes": [
+      "Every local you meet gives +0.6% earnings for good, from the first one; a full place gives +15%",
+      "This replaces the +5% for the first ten and the +1% for each of the others",
+      "The cards in the album stand in a straight line again"
+    ],
+    "changes_el": [
+      "Κάθε ντόπιος που γνωρίζεις δίνει +0,6% κέρδη για πάντα, από τον πρώτο· μια γεμάτη περιοχή δίνει +15%",
+      "Αυτό μπαίνει στη θέση του +5% για τους πρώτους δέκα και του +1% για καθέναν από τους άλλους",
+      "Οι κάρτες στο άλμπουμ είναι πάλι όλες στην ίδια ευθεία"
+    ]
+  },
+  {
     "version": "1.11.0",
     "date": "2026-12-28",
     "changes": [

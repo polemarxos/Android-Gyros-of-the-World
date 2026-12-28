@@ -33,10 +33,10 @@ let RVA=0;const rvSum=()=>{let s=0;for(const v of G.rv.l)s+=Math.floor(v/4)%6;RV
 const news=(k,x)=>{let w=k=='w';G.nw=[[k,x,Date.now()],...G.nw.filter(y=>y[0]!='w'||k!='w'||(w&&!(w=0)))].slice(0,5)};     // at most two awards, they come in bunches
 /* The rule of the place: rules.js sets these. mul = earnings of shop i, spd = speed, prc = prices. */
 let RULE={mul:()=>1,spd:()=>1,prc:()=>1};
-/* The album of the locals: G.al[place] has one bit for each of its 25 people. The first ten of a place together: +5% for good. Each of the other fifteen: +1% for good. */
-const AL10=1023,ALL25=2**25-1,alN=a=>{let n=0;for(let b=G.al[a]||0;b;b>>=1)n+=b&1;return n},alDone=()=>{let n=0;for(const b of G.al)if((b&AL10)==AL10)n++;return n},alMore=()=>{let n=0;for(const x of G.al)for(let b=x>>10;b;b>>=1)n+=b&1;return n},alP=()=>.05*alDone()+.01*alMore(),alHas=i=>{const p=locAt(i);return p?(G.al[p[0]]||0)>>p[1]&1:0};
-/* what a meeting gives: 0 nothing new, 1 one more, 2 the first ten of the place are complete, 3 one of the others, 4 all 25 of the place */
-function alAdd(i){const p=locAt(i);if(!p||alHas(i))return 0;const [a,k]=p;while(G.al.length<=a)G.al.push(0);G.al[a]|=1<<k;if(G.al[a]==ALL25){news('m',a);return 4}return k>9?3:(G.al[a]&AL10)==AL10?2:1}
+/* The album of the locals: G.al[place] has one bit for each of its 25 people. Each of them gives ALP% earnings for good, from the first one. */
+const AL10=1023,ALL25=2**25-1,alN=a=>{let n=0;for(let b=G.al[a]||0;b;b>>=1)n+=b&1;return n},ALP=.6,alP=()=>{let n=0;for(let a=0;a<G.al.length;a++)n+=alN(a);return n*ALP/100},alHas=i=>{const p=locAt(i);return p?(G.al[p[0]]||0)>>p[1]&1:0};
+/* what a meeting gives: 0 nothing new, 1 one more, 4 all 25 of the place */
+function alAdd(i){const p=locAt(i);if(!p||alHas(i))return 0;const [a,k]=p;while(G.al.length<=a)G.al.push(0);G.al[a]|=1<<k;if(G.al[a]==ALL25){news('m',a);return 4}return 1}
 const night=()=>G.tod>=CYCLE;
 const has=i=>G.s[i].m;
 /* Souvenirs: one from each finished place, in order (see souvenirs.js). sv(a): do we own the one from place a. */
