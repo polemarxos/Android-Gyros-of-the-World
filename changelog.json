@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.11.3",
+    "date": "2026-12-28",
+    "changes": [
+      "The button of the family chat no longer lingers on the other tabs",
+      "The names of the ornaments all fit in their boxes",
+      "The reviews window has its own words when no review has come yet"
+    ],
+    "changes_el": [
+      "Το κουμπί της οικογενειακής συνομιλίας δεν μένει πια για λίγο πάνω στις άλλες καρτέλες",
+      "Τα ονόματα στα στολίδια χωράνε όλα στο κουτάκι τους",
+      "Οι κριτικές το λένε σωστά όταν δεν έχει έρθει ακόμα καμία"
+    ]
+  },
+  {
     "version": "1.11.2",
     "date": "2026-12-28",
     "changes": [
