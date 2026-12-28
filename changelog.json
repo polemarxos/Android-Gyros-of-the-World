@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.12.0",
+    "date": "2026-12-28",
+    "changes": [
+      "28 shirts to unlock for your figure: one from each of the 24 places you finish and four for great deeds",
+      "All the hats are now together in one list, the free ones and the ones you win",
+      "In the lists of hats and shirts you can try on as many as you like before you choose",
+      "Your friends need this version too to see your new shirts"
+    ],
+    "changes_el": [
+      "28 μπλούζες που ξεκλειδώνεις για τη φιγούρα σου: μία από κάθε έναν από τους 24 τόπους που τελειώνεις και τέσσερις από κατορθώματα",
+      "Όλα τα καπέλα μαζί σε μία λίστα, και τα ελεύθερα και αυτά που κερδίζεις",
+      "Στις λίστες με τα καπέλα και τις μπλούζες δοκιμάζεις όσα θέλεις πριν διαλέξεις",
+      "Για να δουν οι φίλοι σου τις νέες μπλούζες, θέλουν κι αυτοί αυτή την έκδοση"
+    ]
+  },
+  {
     "version": "1.11.3",
     "date": "2026-12-28",
     "changes": [

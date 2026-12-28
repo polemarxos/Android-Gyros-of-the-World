@@ -49,7 +49,7 @@ function man_(x,y,o={}){const S=c=>N?mix(c,'#1f2464',.2):c;const sk=S(o.skin||'#
   if(p){g+=limb(-7,-25,...p.l,p.hl);near=limb(7,-25,...p.r,p.hr)}
   else if(A){const f=ar(1,z.arm*sn(w+Math.PI)+4),n=ar(-1,z.arm*sn(w)-2);if(!busy)g+=limb(6,-26,...f);if(!(o.arm&&o.it))near=limb(-6.500,-26,...n)}
   else{if(!busy)g+=limb(7.500,-26,10.500,-14.500);if(!(o.arm&&o.it))near=limb(-7.500,-26,-10.500,-14.500)}}
- g+=P('M-9 -14 q-1-16 9-17 q10 1 9 17z',sh,1.8);
+ g+=P('M-9 -14 q-1-16 9-17 q10 1 9 17z',sh,1.8);if(o.top&&TOPS[o.top-1])g+=TOPS[o.top-1].d()+(N?P('M-9 -14 q-1-16 9-17 q10 1 9 17z','#1f246433',0):'')+P('M-9 -14 q-1-16 9-17 q10 1 9 17z','none',1.8);
  if(o.apron)g+=P('M-6 -13v-9h12v9z',S('#fff6e2'),1.4);
  g+=near+(o.pose&&o.pose.over||'')+HAND(o,sk,INK);if(mv)g+=`<g transform="translate(${hx_.toFixed(1)} 0) rotate(${tilt.toFixed(1)} 0 -30)">`;
  g+=C(0,-39,10,sk,1.8);
