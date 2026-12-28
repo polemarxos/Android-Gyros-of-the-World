@@ -33,9 +33,10 @@ let RVA=0;const rvSum=()=>{let s=0;for(const v of G.rv.l)s+=Math.floor(v/4)%6;RV
 const news=(k,x)=>{let w=k=='w';G.nw=[[k,x,Date.now()],...G.nw.filter(y=>y[0]!='w'||k!='w'||(w&&!(w=0)))].slice(0,5)};     // at most two awards, they come in bunches
 /* The rule of the place: rules.js sets these. mul = earnings of shop i, spd = speed, prc = prices. */
 let RULE={mul:()=>1,spd:()=>1,prc:()=>1};
-/* The album of the locals: G.al[place] has one bit for each of its ten people. All ten of a place: +5% for good. */
-const AL10=1023,alN=a=>{let n=0;for(let b=G.al[a]||0;b;b>>=1)n+=b&1;return n},alDone=()=>{let n=0;for(const b of G.al)if(b==AL10)n++;return n},alHas=i=>(G.al[Math.floor(i/10)]||0)>>i%10&1;
-function alAdd(i){const a=Math.floor(i/10);if(i>=AREAS_N*10||alHas(i))return 0;while(G.al.length<=a)G.al.push(0);G.al[a]|=1<<i%10;if(G.al[a]!=AL10)return 1;news('m',a);return 2}
+/* The album of the locals: G.al[place] has one bit for each of its 25 people. The first ten of a place together: +5% for good. Each of the other fifteen: +1% for good. */
+const AL10=1023,ALL25=2**25-1,alN=a=>{let n=0;for(let b=G.al[a]||0;b;b>>=1)n+=b&1;return n},alDone=()=>{let n=0;for(const b of G.al)if((b&AL10)==AL10)n++;return n},alMore=()=>{let n=0;for(const x of G.al)for(let b=x>>10;b;b>>=1)n+=b&1;return n},alP=()=>.05*alDone()+.01*alMore(),alHas=i=>{const p=locAt(i);return p?(G.al[p[0]]||0)>>p[1]&1:0};
+/* what a meeting gives: 0 nothing new, 1 one more, 2 the first ten of the place are complete, 3 one of the others, 4 all 25 of the place */
+function alAdd(i){const p=locAt(i);if(!p||alHas(i))return 0;const [a,k]=p;while(G.al.length<=a)G.al.push(0);G.al[a]|=1<<k;if(G.al[a]==ALL25){news('m',a);return 4}return k>9?3:(G.al[a]&AL10)==AL10?2:1}
 const night=()=>G.tod>=CYCLE;
 const has=i=>G.s[i].m;
 /* Souvenirs: one from each finished place, in order (see souvenirs.js). sv(a): do we own the one from place a. */
@@ -73,7 +74,7 @@ const mileList=()=>sv(3)?[10,...MILE]:MILE,miles=n=>mileList().filter(m=>n>=m).l
 const time=i=>SHOPS[i].t/2**miles(G.s[i].n)/(has(i)&&i<2?sk(i):1)/pace()/(OFF?1:RULE.spd(i));
 let OFF=0;                                                 // 1 while away earnings are counted: no local rule then
 const boostM=()=>G.boost.reduce((a,b)=>a*b.m,1);
-const mult=(i,off)=>3**(G.s[i].u+G.all)*KEY5**G.area*(off?1:RULE.mul(i))*(OFF||!elOn(i)?1:2)*(1+recP()*G.rec)*(1+awP()*G.ach.length)*(1+.05*alDone())*(1+rvBonus())*(1+.01*G.ct.i.length)*1.3**G.lv[i]*(sv(23)?10:1)*(i==0&&lvp(0,10)?10:1)*(i==2&&has(2)?sk(2):1)*(has(7)?1+sk(7):1)*(off?1:boostM()*(SHOPS[i].when==(night()?'night':'day')?2:1));
+const mult=(i,off)=>3**(G.s[i].u+G.all)*KEY5**G.area*(off?1:RULE.mul(i))*(OFF||!elOn(i)?1:2)*(1+recP()*G.rec)*(1+awP()*G.ach.length)*(1+alP())*(1+rvBonus())*(1+.01*G.ct.i.length)*1.3**G.lv[i]*(sv(23)?10:1)*(i==0&&lvp(0,10)?10:1)*(i==2&&has(2)?sk(2):1)*(has(7)?1+sk(7):1)*(off?1:boostM()*(SHOPS[i].when==(night()?'night':'day')?2:1));
 const pay=(i,off)=>SHOPS[i].r*G.s[i].n*mult(i,off);
 const avg=i=>(i==5&&has(5)?1+partyP()*(sk(5)-1):1)*(sv(12)?1.36:1);   // parties and carnival rounds, on average
 const one=(i,off)=>pay(i,off)*avg(i)/time(i),rate=off=>G.s.reduce((a,s,i)=>a+(s.n&&(s.m||(!off&&s.on))?one(i,off):0),0);

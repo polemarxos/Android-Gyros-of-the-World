@@ -38,7 +38,7 @@ function read(txt){const o=JSON.parse(txt),f=fresh();if(!o||o.v!==1||!Array.isAr
  f.el=(Array.isArray(o.el)?o.el:[]).filter((x,j,l)=>x&&SHOPS[x.i]&&f.s[x.i].n&&l.findIndex(y=>y&&y.i==x.i)==j).slice(0,2).map(x=>({i:x.i,w:Math.min(ELW,nn(x.w,0)),b:Math.min(32400,nn(x.b,0))}));
  {const g=G;G=f;f.tip=Array.isArray(o.tip)?o.tip.filter((x,j,l)=>TIPS.some(y=>y.id===x)&&l.indexOf(x)==j):TIPS.filter(y=>y.did()).map(y=>y.id);G=g}
  f.t0=nn(o.t0,0)||Date.UTC(2026,11,22);f.nw=newsOk(o.nw);     // saves from before 1.1.4: the day the game first came out
- f.al=Array.isArray(o.al)?o.al.slice(0,f.area+1).map(x=>nn(x,0)&AL10):Array(f.area).fill(AL10);     // saves from before the album: the places already left count as met
+ f.al=Array.isArray(o.al)?o.al.slice(0,f.area+1).map(x=>nn(x,0)&ALL25):Array(f.area).fill(AL10);     // saves from before the album: the places already left count as met
  f.lang=o.lang=='en'?'en':'el';f.snd=o.snd?1:0;f.amb=o.amb===0?0:1;f.vo=o.vo===0?0:1;f.ps=o.ps?1:0;if([1,10,100,'next','max'].includes(o.buy))f.buy=o.buy;return f}
 
 /* ---- sound ---- */
@@ -143,12 +143,14 @@ const awSeg=()=>`<div class="seg tabs">${['awT','souT','albT','phoT'].map((k,i)=
 /* The album: one place at a time, ten faces */
 let albA=-1;
 const locF=(i,q)=>`<svg viewBox="0 0 82 92" aria-hidden="true">${q?'':`<rect width="82" height="92" fill="${WHO['p'+i].bg}"/>`}${G2(41,WHO['p'+i].s?112:118,man(0,0,WHO['p'+i].o),WHO['p'+i].s?1.6:1.95)}</svg>`;
+/* what the album of place a gives, in % */
+const alA=a=>{const b=G.al[a]||0;let n=0;for(let x=b>>10;x;x>>=1)n+=x&1;return((b&AL10)==AL10?5:0)+n};
 function pAlb(p){if(albA<0||albA>=AREAS_N)albA=G.area;let all=0;for(let a=0;a<AREAS_N;a++)all+=alN(a);const a=albA,n=alN(a),far=a>G.area;
- p.innerHTML=`${awSeg()}<p>${t('albS')}</p><div class="bar cnt"><i style="transform:scaleX(${all/240})"></i><b>${all}${t('of')}240: ${t('profit')}+${5*alDone()}%</b></div><div class="albh"><button data-w="-1" aria-label="${TL('Προηγούμενο','Previous')}" ${a?'':'disabled'}>‹</button><h3>${a+1}. ${esc(pn(a))}<small>${far?t('albL'):n+t('of')+'10'+(n==10?', +5%':'')}</small></h3><button data-w="1" aria-label="${TL('Επόμενο','Next')}" ${a<AREAS_N-1?'':'disabled'}>›</button></div><div class="alb">${[...Array(10)].map((_,k)=>{const i=a*10+k,h=alHas(i);return `<button data-i="${i}" class="${h?'':'no'}"><i>${locF(i,!h)}</i><span>${h?esc(whoN(WHO['p'+i])):'?'}</span></button>`}).join('')}</div>`;
+ p.innerHTML=`${awSeg()}<p>${t('albS')}</p><div class="bar cnt"><i style="transform:scaleX(${all/(AREAS_N*LOCN)})"></i><b>${all}${t('of')}${AREAS_N*LOCN}: ${t('profit')}+${num(100*alP())}%</b></div><div class="albh"><button data-w="-1" aria-label="${TL('Προηγούμενο','Previous')}" ${a?'':'disabled'}>‹</button><h3>${a+1}. ${esc(pn(a))}<small>${far?t('albL'):n+t('of')+LOCN+(alA(a)?', +'+num(alA(a))+'%':'')}</small></h3><button data-w="1" aria-label="${TL('Επόμενο','Next')}" ${a<AREAS_N-1?'':'disabled'}>›</button></div><div class="alb">${locIds(a).map(p=>{const i=+p.slice(1),h=alHas(i);return `<button data-i="${i}" class="${h?'':'no'}"><i>${locF(i,!h)}</i><span>${h?esc(whoN(WHO['p'+i])):'?'}</span></button>`}).join('')}</div>`;
  segOn(p);p.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{albA+=+b.dataset.w;SND.tap();go('aw',1)});p.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(!alHas(i)){SND.no();return toast(t(far?'albL':'albQ'))}albCard(i)})}
 function albCard(i){const id='p'+i,w=WHO[id];modal(`<div class="pic">${locF(i)}</div><h2>${esc(whoN(w))}</h2><p>${esc(LINES[id][G.lang=='el'?0:1])}</p>${G.vo?mbtn('v',t('albB')):''}${mbtn('x',t('close'),'w')}`,b=>{stoSay(id);on(b,{x:shut,v:()=>stoSay(id)})})}
 /* Someone has just spoken on the street */
-function albMeet(id){if(!/^p\d/.test(id))return;const r=alAdd(+id.slice(1));if(!r)return;save();if(r==2){SND.mile();awNew=1;toast(t('albAll'))}else toast(t('albNew')+whoN(WHO[id])+' ('+alN(Math.floor(id.slice(1)/10))+t('of')+'10)');if(tab=='aw'&&awTab==2)go('aw',1)}
+function albMeet(id){if(!/^p\d/.test(id))return;const r=alAdd(+id.slice(1));if(!r)return;save();if(r==2||r==4){SND.mile();awNew=1;toast(t(r==2?'albAll':'alb25'))}else toast(t('albNew')+whoN(WHO[id])+(r==3?', '+t('albP'):' ('+alN(locAt(+id.slice(1))[0])+t('of')+LOCN+')'));if(tab=='aw'&&awTab==2)go('aw',1)}
 function pAw(p){if(awTab==3){p.innerHTML=awSeg()+'<div id="wall"></div>';segOn(p);return WALL.draw(p.querySelector('#wall'))}if(awTab==2)return pAlb(p);if(awTab)return pSou(p);const l=[...AWARDS].sort((a,b)=>G.ach.includes(a.id)-G.ach.includes(b.id)||b.v()/b.n-a.v()/a.n),k=G.ach.length;p.innerHTML=`${awSeg()}<p>${t('awS').replace('+1%','+'+Math.round(awP()*100)+'%')}</p><div class="bar cnt"><i style="transform:scaleX(${k/AWARDS.length})"></i><b>${k}${t('of')}${AWARDS.length}: ${t('profit')}+${Math.round(k*awP()*100)}%</b></div>`+l.map(a=>{const ok=G.ach.includes(a.id),v=Math.min(a.v(),a.n);return `<div class="aw ${ok?'':'no'}">${bdg(a)}<div><h3>${a[G.lang][0]}</h3><small>${a[G.lang][1]}</small>${ok?'':`<div class="pr"><i><b style="width:${v/a.n*100}%"></b></i>${prog(a,v)} / ${prog(a,a.n)}</div>`}</div></div>`}).join('');segOn(p)}
 const upName=u=>u.i<0?t('upAll')[u.t]:(G.area?u.t<3?UPT[AREAS[G.area].shops[u.i].f][u.t][G.lang=='el'?0:1]:0:t('up')[u.i][u.t])||t('upN')+(u.t+1);
 let upKey='';const upK=()=>G.lang+has(3)+G.all+G.s.map(s=>s.u+(s.n?'a':'b')).join();
@@ -263,10 +265,10 @@ let awT=0;const daily=()=>{const d=new Date().toDateString();if(!sv(7)||G.day==d
 const award=()=>{const l=newAwards();if(!l.length)return;awNew=1;SND.mile();toast(l.length>2?t('gotN').replace('#',l.length):t('got')+l.map(a=>a[G.lang][0]).join(', '));save();if(tab=='aw')go('aw',1)};
 let amT=0,slow=0,wk=0,svT=0,tx=6;
 function onPay(i,x,party){const T=time(i),now=performance.now();if(party){pop(i,t('party')+num(party),1);SND.mile();return}if(T<.4||now-(popAt[i]||0)<700)return;popAt[i]=now;pop(i,'+'+eur(x))}
-/* Who says hello: anyone who works here. Each has ten greetings and repeats none until the others that fit were said. */
+/* Who says hello: anyone who works here. Each has about 25 greetings and repeats none until the others that fit were said. */
 function hello(sec,hr=new Date().getHours()){const w=[...G.s.map((s,i)=>s.m?i:-1).filter(i=>i>=0),...(fam()&&G.met?[8,9]:[])];if(!w.length)return null;const h=pick(w),fe=SEA?feastIds(SEA.id,HK[h]):[],said=n=>G.hi.includes(h+'_'+n),sp=helloFit(h,sec,hr,sec>=offCap());
  G.hi=G.hi.filter(x=>x[0]!='f'||SEA&&x.startsWith('f_'+SEA.id+'_'));const fl=fe.filter(x=>!G.hi.includes(x));if(fl.length&&Math.random()<.75){const x=pick(fl);G.hi.push(x);mark(x);save();return x}
- let l=sp.filter(n=>!said(n));if(!l.length||Math.random()<.25)l=[1,2,3,4,5].filter(n=>!said(n));if(!l.length){G.hi=G.hi.filter(x=>!x.startsWith(h+'_'));l=[...sp,1,2,3,4,5]}const n=pick(l);G.hi.push(h+'_'+n);save();return helloId(h,n)}
+ let l=sp.filter(n=>!said(n));if(!l.length||Math.random()<.25)l=helloAny(h).filter(n=>!said(n));if(!l.length){G.hi=G.hi.filter(x=>!x.startsWith(h+'_'));l=[...sp,...helloAny(h)]}const n=pick(l);G.hi.push(h+'_'+n);save();return helloId(h,n)}
 function back(sec){if(sec<60)return;const x=away(sec);if(x>0){stat('away');const m=sec<900?'':mishap(),top=awayBy.map((v,i)=>[i,v]).filter(z=>z[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3);save();modal(`<h2>${t('back')}</h2><p class="awt">${t('backT')+dur(Math.round(sec/60)*60)}${sec>offCap()?t('cap').replace('12',Math.round(offCap()/3600)):''}${TL(' και η οικογένεια έβγαλε',' and the family made')}</p><div class="big">+${eur(x)}</div>${top.length>1?`<div class="aw3">${top.map(([i,v])=>`<div><div class="face">${face(LOOK[i],LOOK[i].bg,AREAS[G.area].look)}</div><span>${esc(name(i))}<i><u style="width:${Math.max(4,Math.round(v/top[0][1]*100))}%"></u></i></span><em>${eur(v)}</em></div>`).join('')}</div>`:''}${m}<p class="also" id="also" hidden></p>${mbtn('x',t('col'))}`,b=>on(b,{x:()=>{SND.hire();shut();const h=hello(sec);if(h)queue=[h]}}))}}
 function frame(now){requestAnimationFrame(frame);MOTION.run(now,tab!='hill'||!$('#modal').hidden||tripping||scrolling(600));let dt=(now-last)/1000;last=now;if(dt>60){back(dt);dt=0}
  if(tripping)return;if(dt>0){tick(dt,onPay,onFam);RULE.tick(dt);slow+=dt;wk+=dt;svT+=dt;if(!talking)tx-=dt;talkTick(dt);
@@ -313,14 +315,14 @@ let talkT=9,sceneT=75,old=[],oldS=[],queue=[];
 const free=()=>$('#modal').hidden&&!document.hidden&&!tripping,car=()=>G.area!=17,lenaHere=()=>G.area>=8;
 const here=c=>{const w=WHO[c];return w.kin==8?lenaHere():w.kin>8?fam()&&G.met:w.kin!=null?!!G.s[w.kin].m:c=='tx'?car():true};
 const okLine=id=>!old.includes(id),mark=id=>{old.push(id);if(old.length>30)old.shift()};
-/* the locals: ten of the place, and others when something happens */
+/* the locals: 25 of the place, and others when something happens */
 let dawnT=0,richA=-1;
 function react(k){const l=locIds(k).filter(okLine);if(l.length&&!queue.some(q=>/^p\d/.test(q)))queue.push(pick(l))}
 function localLine(){const r=Math.random(),h=SEA?[...(LOC[SEA.id]?locIds(SEA.id):[]),...feastIds(SEA.id)]:[],own=locIds(G.area),l=a=>a.filter(okLine);
  if(dawnT>0&&!isN){dawnT=0;const d=l(locIds('dawn'));if(d.length)return pick(d)}
  if(richA!=G.area&&G.s.every(s=>s.n&&s.m)&&r<.12){richA=G.area;const d=l(locIds('rich'));if(d.length)return pick(d)}
  if(h.length&&Math.random()<.35){const d=l(h);if(d.length)return pick(d)}
- const far=[];for(let a=0;a<G.area;a++)if(alN(a)<10)far.push(...locIds(a).filter(x=>!alHas(+x.slice(1))));if(far.length&&Math.random()<.2){const d=l(far);if(d.length)return pick(d)}
+ const far=[];for(let a=0;a<G.area;a++)if(alN(a)<LOCN)far.push(...locIds(a).filter(x=>!alHas(+x.slice(1))));if(far.length&&Math.random()<(alN(G.area)<LOCN?.2:.6)){const d=l(far);if(d.length)return pick(d)}
  const nu=l(own.filter(x=>!alHas(+x.slice(1))));if(nu.length&&Math.random()<.7)return pick(nu);
  const a=r<.1&&l(h).length?l(h):isN&&r<.4?l(locIds('night')):l(own);return a.length?pick(a):null}
 function moment(k,i){const id=MOMENT[k][i];if(id)queue=[id]}

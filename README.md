@@ -21,8 +21,8 @@
 - **Ζωντανός δρόμος**: περαστικοί που περπατάνε, υπάλληλοι που δουλεύουν, σύννεφα και πουλιά
 - **Οι συγγενείς δουλεύουν για σένα**, ακόμα και όταν το παιχνίδι είναι κλειστό
 - **Η σύζυγος Χαρά** κρατάει το ταμείο και **ο κουμπάρος Ηλίας** συντηρεί τα μαγαζιά
-- **Πάνω από 1.400 ατάκες με φωνή**, στα ελληνικά: συγγενείς, περαστικοί, διάλογοι και η οικογενειακή ιστορία
-- **240 ντόπιοι** για να μαζέψεις στο άλμπουμ
+- **Πάνω από 2.000 ατάκες με φωνή**, στα ελληνικά: συγγενείς, περαστικοί, διάλογοι και η οικογενειακή ιστορία
+- **600 ντόπιοι** για να μαζέψεις στο άλμπουμ
 - **11 γιορτές** στις αληθινές ημερομηνίες τους, με στολισμό, δώρα και δικούς τους περαστικούς, και αντίστροφη μέτρηση για την αλλαγή του χρόνου
 - **2.500 κριτικές πελατών**, αρκετές για έναν χρόνο, και απαντάς εσύ
 - **2.400 ευτράπελα** που έγιναν όσο έλειπες, 100 για κάθε τόπο
@@ -49,8 +49,8 @@ A funny idle tycoon for Android about souvlaki, in Greek and English. Start with
 - **A living street**: people walking by, others at work in the shops, clouds and birds
 - **Your relatives work for you**, even while the game is closed
 - **Your wife Hara** runs the till and **Ilias the electrician** looks after the shops
-- **More than 1,400 spoken lines**, in Greek with English text: relatives, passers-by, dialogues and the family story
-- **240 locals** to collect in an album
+- **More than 2,000 spoken lines**, in Greek with English text: relatives, passers-by, dialogues and the family story
+- **600 locals** to collect in an album
 - **11 holidays** on their real dates, with decorations, presents and passers-by of their own, and a countdown to the New Year
 - **2,500 customer reviews**, enough for a year, and you write back
 - **2,400 mishaps** that happened while you were away, 100 for every place

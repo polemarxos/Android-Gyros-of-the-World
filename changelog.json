@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.11.0",
+    "date": "2026-12-28",
+    "changes": [
+      "360 new locals with their own voice: 25 in every place instead of 10",
+      "Each new local you meet gives +1% earnings for good; the first ten of a place together still give +5%",
+      "The relatives know 250 greetings instead of 93",
+      "Your friends have 50 lines instead of 7, also for the night, for a treat and for whoever falls behind"
+    ],
+    "changes_el": [
+      "360 καινούριοι ντόπιοι με δική τους φωνή: 25 σε κάθε τόπο αντί για 10",
+      "Κάθε καινούριος ντόπιος που γνωρίζεις δίνει +1% κέρδη για πάντα· οι πρώτοι δέκα κάθε μέρους δίνουν όλοι μαζί +5%, όπως πριν",
+      "Οι συγγενείς ξέρουν 250 χαιρετισμούς αντί για 93",
+      "Οι φίλοι σου έχουν 50 ατάκες αντί για 7, και για τη νύχτα, για το κέρασμα και για όποιον μένει πίσω"
+    ]
+  },
+  {
     "version": "1.10.0",
     "date": "2026-12-27",
     "changes": [
