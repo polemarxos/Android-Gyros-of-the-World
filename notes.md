@@ -1,5 +1,5 @@
-**Ελληνικά:** Κάθε ντόπιος που γνωρίζεις δίνει τώρα +0,6% κέρδη για πάντα, από τον πρώτο. Δεν χρειάζεται πια να βρεις και τους δέκα για να πάρεις μπόνους. Μια περιοχή με όλους τους ντόπιους δίνει +15%. Οι κάρτες στο άλμπουμ είναι πάλι όλες στην ίδια ευθεία.
+**Ελληνικά:** Κέρνα όλη την παρέα! Μπορείς να κεράσεις κάθε φίλο μία φορά τη μέρα, έναν έναν ή όλους μαζί με το κουμπί «Κέρνα όλους». Κάθε κέρασμα δίνει τώρα στον φίλο 1 ώρα κέρδη και 1 συνταγή, αντί για 15 λεπτά κέρδη. Παίρνεις κι εσύ 10 λεπτά κέρδη για κάθε φίλο που κερνάς, ως 5 τη μέρα. Για να πάρει ο φίλος τα νέα δώρα, χρειάζεται κι εκείνος αυτή την έκδοση.
 
-**English:** Every local you meet now gives +0.6% earnings for good, from the very first one. You no longer need all ten before you get a bonus. A place with all its locals gives +15%. The cards in the album are in a straight line again.
+**English:** Treat the whole crew! You can treat each friend once a day, one by one or all together with “Treat them all”. Every treat now gives your friend an hour of earnings and a recipe instead of 15 minutes of earnings. You get 10 minutes of earnings for each friend you treat, up to 5 a day. For the new gifts, your friend needs this version too.
 
 The game updates itself from 0.9.2 on; older versions install this one by hand (or from Agora) once. Android 8 or newer.

@@ -17,7 +17,7 @@ const pack=()=>{G.at=Date.now();return JSON.stringify(G)};
 /* what we treated friends to: [friend, when, place*8+shop] */
 /* what I did to friends: [friend, time, number below max], the last keep of them */
 const palDid=(l,max,keep)=>(Array.isArray(l)?l:[]).filter(x=>Array.isArray(x)&&/^[A-Z2-9]{8}$/.test(x[0])&&Number.isInteger(x[1])&&x[1]>0&&x[1]<9e15&&Number.isInteger(x[2])&&x[2]>=0&&x[2]<max).slice(-keep).map(x=>[x[0],x[1],x[2]]);
-const palGifts=l=>(Array.isArray(l)?l:[]).filter(x=>Array.isArray(x)&&/^[A-Z2-9]{8}$/.test(x[0])&&x[1]>0&&x[1]<9e15&&Number.isInteger(x[1])&&Number.isInteger(x[2])&&x[2]>=0&&x[2]<AREAS_N*8).slice(-7).map(x=>[x[0],x[1],x[2]]);
+const palGifts=l=>(Array.isArray(l)?l:[]).filter(x=>Array.isArray(x)&&/^[A-Z2-9]{8}$/.test(x[0])&&x[1]>0&&x[1]<9e15&&Number.isInteger(x[1])&&Number.isInteger(x[2])&&x[2]>=0&&x[2]<AREAS_N*8).slice(-140).map(x=>[x[0],x[1],x[2]]);
 const newsOk=l=>(Array.isArray(l)?l:[]).filter(x=>Array.isArray(x)&&x[2]>0&&isFinite(x[2])&&(x[0]=='w'?AWARDS.some(a=>a.id===x[1]):Number.isInteger(x[1])&&x[1]>=0&&(x[0]=='a'||x[0]=='m'?x[1]<AREAS_N:x[0]=='l'&&x[1]<1100&&x[1]%100<=LVMAX))).slice(0,5).map(x=>[x[0],x[1],x[2]]);
 /* Two copies: one in the page's storage and one in a file of the app, which stays if Android loses the first. Droid.held gives the file's copies, newest first. */
 const DR=window.Droid&&Droid.hold?Droid:null,holdF=(k,s)=>{try{DR&&DR.hold(k,s)}catch(e){}},heldF=k=>{try{const l=JSON.parse(DR.held(k));return Array.isArray(l)?l.filter(x=>typeof x=='string'&&x):[]}catch(e){return[]}};let fileT=0;
