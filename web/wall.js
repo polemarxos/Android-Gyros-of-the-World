@@ -23,6 +23,6 @@ function draw(e){const l=done(),nx=G.area<AREAS_N&&!sv(G.area);e.innerHTML=`<p>$
  /* one at a time, those in view first, so the wall never stops the finger */
  const L=[...e.querySelectorAll('[data-w]')],paint=b=>{if(!b.firstChild)b.innerHTML=`<div>${photo(+b.dataset.w,of(+b.dataset.w))}</div><i class="pin"></i>`};L.slice(0,4).forEach(paint);
  const next=()=>{if(!e.isConnected)return;const h=innerHeight,l=L.filter(b=>!b.firstChild).map(b=>[b,b.getBoundingClientRect()]).sort((x,y)=>Math.abs(x[1].top-h/2)-Math.abs(y[1].top-h/2));if(!l.length)return;paint(l[0][0]);setTimeout(next,60)};setTimeout(next,120);
- L.forEach(b=>{b.onclick=()=>{GAME.SND.tap();open(+b.dataset.w)}})}
+ L.forEach(b=>{b.onclick=()=>{GAME.SND.tap();open(+b.dataset.w)}});window.REG&&REG.wall(e)}
 window.WALL={draw,open,smile,photo,pic,SMILE};
 })();

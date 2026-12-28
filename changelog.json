@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.13.0",
+    "date": "2026-12-28",
+    "changes": [
+      "The regulars: 24 odd customers, one from each place. Remember “the usual” five times and each one gives +2% earnings for good",
+      "72 new spoken lines for the regulars, and their photos on the wall",
+      "The cat’s doubles now go into a box: for five of them you choose a find you are missing, +1% for good",
+      "Two new awards"
+    ],
+    "changes_el": [
+      "Οι θαμώνες: 24 παράξενοι πελάτες, ένας από κάθε τόπο. Θυμήσου «το γνωστό» πέντε φορές και ο καθένας δίνει +2% κέρδη για πάντα",
+      "72 νέες ατάκες με φωνή για τους θαμώνες, και οι φωτογραφίες τους στον τοίχο",
+      "Τα διπλά της γάτας μπαίνουν πια σε κουτί: με πέντε διπλά διαλέγεις ένα εύρημα που σου λείπει, +1% για πάντα",
+      "Δύο νέα έπαθλα"
+    ]
+  },
+  {
     "version": "1.12.0",
     "date": "2026-12-28",
     "changes": [

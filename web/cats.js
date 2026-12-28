@@ -420,14 +420,14 @@ const CATT=`Πάλι εσύ. Ήλπιζα σε κάποιον με ψάρι.|You
 Το χέρι σου άρχισε να μου αρέσει. Φύγε πριν το προσέξω.|I’m beginning to like your hand. Go before I notice.
 Πάρε αριθμό. Εξυπηρετώ το ένα. Εσύ είσαι το εννιακόσια.|Take a number. I’m serving one. You’re nine hundred.`.split('\n'),CATD=`Κι άλλο τέτοιο. Κάποιος στο χωριό αρχίζει να ανησυχεί.|Another one. Somebody in the village is getting worried.
 Το ίδιο πάλι. Είναι συλλογή, όχι έλλειψη φαντασίας.|The same again. It’s a collection, not a lack of imagination.
-Το έχουμε ήδη. Πούλα το και αγόρασε ψάρι.|We already have it. Sell it and buy fish.
+Το έχουμε ήδη. Βάλ’ το στο κουτί και φέρε ψάρι.|We already have it. Put it in the box and bring fish.
 Δεύτερο. Το πρώτο ένιωθε μοναξιά.|A second one. The first was lonely.
 Μου το ξανάδωσαν. Δηλαδή δεν με είδαν.|They gave it to me again. That is, they didn’t see me.
 Δύο ίδια. Τώρα μπορείς να το χάσεις μία φορά.|Two the same. Now you can lose it once.
 Ο ιδιοκτήτης αγόρασε καινούριο. Τι ευγενικό.|The owner bought a new one. How thoughtful.
 Ναι, το ξέρω ότι το έχουμε. Σε δοκίμαζα.|Yes, I know we have it. I was testing you.
 Το βρήκα στο ίδιο σημείο. Δεν μαθαίνουν.|I found it in the same place. They never learn.
-Αυτό πάει για πούλημα. Κρατάω το ενενήντα τοις εκατό.|This one is for sale. I keep ninety per cent.`.split('\n');
+Στο κουτί κι αυτό. Το κουτί, μετά, το θέλω για ύπνο.|Into the box with this one. I’ll want the box afterwards, for sleeping.`.split('\n');
 /* The cat's hundred finds: Greek, English, what the cat thinks of it, drawing in a box of 36 by 31 round 0,0. A save remembers their places in this list: only add at the end. */
 const FINDS=(()=>{const r='#e8443a',b='#5b8bd0',y='#ffd34d',g='#4fb865',w='#fff',o='#ff8a2a',br='#c98a4d',dk='#5a4436',gy='#c9ccd6',pk='#ff9db0',pu='#8a5fc0',l=(d,c,n=2.2)=>L(d,INK,n+2.2)+L(d,c,n),p=(d,c)=>P(d,c,1.6),c=(x,Y,q,f)=>C(x,Y,q,f,1.6),R_=(x,Y,W,H,f,q=1.5)=>R(x,Y,W,H,f,q,1.6),t=(x,Y,s,z,f=INK)=>T(x,Y,s,z,f);return[
 ['Μοναχική κάλτσα','Lonely sock','Την άλλη δεν θα τη βρεις ποτέ.','You will never find the other one.',()=>p('M-5 -13h9v13l8 5q2 6-4 6h-9q-4-2-4-7z',b)+R_(-6,-14,11,5,w)],
