@@ -9,7 +9,7 @@ const SOUV=[
 ['cherry','Κεράσια','Cherries','Όλα τα μαγαζιά 15% πιο γρήγορα','All shops 15% faster'],
 ['spice','Σακουλάκι μπαχάρια','A bag of spices','Τα μαγαζιά 10% φθηνότερα','Shops 10% cheaper'],
 ['fish','Η ψαριά της ημέρας','Catch of the day','Κάθε μέρα που μπαίνεις, δώρο 30 λεπτά κερδών','A gift of 30 minutes of earnings every day you play'],
-['bougatsa','Μπουγάτσα σε κουτί','Boxed bougatsa','Τα μπόνους των γεγονότων κρατάνε διπλάσιο χρόνο','Event bonuses last twice as long'],
+['bougatsa','Μπουγάτσα σε κουτί','Boxed bougatsa','Τέσσερις μεγάλες ευκαιρίες τη μέρα αντί για τρεις','Four big chances a day instead of three'],
 ['bolt','Κεραυνός τσέπης','Pocket lightning','Τα πατήματά σου μετράνε ×3','Your taps push ×3 as much'],
 ['glass','Καραφάκι τσίπουρο','Tsipouro flask','Μετά από κάθε πώληση ή ταξίδι, ×3 για 5 λεπτά','After every sale or trip, ×3 for 5 minutes'],
 ['eye','Μάτι της Πυθίας','Eye of the Pythia','Τα γεγονότα έρχονται 25% πιο συχνά','Events come 25% more often'],

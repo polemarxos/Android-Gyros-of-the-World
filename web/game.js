@@ -205,12 +205,12 @@ function offer(k){let e=k!=null&&EVENTS[k];if(k==null&&CHANCE.due())e=CHANCE.nex
 const drop=()=>{ev=null;$('#event').hidden=true;evAt=(110+Math.random()*110)*(has(6)?sk(6):1)*(sv(11)?.75:1)};
 /* What each answer does, worked out by trying it on a pretend player with bad and good luck. */
 function hint(a){const L=G.lang=='el',long=s=>{s=Math.round(s);return s<60?s+(L?' δευτερόλεπτα':' seconds'):(s%60?dur(s):s/60)+(s==60?(L?' λεπτό':' minute'):(L?' λεπτά':' minutes'))},loc=x=>G.lang=='el'?String(x).replace('.',','):String(x),one=r=>{const st=JSON.stringify(G.st),o=[],later=[];
-  a.f({r,fee:x=>o.push(t('hFee').replace('#',loc(+(x*100*(sv(4)?.5:1)).toFixed(1)))),later:()=>later.push(1),boost:(m,l)=>o.push(t('hBoost').replace('#',loc(m))+long(l*(sv(8)&&m>1?2:1))),pay:s=>{o.push(t('hPay').replace('#',long(Math.round(s*EVK*evPay()/60)*60)));return 1}});G.st=JSON.parse(st);return o.length?o.join(', '):t(later.length?'hLater':'hNone')};
- const x=one(.1),y=one(.9);return x==y?x:t('hRisk')+x+t('hOr')+y}
+  a.f({r,fee:x=>o.push(t('hFee').replace('#',loc(+(x*100*(sv(4)?.5:1)).toFixed(1)))),later:()=>later.push(1),boost:(m,l)=>o.push(t('hBoost').replace('#',loc(m))+long(l)),pay:s=>{o.push(t('hPay').replace('#',long(Math.round(s*evPay()/60)*60)));return 1}});G.st=JSON.parse(st);return o.length?o.join(', ')+(later.length?', '+t('hMore'):''):t(later.length?'hLater':'hNone')};
+ const x=one(0),y=one(.99);if(x==y)return x;let n=1;while(one(n/100)==x)n++;return t('hRisk').replace('#',n)+x+t('hOr')+y}
 const evBtn=(k,a)=>`<button class="btn c ev" data-b="${k}"><span>${a[G.lang]}</span><small>${hint(a)}</small></button>`;
 function openEv(){const e=ev;if(!e)return;drop();if(e.big!=null)return CHANCE.open(e);const L=G.lang;
  modal(`<div class="pic">${evFace(e)}</div><h2>${e[L][0]}</h2><p>${e[L][1]}</p>${evBtn('0',e.a[0])}${evBtn('1',e.a[1])}`,b=>{const ans=k=>()=>{G.ev++;if(!G.seen.includes(e.id))G.seen.push(e.id);G.rc=[...G.rc.filter(x=>x!=e.id),e.id].slice(-6);if(e.w=='cat')stat('cat');
-  const o=e.a[k].f({r:Math.random(),fee:x=>G.cash*=1-x*(sv(4)?.5:1),later:(id,n)=>{if(!G.nx.some(x=>x.id==id))G.nx.push({id,at:G.ev+n})},boost:(m,left)=>G.boost.push({m,left:left*(sv(8)&&m>1?2:1),e:1}),pay:s=>{const x=Math.max(evRate()*s*EVK,G.cash*.03,20)*evPay();earn(x);return x}});if(o.bad)stat('bad');SND[o.x?'hire':o.bad?'no':'buy']();save();
+  const o=e.a[k].f({r:Math.random(),fee:x=>G.cash*=1-x*(sv(4)?.5:1),later:(id,n)=>{if(!G.nx.some(x=>x.id==id))G.nx.push({id,at:G.ev+n})},boost:(m,left)=>G.boost.push({m,left:left,e:1}),pay:s=>{const x=Math.max(evRate()*s,G.cash*.03,20)*evPay();earn(x);return x}});if(o.bad)stat('bad');SND[o.x?'hire':o.bad?'no':'buy']();save();
   modal(`<div class="pic">${evFace(e)}</div><p>${o[L]}</p>${o.x?`<div class="big">+${eur(o.x)}</div>`:''}${mbtn('x','OK')}`,b=>on(b,{x:shut}))};on(b,{0:ans(0),1:ans(1)})})}
 
 /* ---- people in the street ---- */

@@ -79,7 +79,6 @@ const boostM=()=>{let e=1,o=1;for(const b of G.boost)if(b.e&&b.m>1)e=Math.max(e,
 const halfOn=()=>Date.now()<G.hu,halfCut=(sec,all)=>1-.5*Math.min(sec,Math.max(0,all-(Date.now()-G.hu)/1000))/sec;
 /* what the shops make a second without anything that lasts a moment: the measure for what the events pay */
 const evRate=()=>rate(true)||(()=>{const b=G.boost,h=G.hu;G.boost=[];G.hu=0;const x=rate();G.boost=b;G.hu=h;return x})();
-const EVK=5;
 const rgN=()=>G.rg.v.filter(x=>x==6).length;     // regulars (regular.js)
 const mult=(i,off)=>3**(G.s[i].u+G.all)*KEY5**G.area*(off?1:RULE.mul(i))*(OFF||!elOn(i)?1:2)*(1+recP()*G.rec)*(1+awP()*G.ach.length)*(1+alP())*(1+rvBonus())*(1+.01*G.ct.i.length)*(1+.02*rgN())*1.3**G.lv[i]*(sv(23)?10:1)*(i==0&&lvp(0,10)?10:1)*(i==2&&has(2)?sk(2):1)*(has(7)?1+sk(7):1)*(off?1:(halfOn()?.5:1)*boostM()*(SHOPS[i].when==(night()?'night':'day')?2:1));
 const pay=(i,off)=>SHOPS[i].r*G.s[i].n*mult(i,off);
