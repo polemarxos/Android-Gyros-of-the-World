@@ -35,6 +35,7 @@
 - **Οι γάτες των φίλων** έρχονται επίσκεψη, λένε τι σκέφτονται η μία για την άλλη και τσακώνονται σε συννεφάκι
 - **Μια οικογενειακή φωτογραφία** από κάθε τόπο, που μπορείς να στείλεις σε φίλους
 - **Παρέα με φίλους**: δοκιμάζεις το τυλιχτό τους και τους λες τη γνώμη σου, τους κάνεις φάρσες, κάθονται στο τραπέζι σου και βγαίνετε όλοι μια φωτογραφία
+- **Μεγάλες ευκαιρίες**: τρεις φορές τη μέρα διαλέγεις ανάμεσα στο σίγουρο, το ρίσκο και το όλα ή τίποτα
 - **24 θαμώνες**: παράξενοι πελάτες που λένε μόνο «Το γνωστό». Αν το θυμάσαι, δίνουν μπόνους για πάντα
 - **Καπέλα και μπλούζες για τη φιγούρα σου**: κερδίζεις κι από ένα σε κάθε τόπο που τελειώνεις και μερικά ακόμα από κατορθώματα
 - Κατάταξη με φίλους, έπαθλα, αποθήκευση στο cloud και ειδοποιήσεις που δεν έρχονται ποτέ νύχτα
@@ -65,6 +66,7 @@ A funny idle tycoon for Android about souvlaki, in Greek and English. Start with
 - **Your friends’ cats** come to visit, say what they think of each other and fight in a ball of dust
 - **A family photo** from every place, ready to send to friends
 - **A crew of friends**: taste their wraps and tell them what you think, play pranks, have them at your table and take a photo all together
+- **Big chances**: three times a day you choose between the sure money, a risk, and all or nothing
 - **24 regulars**: odd customers who only say “The usual”. Remember it and they give a bonus for good
 - **Hats and shirts for your own figure**: win one of each from every place you finish, and a few more for great deeds
 - A ranking with friends, awards, cloud save, and notifications that never come at night
