@@ -26,6 +26,6 @@ window.UPDATED=(s,n)=>{if(s=='get'){const b=document.querySelector('#modal .bar.
  if(s=='no')return box(TL('Η εγκατάσταση σταμάτησε. Μπορείς να την κάνεις όποτε θέλεις.','The installation was stopped. You can do it any time.'),null,TL('Ξανά','Again'));
  if(s=='err')box(TL('Κάτι δεν πήγε καλά. Δοκίμασε ξανά με καλό ίντερνετ.','Something went wrong. Try again with a good connection.'),null,TL('Ξανά','Again'))};
 window.UPDROW=()=>mbtn('ud',TL('Έλεγχος για νέα έκδοση','Check for a new version'),'w')+`<p class="ver">${TL('Έκδοση','Version')} ${esc(D.version())}</p>`;
-window.UPDBIND=b=>on(b,{ud:()=>{const e=b.querySelector('[data-b=ud]');e.disabled=true;e.textContent=TL('Ψάχνω…','Looking…');check(1).finally(()=>{if(e.isConnected){e.disabled=false;e.textContent=TL('Έλεγχος για νέα έκδοση','Check for a new version')}})}});
+window.UPDBIND=b=>{window.COUNTBIND&&COUNTBIND(b);on(b,{ud:()=>{const e=b.querySelector('[data-b=ud]');e.disabled=true;e.textContent=TL('Ψάχνω…','Looking…');check(1).finally(()=>{if(e.isConnected){e.disabled=false;e.textContent=TL('Έλεγχος για νέα έκδοση','Check for a new version')}})}})};
 setTimeout(()=>check(),5000);setInterval(()=>{if(!open&&Date.now()-last>6*36e5)check()},6e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!open&&Date.now()-last>36e5)check()});
 })();

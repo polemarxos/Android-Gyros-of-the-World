@@ -17,7 +17,12 @@ function net(work){return new Promise((ok,no)=>{let ws,buf=[],msgs={},wait=[],id
  ws.onmessage=e=>{buf.push(...new Uint8Array(e.data));for(;;){let l=0,m=1,i=1;for(;;){if(i>=buf.length)return;const d=buf[i++];l+=(d&127)*m;m*=128;if(d<128)break}if(buf.length<i+l)return;const h=buf[0],b=buf.slice(i,i+l);buf=buf.slice(i+l);
   if(h==0x20){if(b[1])return end(no,Error('net'));api().then(v=>end(ok,v),x=>end(no,x))}else if(h>>4==3){const n=b[0]*256+b[1];msgs[td.decode(new Uint8Array(b.slice(2,2+n)))]=td.decode(new Uint8Array(b.slice(2+n)))}else if(h==0xd0)hit('pong');else if(h==0x40)hit('ack'+(b[0]*256+b[1]))}};
  const api=()=>work({get:async t=>{const n=id++;ws.send(pkt(0x82,[n>>8,n&255,...str(ROOT+t),0]));ws.send(new Uint8Array([0xc0,0]));await need('pong');const m=msgs[ROOT+t];return m?JSON.parse(m):null},
-  put:async(t,o)=>{const n=id++;ws.send(pkt(0x33,[...str(ROOT+t),n>>8,n&255,...te.encode(JSON.stringify(o))]));await need('ack'+n)}})})}
+  put:async(t,o)=>{const n=id++;ws.send(pkt(0x33,[...str(ROOT+t),n>>8,n&255,...te.encode(JSON.stringify(o))]));await need('ack'+n)},
+  /* say o and make sure that it left */
+  say:async(to,o)=>{ws.send(pkt(0x30,[...str(ROOT+to),...te.encode(JSON.stringify(o))]));ws.send(new Uint8Array([0xc0,0]));await need('pong')},
+  /* say o at one topic and wait for the answer at another (count.js) */
+  talk:async(to,o,from)=>{const n=id++;ws.send(pkt(0x82,[n>>8,n&255,...str(ROOT+from),0]));ws.send(pkt(0x30,[...str(ROOT+to),...te.encode(JSON.stringify(o))]));for(;;){if(done)throw Error('net');const m=msgs[ROOT+from];if(m)return JSON.parse(m);await new Promise(r=>setTimeout(r,100))}}})})}
+window.GNET=net;
 /* ---- keys ---- */
 const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode(s))).slice(0,12),x=>x.toString(16).padStart(2,'0')).join('');
 const clean=s=>(s||'').trim().toLowerCase().replace(/[^a-z0-9_]/g,''),cleanR=s=>(s||'').toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g,'');
