@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.17.1",
+    "date": "2026-12-30",
+    "changes": [
+      "Far less stutter on the street, in every place and at nightfall",
+      "Yannakis, level 5: for every 100 of his shop, all shops earn 5% more",
+      "Pocket lightning: all earnings +15%"
+    ],
+    "changes_el": [
+      "Πολύ λιγότερα κολλήματα στον δρόμο, σε όλους τους τόπους και όταν νυχτώνει",
+      "Γιαννάκης, επίπεδο 5: για κάθε 100 από το μαγαζί του, όλα τα μαγαζιά βγάζουν +5%",
+      "Κεραυνός τσέπης: όλα τα κέρδη +15%"
+    ]
+  },
+  {
     "version": "1.17.0",
     "date": "2026-12-30",
     "changes": [

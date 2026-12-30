@@ -10,7 +10,7 @@ const SOUV=[
 ['spice','Σακουλάκι μπαχάρια','A bag of spices','Τα μαγαζιά 10% φθηνότερα','Shops 10% cheaper'],
 ['fish','Η ψαριά της ημέρας','Catch of the day','Κάθε μέρα που μπαίνεις, δώρο 3 συνταγές','A gift of 3 recipes every day you play'],
 ['bougatsa','Μπουγάτσα σε κουτί','Boxed bougatsa','Τέσσερις μεγάλες ευκαιρίες τη μέρα αντί για τρεις','Four big chances a day instead of three'],
-['bolt','Κεραυνός τσέπης','Pocket lightning','Τα πατήματά σου μετράνε ×3','Your taps push ×3 as much'],
+['bolt','Κεραυνός τσέπης','Pocket lightning','Όλα τα κέρδη +15%','All earnings +15%'],
 ['glass','Καραφάκι τσίπουρο','Tsipouro flask','Μετά από κάθε πώληση ή ταξίδι, ×3 για 5 λεπτά','After every sale or trip, ×3 for 5 minutes'],
 ['eye','Μάτι της Πυθίας','Eye of the Pythia','Τα γεγονότα έρχονται 25% πιο συχνά','Events come 25% more often'],
 ['mask','Μάσκα καρναβαλιού','Carnival mask','1 στις 25 φορές, κάθε μαγαζί πληρώνει ×10','1 round in 25, any shop pays ×10'],
@@ -27,7 +27,7 @@ const SOUV=[
 ['goldpita','Η χρυσή πίτα','The golden pita','Όλα τα κέρδη ×10','All earnings ×10']].map(([g,el,en,del,den])=>({g,el,en,d:{el:del,en:den}}));
 /* Skills at level 5 and level 10, in the order of the relatives. */
 const LVP=[
-[{el:'Τα πατήματά σου μετράνε ×3',en:'Your taps push ×3 as much'},{el:'Το μαγαζί του βγάζει ×10',en:'His shop earns ×10'}],
+[{el:'Για κάθε 100 από το μαγαζί του, όλα τα μαγαζιά +5% κέρδη',en:'For every 100 of his shop, all shops earn 5% more'},{el:'Το μαγαζί του βγάζει ×10',en:'His shop earns ×10'}],
 [{el:'Όλα τα μαγαζιά 20% πιο γρήγορα',en:'All shops 20% faster'},{el:'Όλα τα μαγαζιά 50% πιο γρήγορα',en:'All shops 50% faster'}],
 [{el:'+10% συνταγές σε κάθε πώληση',en:'+10% recipes on every sale'},{el:'+25% συνταγές σε κάθε πώληση',en:'+25% recipes on every sale'}],
 [{el:'Και τα μαγαζιά 10% φθηνότερα',en:'Shops 10% cheaper too'},{el:'Και τα μαγαζιά 25% φθηνότερα',en:'Shops 25% cheaper too'}],

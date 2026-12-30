@@ -12,6 +12,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 
 .n{opacity:0;visibility:hidden}.d,.n{transition:opacity 1.6s,visibility 1.6s}
 #app.night .n{opacity:1;visibility:visible}
+/* the light changes one floor after the other, and at once where nobody looks: all together stopped the picture for a moment */
+.ter>svg{transition-duration:.6s;transition-delay:var(--nd,0s)}.ter.off>svg{transition:none}
 #hillwrap{position:absolute;inset:0 0 70px;overflow:hidden auto;scrollbar-width:none;overscroll-behavior:contain}#hillwrap::-webkit-scrollbar{display:none}
 #hillside{position:relative}
 .ter{position:absolute;left:0;width:412px;height:190px}

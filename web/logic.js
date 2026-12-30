@@ -57,7 +57,8 @@ const ALLP=L=>.05+.02*L,allp=i=>has(i)?ALLP(G.lv[i]):0;
 const stat=(k,n=1)=>G.st[k]=(G.st[k]||0)+n;
 const mgOf=i=>SHOPS[i].mg*(sv(2)?.5:1),recP=()=>sv(22)?.03:.02,awP=()=>.01+(sv(19)?.01:0)+two(7,.01,.02);
 const cheap=i=>RULE.prc(i)*(sv(6)?.9:1)*(1-two(3,.1,.25)),pace=()=>1+(sv(5)?.15:0)+(sv(17)?.2:0)+two(1,.2,.5)+allp(0)+allp(1);
-const tapPow=()=>(sv(9)?3:1)*(lvp(0,5)?3:1),evPay=()=>1+two(6,.5,1)+(sv(18)?.5:0),offCap=()=>OFFCAP+3600*((sv(1)?4:0)+two(4,6,12)+(fam()?G.lx[0]:0)),partyP=()=>lvp(5,5)?.2:.1;
+/* Yannakis from level 5: every full hundred of his shop gives all shops 5% more */
+const crowd=()=>lvp(0,5)?1+.05*Math.floor(G.s[0].n/100):1,evPay=()=>1+two(6,.5,1)+(sv(18)?.5:0),offCap=()=>OFFCAP+3600*((sv(1)?4:0)+two(4,6,12)+(fam()?G.lx[0]:0)),partyP=()=>lvp(5,5)?.2:.1;
 /* Every recipe ever collected, spent ones too. The counter came later than the first saves, so what is here now is the least. */
 const allRec=()=>{const p=sv(14)?.8:1,paid=n=>LVC.slice(0,n).reduce((a,c)=>a+Math.ceil(c*p),0);return Math.max(G.st.rec||0,Math.round(G.rec+G.lv.reduce((a,n)=>a+paid(n),0)+G.lx.reduce((a,n)=>a+paid(n)/2,0)))};
 function levelUp(i){const c=lvPrice(i);if(LV(i)>=LVMAX||G.rec<c||(i>8&&!fam()))return 0;G.rec-=c;i>8?G.lx[i-9]++:G.lv[i]++;if(LV(i)%5==0)news('l',i*100+LV(i));return 1}
@@ -87,7 +88,7 @@ const OLDMAX=7,oldN=()=>G.area+(sv(23)?1:0),oldDayN=()=>oldN()*(sv(15)?2:1);
 const luck=r=>Math.max(0,Math.round((r-(sv(4)?.15:0))*1e9)/1e9);
 function oldRec(d){if(!oldN()){G.od=d;return 0}if(!G.od||G.od>d+1)G.od=d-1;const n=oldDayN()*Math.min(OLDMAX,Math.max(0,d-G.od));if(!n)return 0;G.od=d;G.rec+=n;stat('rec',n);return n}
 const rgN=()=>G.rg.v.filter(x=>x==6).length;     // regulars (regular.js)
-const mult=(i,off)=>3**(G.s[i].u+G.all)*KEY5**G.area*(off?1:RULE.mul(i))*(OFF||!elOn(i)?1:elX())*(1+recP()*G.rec)*(1+awP()*G.ach.length)*(1+alP())*(1+rvBonus())*(1+.01*G.ct.i.length)*(1+.02*rgN())*1.3**G.lv[i]*(sv(23)?10:1)*(i==0&&lvp(0,10)?10:1)*(i==2&&has(2)?sk(2):1)*(has(7)?1+sk(7):1)*(1+allp(2))*(1+allp(5))*(off?1:(halfOn()?.5:1)*boostM()*(SHOPS[i].when==(night()?'night':'day')?2:1));
+const mult=(i,off)=>3**(G.s[i].u+G.all)*KEY5**G.area*(off?1:RULE.mul(i))*(OFF||!elOn(i)?1:elX())*(1+recP()*G.rec)*(1+awP()*G.ach.length)*(1+alP())*(1+rvBonus())*(1+.01*G.ct.i.length)*(1+.02*rgN())*1.3**G.lv[i]*(sv(23)?10:1)*(i==0&&lvp(0,10)?10:1)*(i==2&&has(2)?sk(2):1)*(has(7)?1+sk(7):1)*(1+allp(2))*(1+allp(5))*crowd()*(sv(9)?1.15:1)*(off?1:(halfOn()?.5:1)*boostM()*(SHOPS[i].when==(night()?'night':'day')?2:1));
 const pay=(i,off)=>SHOPS[i].r*G.s[i].n*mult(i,off);
 const avg=i=>(i==5&&has(5)?1+partyP()*(sk(5)-1):1)*(sv(12)?1.36:1);   // parties and carnival rounds, on average
 const one=(i,off)=>pay(i,off)*avg(i)/time(i),rate=off=>G.s.reduce((a,s,i)=>a+(s.n&&(s.m||(!off&&s.on))?one(i,off):0),0);
