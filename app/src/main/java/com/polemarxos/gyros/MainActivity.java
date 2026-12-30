@@ -35,6 +35,8 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        // the screen stays on while the game is in front; Android lets go of this by itself when it is left
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         root = new FrameLayout(this);
         root.setBackgroundColor(Color.rgb(0xe8, 0x44, 0x3a));
         View foot = new View(this);

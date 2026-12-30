@@ -1,5 +1,5 @@
-**Ελληνικά:** Κάθε παλιός τόπος σου στέλνει 1 συνταγή τη μέρα. Μπαίνει αμέσως σε όσες έχεις, και αν λείπεις μαζεύονται έως 7 μέρες. Πέτρα από την Αστράκα: όταν πουλάς για συνταγές, κρατάς το 10% από κάθε μαγαζί. Φτερό πελεκάνου: +15% πιθανότητα σε κάθε ρίσκο, στα γεγονότα και στις μεγάλες ευκαιρίες. Η ψαριά της ημέρας: 3 συνταγές κάθε μέρα που μπαίνεις. Κομπολόι: οι παλιοί τόποι δίνουν 2 συνταγές τη μέρα αντί για 1. Ηλιοβασίλεμα σε μπουκάλι: κέρδη ×4 αντί για ×2 στα μαγαζιά που προσέχει ο Ηλίας.
+**Ελληνικά:** Η οθόνη μένει ανοιχτή όσο το παιχνίδι είναι ανοιχτό.
 
-**English:** Every old place sends you 1 recipe a day. It joins the ones you have at once, and up to 7 days wait while you are away. Stone from Astraka: when you sell for recipes, you keep 10% of every shop. Pelican feather: +15% chance in every risk, in events and in big chances. Catch of the day: 3 recipes every day you play. Worry beads: old places give 2 recipes a day instead of 1. Bottled sunset: the shops Ilias looks after earn ×4 instead of ×2.
+**English:** The screen stays on while the game is open.
 
 The game updates itself from 0.9.2 on; older versions install this one by hand (or from Agora) once. Android 8 or newer.
