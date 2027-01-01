@@ -25,6 +25,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 .bar{position:relative;height:27px;border:1.8px solid var(--ink);border-radius:8px;background:#e4d3bd;overflow:hidden;margin-top:3px}
 .bar i{position:absolute;inset:0;background:#4fb865;transform-origin:0 0;transform:scaleX(0)}
 .bar.full i{right:-60px;background:repeating-linear-gradient(110deg,#4fb865 0 14px,#63cb78 14px 28px);animation:slide 1.4s linear infinite}
+.bar.blue i{background:#2f86dd}.bar.blue.full i{background:repeating-linear-gradient(110deg,#2f86dd 0 14px,#56a4f0 14px 28px)}
 @keyframes slide{from{transform:none}to{transform:translateX(-59.6px)}}
 .bar b,.btn{-webkit-text-stroke:3.4px var(--ink);paint-order:stroke fill;color:#fff}
 .bar b{position:relative;display:block;text-align:center;font-size:18px;line-height:23px;white-space:nowrap}

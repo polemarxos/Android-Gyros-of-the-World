@@ -1,5 +1,17 @@
 [
   {
+    "version": "1.17.2",
+    "date": "2027-01-01",
+    "changes": [
+      "Ritsa, level 10: every party gives everyone ×2 for 30 seconds instead of 10, and it counts while the game is closed too",
+      "The bar turns blue when there is a party"
+    ],
+    "changes_el": [
+      "Ρίτσα, επίπεδο 10: κάθε γλέντι δίνει ×2 σε όλους για 30 δευτερόλεπτα αντί για 10, και μετράει και όσο το παιχνίδι είναι κλειστό",
+      "Όταν γίνεται γλέντι, η μπάρα γίνεται μπλε"
+    ]
+  },
+  {
     "version": "1.17.1",
     "date": "2026-12-30",
     "changes": [

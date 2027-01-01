@@ -88,7 +88,9 @@ const OLDMAX=7,oldN=()=>G.area+(sv(23)?1:0),oldDayN=()=>oldN()*(sv(15)?2:1);
 const luck=r=>Math.max(0,Math.round((r-(sv(4)?.15:0))*1e9)/1e9);
 function oldRec(d){if(!oldN()){G.od=d;return 0}if(!G.od||G.od>d+1)G.od=d-1;const n=oldDayN()*Math.min(OLDMAX,Math.max(0,d-G.od));if(!n)return 0;G.od=d;G.rec+=n;stat('rec',n);return n}
 const rgN=()=>G.rg.v.filter(x=>x==6).length;     // regulars (regular.js)
-const mult=(i,off)=>3**(G.s[i].u+G.all)*KEY5**G.area*(off?1:RULE.mul(i))*(OFF||!elOn(i)?1:elX())*(1+recP()*G.rec)*(1+awP()*G.ach.length)*(1+alP())*(1+rvBonus())*(1+.01*G.ct.i.length)*(1+.02*rgN())*1.3**G.lv[i]*(sv(23)?10:1)*(i==0&&lvp(0,10)?10:1)*(i==2&&has(2)?sk(2):1)*(has(7)?1+sk(7):1)*(1+allp(2))*(1+allp(5))*crowd()*(sv(9)?1.15:1)*(off?1:(halfOn()?.5:1)*boostM()*(SHOPS[i].when==(night()?'night':'day')?2:1));
+/* Ritsa at level 10: a party gives everyone ×2 for GLENTI seconds. While the game is closed it counts as its average. */
+const GLENTI=30,feastAvg=()=>lvp(5,10)&&G.s[5].n&&G.s[5].m?1+GLENTI/(GLENTI+time(5)/partyP()):1;
+const mult=(i,off)=>(OFF?feastAvg():1)*3**(G.s[i].u+G.all)*KEY5**G.area*(off?1:RULE.mul(i))*(OFF||!elOn(i)?1:elX())*(1+recP()*G.rec)*(1+awP()*G.ach.length)*(1+alP())*(1+rvBonus())*(1+.01*G.ct.i.length)*(1+.02*rgN())*1.3**G.lv[i]*(sv(23)?10:1)*(i==0&&lvp(0,10)?10:1)*(i==2&&has(2)?sk(2):1)*(has(7)?1+sk(7):1)*(1+allp(2))*(1+allp(5))*crowd()*(sv(9)?1.15:1)*(off?1:(halfOn()?.5:1)*boostM()*(SHOPS[i].when==(night()?'night':'day')?2:1));
 const pay=(i,off)=>SHOPS[i].r*G.s[i].n*mult(i,off);
 const avg=i=>(i==5&&has(5)?1+partyP()*(sk(5)-1):1)*(sv(12)?1.36:1);   // parties and carnival rounds, on average
 const one=(i,off)=>pay(i,off)*avg(i)/time(i),rate=off=>G.s.reduce((a,s,i)=>a+(s.n&&(s.m||(!off&&s.on))?one(i,off):0),0);
@@ -120,7 +122,7 @@ function tick(dt,onPay,onFam){G.play+=dt;if(G.sp)G.sp.c+=dt*.05;if(fam()){const 
  G.s.forEach((s,i)=>{if(!s.n||!(s.m||s.on))return;s.p+=dt/time(i);if(s.p<1)return;
   let k=Math.floor(s.p),x=pay(i)*k,party=0;if(!s.m){k=1;x=pay(i);s.p=0;s.on=0}else s.p-=k;
   if(sv(12)){if(k>3)x*=1.36;else if(Math.random()<1-.96**k){x+=pay(i)*9;party=10}}
-  if(i==5&&s.m){if(k>3)x*=1+partyP()*(sk(5)-1);else if(Math.random()<1-(1-partyP())**k){x+=pay(i)*(sk(5)-1);party=sk(5);stat('party');if(lvp(5,10)&&!G.boost.some(b=>b.r))G.boost.push({m:2,left:10,r:1})}}
+  if(i==5&&s.m){if(k>3)x*=1+partyP()*(sk(5)-1);else if(Math.random()<1-(1-partyP())**k){x+=pay(i)*(sk(5)-1);party=sk(5);stat('party');if(lvp(5,10)&&!G.boost.some(b=>b.r))G.boost.push({m:2,left:GLENTI,r:1})}}
   earn(x);onPay&&onPay(i,x,party)})}
 /* What the double earnings of Ilias add in so many seconds away. At level 10 he goes on by himself. */
 function elAway(sec,by){const auto=famLv(10,10),B=elB(),part=B/(B+ELW),l=G.el.map(x=>[x.i,x.w,x.w+x.b]);if(auto)while(l.length<elMax()){let b=-1,v=0;G.s.forEach((s,i)=>{if(!s.n||!s.m||l.some(x=>x[0]==i))return;const x=one(i,1);if(x>v){v=x;b=i}});if(b<0)break;l.push([b,0,0])}

@@ -32,6 +32,6 @@ const LVP=[
 [{el:'+10% συνταγές σε κάθε πώληση',en:'+10% recipes on every sale'},{el:'+25% συνταγές σε κάθε πώληση',en:'+25% recipes on every sale'}],
 [{el:'Και τα μαγαζιά 10% φθηνότερα',en:'Shops 10% cheaper too'},{el:'Και τα μαγαζιά 25% φθηνότερα',en:'Shops 25% cheaper too'}],
 [{el:'6 ώρες παραπάνω κέρδη όσο λείπεις',en:'Away earnings last 6 hours longer'},{el:'12 ώρες παραπάνω κέρδη όσο λείπεις',en:'Away earnings last 12 hours longer'}],
-[{el:'Γλέντι 1 στις 5 φορές αντί για 10',en:'Party 1 round in 5 instead of 10'},{el:'Κάθε γλέντι δίνει ×2 σε όλους για 10 δευτερόλεπτα',en:'Every party gives everyone ×2 for 10 seconds'}],
+[{el:'Γλέντι 1 στις 5 φορές αντί για 10',en:'Party 1 round in 5 instead of 10'},{el:'Κάθε γλέντι δίνει ×2 σε όλους για 30 δευτερόλεπτα, και όσο λείπεις',en:'Every party gives everyone ×2 for 30 seconds, also while you are away'}],
 [{el:'Τα λεφτά από γεγονότα +50%',en:'Event money +50%'},{el:'Τα λεφτά από γεγονότα +100%',en:'Event money +100%'}],
 [{el:'Κάθε έπαθλο δίνει +1% παραπάνω',en:'Each award gives an extra +1%'},{el:'Κάθε έπαθλο δίνει +2% παραπάνω',en:'Each award gives an extra +2%'}]];

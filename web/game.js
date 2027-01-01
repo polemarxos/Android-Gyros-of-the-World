@@ -249,7 +249,7 @@ function paint(){const n=night();if(n!==isN){if(isN===false&&n)stat('night');daw
  const bh=G.boost.map(b=>`<span class="${b.m<1?'bad':''}">×${G.lang=='el'?String(b.m).replace('.',','):b.m} ${dur(b.left)}</span>`).join('')+(halfOn()?`<span class="bad">×${TL('0,5','0.5')} ${dur(Math.ceil((G.hu-Date.now())/1000))}</span>`:'');if($('#boosts').dataset.was!=bh){$('#boosts').innerHTML=bh;$('#boosts').dataset.was=bh}
  els.forEach((e,i)=>{if(e.own!=G.s[i].n>0)drawTer(i);const s=G.s[i],k=amount(i),c=cost(i,k),z=G.el.find(x=>x.i==i);if(e.volt){hid(e.volt,!z);if(z)set(e.volt,z.w>0?dur(z.w):'×'+elX()+'  '+dur(z.b>60?Math.ceil(z.b/60)*60:z.b));e.volt.classList.toggle('w',!!z&&z.w>0)}e.btn.classList.toggle('off',G.cash<c);set(e.c,eur(c));
   if(!s.n){set(e.k,'');set(e.sub,t(i==0||G.s[i-1].n?'free':'soon'));return}
-  const T=time(i),fast=s.m&&T<.4;set(e.q,'×'+s.n);set(e.k,'×'+k);set(e.inc,fog?'? ? ?':fast||G.ps?eur(one(i))+'/'+t('s'):'+'+eur(pay(i)));e.bar.classList.toggle('full',!!fast);
+  const T=time(i),fast=s.m&&T<.4;set(e.q,'×'+s.n);set(e.k,'×'+k);set(e.inc,fog?'? ? ?':fast||G.ps?eur(one(i))+'/'+t('s'):'+'+eur(pay(i)));e.bar.classList.toggle('full',!!fast);e.bar.classList.toggle('blue',s.n>0&&(performance.now()<(blueT[i]||0)||G.boost.some(b=>b.r)));
   const nm=mileList().find(m=>m>s.n),w=SHOPS[i].when,now=w&&w==(night()?'night':'day');
   set(e.sub,!s.m&&!s.on?t('tap'):T>5&&(s.m||s.on)&&Math.floor(G.play/4)%2?t('in')+dur(Math.max(1,(1-s.p)*T)):now&&Math.floor(G.play/4)%3==0?t(w=='day'?'day':'nig'):nm?t('nextx')+nm:t('every')+dur(T))});
  const dots={kin:SHOPS.some((d,i)=>G.s[i].n&&!G.s[i].m&&G.cash>=mgOf(i)),ups:upgrades().some(u=>u.c<=G.cash),aw:awNew&&tab!='aw',world:canMove()};
@@ -273,7 +273,8 @@ let awT=0;/* once a day: the recipes of the old places and the fish of the day *
 const daily=()=>{const n=oldRec(dayNo(today())),d=new Date().toDateString(),R=x=>x+' '+t(x==1?'rec1':'recs'),o=[];if(n)o.push(TL('Παλιοί τόποι: +','Old places: +')+R(n));if(sv(7)&&G.day!=d){G.day=d;G.rec+=3;stat('rec',3);o.push(t('gift')+R(3))}if(o.length){toast(o.join('. '));save();SND.hire()}};
 const award=()=>{const l=newAwards();if(!l.length)return;awNew=1;SND.mile();toast(l.length>2?t('gotN').replace('#',l.length):t('got')+l.map(a=>a[G.lang][0]).join(', '));save();if(tab=='aw')go('aw',1)};
 let amT=0,slow=0,wk=0,svT=0,tx=6;
-function onPay(i,x,party){const T=time(i),now=performance.now();if(party){pop(i,t('party')+num(party),1);SND.mile();return}if(T<.4||now-(popAt[i]||0)<700)return;popAt[i]=now;pop(i,'+'+eur(x))}
+const blueT=[];   // a party paints the bar of its shop blue for 4 seconds; Ritsa's ×2 for everyone paints them all, as long as it lasts
+function onPay(i,x,party){const T=time(i),now=performance.now();if(party){blueT[i]=now+4000;pop(i,t('party')+num(party),1);SND.mile();return}if(T<.4||now-(popAt[i]||0)<700)return;popAt[i]=now;pop(i,'+'+eur(x))}
 /* Who says hello: anyone who works here. Each has about 25 greetings and repeats none until the others that fit were said. */
 function hello(sec,hr=new Date().getHours()){const w=[...G.s.map((s,i)=>s.m?i:-1).filter(i=>i>=0),...(fam()&&G.met?[8,9]:[])];if(!w.length)return null;const h=pick(w),fe=SEA?feastIds(SEA.id,HK[h]):[],said=n=>G.hi.includes(h+'_'+n),sp=helloFit(h,sec,hr,sec>=offCap());
  G.hi=G.hi.filter(x=>x[0]!='f'||SEA&&x.startsWith('f_'+SEA.id+'_'));const fl=fe.filter(x=>!G.hi.includes(x));if(fl.length&&Math.random()<.75){const x=pick(fl);G.hi.push(x);mark(x);save();return x}
