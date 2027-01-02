@@ -1,5 +1,17 @@
 [
   {
+    "version": "1.18.0",
+    "date": "2027-01-02",
+    "changes": [
+      "The landscape of every place is alive: the waterfall falls, the windmills turn, the boats sail, the basket goes up at Meteora",
+      "The landscape is no longer repeated behind the top shop"
+    ],
+    "changes_el": [
+      "Το τοπίο κάθε περιοχής ζωντάνεψε: ο καταρράκτης πέφτει, οι ανεμόμυλοι γυρίζουν, οι βάρκες πλέουν, το καλάθι ανεβαίνει στα Μετέωρα",
+      "Το τοπίο δεν επαναλαμβάνεται πια πίσω από το πάνω μαγαζί"
+    ]
+  },
+  {
     "version": "1.17.2",
     "date": "2027-01-01",
     "changes": [

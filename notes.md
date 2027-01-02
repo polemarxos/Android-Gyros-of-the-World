@@ -1,5 +1,5 @@
-**Ελληνικά:** Ρίτσα, επίπεδο 10: κάθε γλέντι δίνει ×2 σε όλους για 30 δευτερόλεπτα αντί για 10, και μετράει και όσο το παιχνίδι είναι κλειστό. Όταν γίνεται γλέντι, η μπάρα γίνεται μπλε.
+**Ελληνικά:** Το τοπίο κάθε περιοχής ζωντάνεψε: ο καταρράκτης πέφτει, οι ανεμόμυλοι γυρίζουν, οι βάρκες πλέουν, το καλάθι ανεβαίνει στα Μετέωρα. Το τοπίο δεν επαναλαμβάνεται πια πίσω από το πάνω μαγαζί.
 
-**English:** Ritsa, level 10: every party gives everyone ×2 for 30 seconds instead of 10, and it counts while the game is closed too. The bar turns blue when there is a party.
+**English:** The landscape of every place is alive: the waterfall falls, the windmills turn, the boats sail, the basket goes up at Meteora. The landscape is no longer repeated behind the top shop.
 
 The game updates itself from 0.9.2 on; older versions install this one by hand (or from Agora) once. Android 8 or newer.

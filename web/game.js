@@ -9,7 +9,7 @@ const sn=i=>G.area?AREAS[G.area].shops[i][G.lang]:t('shops')[i],pn=a=>AREAS[a][G
 const name=i=>t('names')[i];
 /* the name after «για»: ο Βόλος, για Βόλο */
 const to=a=>G.lang=='el'?pn(a).replace(/ος$/,'ο'):pn(a);
-const eye=window.IntersectionObserver&&new IntersectionObserver(l=>l.forEach(x=>x.target.classList.toggle('off',!x.isIntersecting)));   // floors off the screen stand still
+const eye=window.IntersectionObserver&&new IntersectionObserver(l=>l.forEach(x=>{x.target.classList.toggle('off',!x.isIntersecting);if(x.target.classList.contains('vista'))$('#sky').classList.toggle('up',x.isIntersecting)}));   // floors off the screen stand still
 const STEP=188,TOP=392;let ROAD=276,awNew=0,tab='hill',isN=null,els=[],last=performance.now(),evAt=70,ev=null,evLeft=0,popAt=[],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---- saving ---- */
@@ -81,7 +81,7 @@ function build(){document.documentElement.lang=G.lang;document.title=t('title');
  const H=TOP+SHOPS.length*STEP+ROAD;side.style.height=H+'px';side.innerHTML='';els=[];eye&&eye.disconnect();
  const st=document.createElement('div');st.className='ter';st.style.cssText=`bottom:0;height:${ROAD}px`;st.innerHTML=[0,1].map(n=>`<svg class="${n?'n':'d'}" style="height:${ROAD}px" viewBox="0 0 412 ${ROAD}" aria-hidden="true">${street(n)}</svg>`).join('')+(SEA?`<button id="tree" aria-label="${esc(SEA[G.lang])}">${[0,1].map(n=>{N=n;const o=`<svg class="${n?'n':'d'}" viewBox="-46 -112 178 116" aria-hidden="true">${SEA.obj()+G_(92,0,SEA.side())}</svg>`;N=0;return o}).join('')}<b>!</b></button>`:'')+`<div id="goal" style="top:124px"></div><div id="fam" hidden></div>`;
  for(let i=SHOPS.length-1;i>=0;i--){const el=document.createElement('div');el.className='ter';el.style.bottom=ROAD+i*STEP-2+'px';side.append(el);els[i]={el};drawTer(i);eye&&eye.observe(el)}side.append(st);street_={el:st};eye&&eye.observe(st);
- const tp=document.createElement('div');tp.className='vista';tp.innerHTML=[0,1].map(n=>`<img alt="" class="${n?'n':'d'}" src="${landImg(G.area,n)}">`).join('')+`<b>${G.area+1}. ${pn(G.area)}</b>`;side.append(tp);eye&&eye.observe(tp);MOTION.sky(tp,st);
+ const tp=document.createElement('div');tp.className='vista';tp.innerHTML=landLive(G.area)+`<b>${G.area+1}. ${pn(G.area)}</b>`;side.append(tp);eye&&eye.observe(tp);MOTION.sky(tp,st);
  const tx=document.createElement('div');tx.className='walk';tx.id='taxi';tx.style.top='90px';tx.style.transform='translateX(-90px)';tx.innerHTML=[0,1].map(n=>{N=n;const o=`<svg class="${n?'n':'d'}" viewBox="-26 -62 52 64">${taxi()}</svg>`;N=0;return o}).join('');st.append(tx);
  if(SEA)$('#tree').onclick=present;drawFam();window.SPEC&&SPEC.btn();window.CREW&&CREW.street();
  $('#gear').innerHTML=`<svg viewBox="-13 -13 26 26"><path d="${[...Array(32)].map((_,i)=>{const a=(i-.5)*Math.PI/16,r=i%4<2?12.5:9;return (i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1)}).join('')}z" fill="#8a7b88" stroke="#2b1a2e" stroke-width="2" stroke-linejoin="round"/><circle r="3.6" fill="#fff6e2" stroke="#2b1a2e" stroke-width="2"/></svg>`;$('#gear').setAttribute('aria-label',t('set'));
